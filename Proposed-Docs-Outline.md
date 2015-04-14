@@ -1,3 +1,5 @@
+NOTE: the documentation is now available at <http://pinaxproject.com/pinax/>.
+
 # Pinax Documentation
 
 * what Pinax is
