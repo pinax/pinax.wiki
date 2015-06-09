@@ -1,9 +1,3 @@
-## pinax-project-zero
-
-
-## pinax-project-account
-
-
 ## pinax-project-blog
 
 * pinax-blog
@@ -55,35 +49,6 @@
 ## pinax-project-static
 
 
-# Tutorials
-
-## Intranet Tutorial
-
-
-
-## Private Beta Tutorial
-
-* put templates for waiting list, cohorts and kaleo in PTB
-
-### Step 1. (pinax-project-waitinglist)
-
-* waiting list
-
-### Step 2.
-
-* accounts with closed signup
-* cohorts UI / staff-driven invites
-
-### Step 3.
-
-* user-driven invites
-
-
-## Social Auth Tutorial
-
-
-## Referrals Tutorial
-
 
 # New Apps
 
@@ -107,15 +72,15 @@
 	* pinax-testimonials
     * kaleo, etc
 
-* store front / granola
-	* shopping-cart
+* store front
+    * shopping-cart
     * DSP
 
 * subscription payments (start off lightweight)
-	* DSP
+    * DSP
 
 * ???
-	* pinax-points
+    * pinax-points
     * pinax-ratings
 
 * delicious clone
