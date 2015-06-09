@@ -65,20 +65,6 @@
 
 # New Starter Projects
 
-* pinax-project-waitlinglist ?
-	* django-waitinglist
-    * pinax-referrals (modify to link to non-users?)
-* pinax-project-privatebeta
-	* pinax-testimonials
-    * kaleo, etc
-
-* store front
-    * shopping-cart
-    * DSP
-
-* subscription payments (start off lightweight)
-    * DSP
-
 * ???
     * pinax-points
     * pinax-ratings
