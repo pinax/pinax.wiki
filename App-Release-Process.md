@@ -1,7 +1,8 @@
 * make sure all issues are triaged
 * make sure all pull-requests are triaged
 * establish new version number based on semver
-* update changelog
+* update docs/changelog.md
+* make sure AUTHORS is up-to-date for new contributions
 * update setup.py
 * confirm Travis CI passed
 * do a release on GitHub with tag of form `v1.2.3` and release name of `1.2.3`, using the changelog entry for the release notes
