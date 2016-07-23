@@ -7,3 +7,4 @@
 * do a release on GitHub with tag of form `v1.2.3` and release name of `1.2.3`, using the changelog entry for the release notes
 * publish to pypi with `python setup.py sdist bdist_wheel upload`
 
+see also https://github.com/pinax/pinax/issues/113
