@@ -1,3 +1,5 @@
+https://gist.github.com/brosner/47f40c59d4632ae88d9270e5f1aba647 can help identify which apps need releases.
+
 * make sure all issues are triaged
 * make sure all pull-requests are triaged
 * establish new version number based on semver
