@@ -10,4 +10,6 @@ https://gist.github.com/brosner/47f40c59d4632ae88d9270e5f1aba647 can help identi
 * do a release on GitHub with tag of form `v1.2.3` and release name of `1.2.3`, using the changelog entry for the release notes
 * publish to pypi with `python setup.py sdist bdist_wheel upload`
 
+We also should [consider `git clean -fdx`](https://thoughtstreams.io/paltman/code-journal/9724/) before we do a release.
+
 see also https://github.com/pinax/pinax/issues/113
