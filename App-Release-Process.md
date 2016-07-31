@@ -1,4 +1,4 @@
-https://gist.github.com/brosner/47f40c59d4632ae88d9270e5f1aba647 can help identify which apps need releases.
+Script https://github.com/pinax/pinax/blob/master/check.py can help identify which apps need releases. Be sure to install requirements as specified.
 
 * make sure all issues are triaged
 * make sure all pull-requests are triaged
