@@ -1,0 +1,41 @@
+## New Starter Project
+
+* An experimental **company** (0.1.1) starter project to demonstrate the new **pinax-events** and **pinax-news** apps.
+
+
+## New Apps
+
+* pinax-events (1.0.0) — a simple app for publishing events on your site
+* pinax-messages (1.0.1) — a Django app for allowing users of your site to send messages to each other
+* pinax-news (1.0.0) — a simple app for publishing links to news articles on your site
+
+
+## Updated Demos
+
+* cloudspotting (1.0.1 -> 1.1.0)
+* pinax-calendars-demo (1.0.1 -> 1.1.0)
+
+
+## Updated Starter Projects
+
+* account (2.3.0 -> 2.4.1)
+* blog (2.4.0 -> 2.5.1)
+* static (2.3.0 -> 2.4.1)
+* stripe (2.3.0 -> 2.4.1)
+* waitinglist (1.0.0 -> 1.1.1)
+* zero (2.3.0 -> 2.4.1)
+
+## Updated Apps
+
+* pinax-announcements (2.0.3 -> 2.0.4)
+* pinax-blog (5.0.0 -> 5.0.2)
+* pinax-calendars (1.0.0 -> 1.1.0)
+* pinax-eventlog (1.1.1 -> 1.1.2)
+* pinax-images (1.0.0 -> 2.0.0)
+* pinax-stripe (3.1.0 -> 3.2.1)
+* pinax-testimonials (1.0.3 -> 1.0.5)
+* pinax-webanalytics (2.0.1 -> 2.0.4)
+
+## Updated Themes
+
+* pinax-theme-bootstrap (7.8.0 -> 7.10.1)
