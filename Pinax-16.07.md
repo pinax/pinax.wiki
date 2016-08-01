@@ -1,6 +1,6 @@
 This follows 16.04 as our second **Pinax distribution**, a simultaneous snapshot of project, app and theme releases that have been tested together.
 
-We've introduced three new apps, an experimental new starter project and made various tweaks and fixes to eight existing apps. 
+We've introduced three new apps, an experimental new starter project and made small tweaks and fixes to eight existing apps. 
 
 
 ## New Starter Project
