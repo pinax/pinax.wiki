@@ -59,7 +59,7 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 ## Updated Themes
 
 * **pinax-theme-bootstrap** (7.8.0 -> 7.10.1)
-    * add **pinax-cohorts** templates
-    * **pinax-stripe** payment method styling improvements
-    * add **pinax-messages** templates
-    * fix `copy_from_theme` management command for Python 3
+    * added **pinax-cohorts** templates
+    * improved **pinax-stripe** payment method styling
+    * added **pinax-messages** templates
+    * fixed `copy_from_theme` management command for Python 3
