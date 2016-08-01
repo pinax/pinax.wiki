@@ -18,7 +18,7 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 ## Updated Demos
 
 * **cloudspotting** (1.0.1 -> 1.1.0)
-    * integrated pinax-messages for private user-to-user messaging
+    * integrated **pinax-messages** for private user-to-user messaging
 * **pinax-calendars-demo** (1.0.1 -> 1.1.0)
 
 
@@ -59,7 +59,7 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 ## Updated Themes
 
 * **pinax-theme-bootstrap** (7.8.0 -> 7.10.1)
-    * add pinax-cohorts templates
-    * payment method styling improvements
-    * add pinax-messages templates
-    * fix copy_from_theme mgmt command
+    * add **pinax-cohorts** templates
+    * **pinax-stripe** payment method styling improvements
+    * add **pinax-messages** templates
+    * fix `copy_from_theme` management command for Python 3
