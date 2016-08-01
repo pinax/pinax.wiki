@@ -32,10 +32,10 @@ We've introduced three new apps, an experimental new starter project and made va
 
 ## Updated Apps
 
-* pinax-announcements (2.0.3 -> 2.0.4)
-* pinax-blog (5.0.0 -> 5.0.2)
-* pinax-calendars (1.0.0 -> 1.1.0)
-* pinax-eventlog (1.1.1 -> 1.1.2)
+* pinax-announcements (2.0.3 -> 2.0.4) (doc improvements)
+* pinax-blog (5.0.0 -> 5.0.2) (doc improvements; pytz upgrade; blog_feed error fix) [changelog](https://github.com/pinax/pinax-blog/blob/master/docs/changelog.md)
+* pinax-calendars (1.0.0 -> 1.1.0) (added timezone support for calendar) [changelog](https://github.com/pinax/pinax-calendars/blob/master/docs/changelog.md)
+* pinax-eventlog (1.1.1 -> 1.1.2) (doc improvements; wheel release) [changelog](https://github.com/pinax/pinax-eventlog/blob/master/docs/changelog.md)
 * pinax-images (1.0.0 -> 2.0.0)
 * pinax-stripe (3.1.0 -> 3.2.1)
 * pinax-testimonials (1.0.3 -> 1.0.5)
