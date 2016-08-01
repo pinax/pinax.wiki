@@ -48,7 +48,7 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 * **pinax-stripe** (3.1.0 -> 3.2.1) [release notes](https://github.com/pinax/pinax-stripe/blob/master/docs/about/release-notes.md)
     * doc improvements
     * wheel release
-    * sites framework no optional
+    * sites framework now optional
 * **pinax-testimonials** (1.0.3 -> 1.0.5) [changelog](https://github.com/pinax/pinax-testimonials/blob/master/docs/changelog.md)
     * doc improvements
 * **pinax-webanalytics** (2.0.1 -> 2.0.4) [changelog](https://github.com/pinax/pinax-webanalytics/blob/master/docs/changelog.md)
