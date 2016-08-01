@@ -1,6 +1,6 @@
 This follows 16.04 as our second **Pinax distribution**, a simultaneous snapshot of project, app and theme releases that have been tested together.
 
-We've introduced three new apps, an experimental new starter project and made various tweaks and bug fixes to eight existing apps. 
+We've introduced three new apps, an experimental new starter project and made various tweaks and fixes to eight existing apps. 
 
 
 ## New Starter Project
@@ -44,9 +44,16 @@ We've introduced three new apps, an experimental new starter project and made va
     * doc improvements
     * wheel release
 * **pinax-images** (1.0.0 -> 2.0.0) [changelog](https://github.com/pinax/pinax-images/blob/master/docs/changelog.md)
-* **pinax-stripe** (3.1.0 -> 3.2.1) [changelog](https://github.com/pinax/pinax-stripe/blob/master/docs/changelog.md)
+    * changed access permissions for some views
+* **pinax-stripe** (3.1.0 -> 3.2.1) [release notes](https://github.com/pinax/pinax-stripe/blob/master/docs/about/release-notes.md)
+    * doc improvements
+    * wheel release
+    * sites framework no optional
 * **pinax-testimonials** (1.0.3 -> 1.0.5) [changelog](https://github.com/pinax/pinax-testimonials/blob/master/docs/changelog.md)
+    * doc improvements
 * **pinax-webanalytics** (2.0.1 -> 2.0.4) [changelog](https://github.com/pinax/pinax-webanalytics/blob/master/docs/changelog.md)
+    * doc improvements
+
 
 ## Updated Themes
 
