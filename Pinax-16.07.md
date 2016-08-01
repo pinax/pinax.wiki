@@ -18,6 +18,7 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 ## Updated Demos
 
 * **cloudspotting** (1.0.1 -> 1.1.0)
+    * integrated pinax-messages for private user-to-user messaging
 * **pinax-calendars-demo** (1.0.1 -> 1.1.0)
 
 
