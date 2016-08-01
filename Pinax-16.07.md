@@ -58,3 +58,7 @@ We've introduced three new apps, an experimental new starter project and made sm
 ## Updated Themes
 
 * **pinax-theme-bootstrap** (7.8.0 -> 7.10.1)
+    * add pinax-cohorts templates
+    * payment method styling improvements
+    * add pinax-messages templates
+    * fix copy_from_theme mgmt command
