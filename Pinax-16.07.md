@@ -32,7 +32,7 @@ We've introduced three new apps, an experimental new starter project and made va
 
 ## Updated Apps
 
-* **pinax-announcements** (2.0.3 -> 2.0.4)
+* **pinax-announcements** (2.0.3 -> 2.0.4) [changelog](https://github.com/pinax/pinax-announcements/blob/master/docs/changelog.md)
     * doc improvements
 * **pinax-blog** (5.0.0 -> 5.0.2) [changelog](https://github.com/pinax/pinax-blog/blob/master/docs/changelog.md)
     * doc improvements
@@ -43,10 +43,10 @@ We've introduced three new apps, an experimental new starter project and made va
 * **pinax-eventlog** (1.1.1 -> 1.1.2) [changelog](https://github.com/pinax/pinax-eventlog/blob/master/docs/changelog.md)
     * doc improvements
     * wheel release
-* **pinax-images** (1.0.0 -> 2.0.0)
-* **pinax-stripe** (3.1.0 -> 3.2.1)
-* **pinax-testimonials** (1.0.3 -> 1.0.5)
-* **pinax-webanalytics** (2.0.1 -> 2.0.4)
+* **pinax-images** (1.0.0 -> 2.0.0) [changelog](https://github.com/pinax/pinax-images/blob/master/docs/changelog.md)
+* **pinax-stripe** (3.1.0 -> 3.2.1) [changelog](https://github.com/pinax/pinax-stripe/blob/master/docs/changelog.md)
+* **pinax-testimonials** (1.0.3 -> 1.0.5) [changelog](https://github.com/pinax/pinax-testimonials/blob/master/docs/changelog.md)
+* **pinax-webanalytics** (2.0.1 -> 2.0.4) [changelog](https://github.com/pinax/pinax-webanalytics/blob/master/docs/changelog.md)
 
 ## Updated Themes
 
