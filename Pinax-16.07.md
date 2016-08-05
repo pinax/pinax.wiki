@@ -24,6 +24,8 @@ In **Pinax 16.07**, we've introduced three new apps, an experimental new starter
 
 ## Updated Starter Projects
 
+Starter projects were updated to use the latest version of apps.
+
 * **account** (2.3.0 -> 2.4.1)
 * **blog** (2.4.0 -> 2.5.1)
 * **static** (2.3.0 -> 2.4.1)
