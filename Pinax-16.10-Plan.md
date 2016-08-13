@@ -4,7 +4,7 @@ Our third core distribution of Pinax projects, apps and themes will be 16.10 and
 
 * upgrade to Django 1.10
 * release of and upgrade to django-user-accounts 2.0
-* progress on groupware features
+* progress on [groupware features](https://github.com/pinax/pinax-starter-projects/wiki/Groupware-Starter-Project)
 * progress on symposium / conference / event features
 
 ## Timeline
