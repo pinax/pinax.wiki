@@ -12,7 +12,7 @@ Starter projects, apps, and themes will be 18.01 and will be released at the end
 * progress on [groupware features](https://github.com/pinax/pinax-starter-projects/wiki/Groupware-Starter-Project)
 * progress on symposium / conference / event features
 * bootstrap 4 support in starter projects
-* breaking apart _theme_ from _templates_ with pinax-theme-bootstrap becoming pinax-templates after getting semantic markup on all templates in Pinax
+* breaking apart _theme_ from _templates_ with pinax-theme-bootstrap becoming pinax-templates after getting [semantic markup on all templates in Pinax](https://github.com/pinax/pinax-theme-bootstrap/pull/133)
 
 ## Timeline
 
