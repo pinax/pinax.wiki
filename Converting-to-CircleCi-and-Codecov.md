@@ -4,10 +4,10 @@ Also covers updating the test matrix, coverage, import sorting, .gitignore, and 
 
 # Table of Contents
 
-* [Convert tox.ini](#convert-tox.ini)
+* [Convert tox.ini](#convert-toxini)
 * [Add CircleCi configuration](#add-circleci-configuration)
-* [Improve .gitignore](#improve-.gitignore) (optional but recommended)
-* [Update setup.py](#update-setup.py) (optional but recommended)
+* [Improve .gitignore](#improve-gitignore) (optional but recommended)
+* [Update setup.py](#update-setuppy) (optional but recommended)
 * [Update README](#update-readme) (optional but recommended)
 * Remove .travis.yml (optional)
 
