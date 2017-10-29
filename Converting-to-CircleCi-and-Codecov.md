@@ -220,7 +220,7 @@ workflows:
 
 ## Improve .gitignore
 
-Optional
+Optional but recommended.
 
 ```
 MANIFEST
@@ -270,7 +270,7 @@ coverage.xml
 
 This version of `setup.py` shows common configuration with a markdown-based README. Obviously `name`, `version`, `url`, `package_data`, and `install_requires` are app-specific and should be modified as needed.
 
-`read_md()` is experimental and used for publishing to readthedocs.io.
+The `try/except` block is experimental and used for publishing to readthedocs.io.
 
 ```
 import codecs
