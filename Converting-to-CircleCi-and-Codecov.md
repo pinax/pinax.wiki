@@ -333,11 +333,11 @@ setup(
     test_suite="runtests.runtests",
     zip_safe=False
 )
+```
+
 
 ## Update README
 
 Convert README.rst to README.md. If this is required, be sure to update MANIFEST.in to reflect new name.
 Move all documentation into README.
 See [pinax-notifications README](https://github.com/pinax/pinax-notifications/blob/master/README.md) for example layout and content.
-
-```
