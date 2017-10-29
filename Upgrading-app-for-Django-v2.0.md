@@ -1,0 +1,8 @@
+Want to bring a Pinax app into compliance with Django v2.0? Follow these general steps:
+
+1. Add `on_delete=models.CASCADE` (or some other value) to all `ForeignKey` and `OneToOne` model fields.
+1. Use (or create) compat.py for import compatibility. See [pinax-notifications compat.py](https://github.com/pinax/pinax-notifications/blob/master/pinax/notifications/compat.py) for example imports, then use `from .compat import reverse` for example.
+1. Add URL namespacing. Add `app_name = "pinax_notifications"` or similar to urls.py.
+1. Use an updated test matrix, as seen in [Converting to CircleCi](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov).
+
+See pinax-notifications [pull request #75](https://github.com/pinax/pinax-notifications/pull/75) for an example of these guidelines implemented in the real world.
