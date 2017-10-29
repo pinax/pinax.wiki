@@ -5,7 +5,7 @@ Also covers updating the test matrix, coverage, import sorting, .gitignore, and 
 # Table of Contents
 
 * [Convert tox.ini](#convert-tox.ini)
-* [Add CircleCi Configuration](#add-circleci-configuration)
+* [Add CircleCi configuration](#add-circleci-configuration)
 * [Improve .gitignore](#improve-.gitignore) (optional but recommended)
 * [Update setup.py](#update-setup.py) (optional but recommended)
 * [Update README](#update-readme) (optional but recommended)
