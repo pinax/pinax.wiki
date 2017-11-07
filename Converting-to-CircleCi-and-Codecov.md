@@ -275,6 +275,8 @@ This version of `setup.py` shows common configuration with a markdown-based READ
 
 Badges are updated for valid target links, although you need to replace `pinax-app` with the name of your updated app.
 
+LONG_DESCRIPTION is reStructured Text format project badges and description, used for display on PyPi.
+
 ```
 from setuptools import find_packages, setup
 
