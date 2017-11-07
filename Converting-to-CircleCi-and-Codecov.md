@@ -281,7 +281,7 @@ This version of `setup.py` shows common configuration. App-specific data include
 * `install_requires`
 * `tests_require`
 
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace `pinax-app` with the full name of your app.
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app.
 
 ```
 from setuptools import find_packages, setup
@@ -334,7 +334,7 @@ setup(
     license="MIT",
     packages=find_packages(),
     package_data={
-        "notifications": []
+        "app_name": []
     },
     classifiers=[
         "Development Status :: 5 - Production/Stable",
