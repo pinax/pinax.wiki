@@ -271,11 +271,17 @@ coverage.xml
 
 ## Update setup.py
 
-This version of `setup.py` shows common configuration with a markdown-based README. Obviously `name`, `version`, `url`, `package_data`, and `install_requires` are app-specific and should be modified as needed.
+This version of `setup.py` shows common configuration. App-specific data includes:
 
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org.
+* `description`
+* `name`
+* `version`
+* `url`
+* `package_data` - app name without the typical `pinax-` prefix
+* `install_requires`
+* `tests_require`
 
-Badges have valid target links, if you replace `pinax-app` with the name of your updated app.
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace `pinax-app` with the full name of your app.
 
 ```
 from setuptools import find_packages, setup
@@ -309,7 +315,7 @@ Pinax Notifications
 
 Features
 --------
-* Super powers
+* Good helpful stuff 
 
 Supported Django and Python Versions
 ------------------------------------
