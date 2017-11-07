@@ -273,35 +273,56 @@ coverage.xml
 
 This version of `setup.py` shows common configuration with a markdown-based README. Obviously `name`, `version`, `url`, `package_data`, and `install_requires` are app-specific and should be modified as needed.
 
-The `try/except` block is experimental and used for publishing to readthedocs.io.
+Badges are updated for valid target links, although you need to replace `pinax-app` with the name of your updated app.
 
 ```
-import codecs
-
-from os import path
 from setuptools import find_packages, setup
 
+LONG_DESCRIPTION = """
+.. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+===================
+Pinax Notifications
+===================
+.. image:: https://img.shields.io/pypi/v/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+.. image:: https://img.shields.io/badge/license-MIT-blue.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+.. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
+    :target: https://circleci.com/gh/pinax/pinax-app
+.. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
+    :target: https://codecov.io/gh/pinax/pinax-app
+.. image:: https://img.shields.io/github/contributors/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/graphs/contributors
+.. image:: https://img.shields.io/github/issues-pr/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls
+.. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
+.. image:: http://slack.pinaxproject.com/badge.svg
+    :target: http://slack.pinaxproject.com/
 
-def read(*parts):
-    filename = path.join(path.dirname(__file__), *parts)
-    with codecs.open(filename, encoding="utf-8") as fp:
-        return fp.read()
+``pinax-app`` is a useful app for the Django web framework.
+ 
+``pinax-app`` does this and that.
 
-try:
-    from pypandoc import convert
-    read_md = lambda f: convert(f, "rst").replace("\r","")
-except (ImportError, IOError):
-    print("warning: pypandoc module not found, could not convert Markdown to RST")
-    read_md = lambda f: read(f)
+Features
+--------
+* Super powers
+
+Supported Django and Python Versions
+------------------------------------
+* Django 1.8, 1.10, 1.11, and 2.0
+* Python 2.7, 3.4, 3.5, and 3.6
+"""
 
 setup(
     author="Pinax Team",
     author_email="team@pinaxprojects.com",
     description="<project description> for the Django web framework",
     name="pinax-notifications",
-    long_description=read_md("README.md"),
-    version="4.1",
-    url="http://github.com/pinax/pinax-notifications/",
+    long_description=LONG_DESCRIPTION,
+    version="0.0",
+    url="http://github.com/pinax/pinax-app/",
     license="MIT",
     packages=find_packages(),
     package_data={
@@ -328,8 +349,6 @@ setup(
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
     install_requires=[
-        "django>=1.8",
-        "django-appconf>=1.0.1",
     ],
     tests_require=[
     ],
@@ -341,6 +360,6 @@ setup(
 
 ## Update README
 
-Convert README.rst to README.md. If this is required, be sure to update MANIFEST.in to reflect new name.
-Move all documentation into README.
-See [pinax-notifications README](https://github.com/pinax/pinax-notifications/blob/master/README.md) for example layout and content.
+* Convert README.rst to README.md. If this is required, be sure to update MANIFEST.in to reflect new name.
+* *Move all documentation* into README.
+* See [pinax-notifications README](https://github.com/pinax/pinax-notifications/blob/master/README.md) for example layout and content.
