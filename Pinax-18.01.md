@@ -20,4 +20,4 @@ Starter projects, apps, and themes will be 18.01 and will be released at the end
 * January 1 — go into triage mode deciding which apps and projects to include and finishing them off
 * January 15 – freeze on apps
 * January 22 (approx) — release candidate of projects
-* January 31 (approx) — 16.10 tagged
+* January 31 (approx) — 18.01 tagged
