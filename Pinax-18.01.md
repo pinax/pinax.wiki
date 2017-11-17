@@ -6,7 +6,7 @@ Starter projects, apps, and themes will be 18.01 and will be released at the end
 
 ## Highlights (Planned)
 
-* upgrade to Django 1.11
+* upgrade to Django 1.11 and Django 2.0
 * release of and upgrade to django-user-accounts 2.0
 * major new release of pinax-stripe to include Stripe Connect support for building marketplaces
 * progress on [groupware features](https://github.com/pinax/pinax-starter-projects/wiki/Groupware-Starter-Project)
