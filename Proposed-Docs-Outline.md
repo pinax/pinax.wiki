@@ -4,7 +4,7 @@ NOTE: the documentation is available at <http://pinaxproject.com/pinax/>.
 
 ## Pinax 18.01 Release
 
-Repo docs are being converted to README and need to be made more consistent. We have discussed linking to docs throughout main docs. 
+Repo docs are being converted to README and need to be made more consistent. We have discussed linking to docs throughout main docs. Need to resolve temporary references: TODO, "eventually", "under constructions", etc.
 
 * Home (Incomplete)
 * Introduction
@@ -12,14 +12,14 @@ Repo docs are being converted to README and need to be made more consistent. We 
     * Quick Start (Why 2 Quick Start sections? Some overlap in info)
     * Quick Start Manual
     * History (Incomplete, any info to add, such as timeline, popularity, number of downloads?)
-    * FAQs (Want to expand to include answers to more of the "low-hanging fruit" questions and how Pinax projects and apps work together)
+    * FAQs (Want to expand to include answers to more of the "low-hanging fruit"/most often asked questions and how Pinax projects and apps work together)
 * Starter Projects (Demos?)
     * Pinax Starter Projects
-    * List of Starter Projects
+    * List of Starter Projects (Each of these will "eventually")
     * Pinax Theme Boostrap (Change to Semantic instead)
 * Apps (Demos?)
     * List of Apps
-* How Tos (Other ones to add?)
+* How Tos (Other ones to add? How are How Tos different than "Tutorials"?)
     * LDAP Integration
     * Deploying to Heroku (Any deployment updates? Additional platforms to include?)
     * Releasing a Starter Project (This section coincides with "Release Process" section)
@@ -28,7 +28,7 @@ Repo docs are being converted to README and need to be made more consistent. We 
     * Ways to Contribute
     * Release Process (This section coincides with "Releasing a Starter Project" section; I personally think both Release sections should be together as Development and How/Ways to Contribute and CoC could be a Community Section, or all under Development)
     * Code of Conduct
-* Tutorials (Incomplete, would be great to take some popular info from blogs/screencasts, update and re-post or reference here, add additional resources?)
+* Tutorials (Incomplete, would be great to take some popular info from blogs/screencasts, update and re-post or reference here, add additional resources? How are How Tutorials different than "How Tos"?)
     * Tutorials
 * In the Wild (Incomplete)
     * In the Wild
