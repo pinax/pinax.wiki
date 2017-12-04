@@ -1,0 +1,46 @@
+# Standardizing READMEs
+
+I've had a request to direct others to a standard format for Pinax repos docs. I've previously looked through the Pinax repos to get a sense of what info there is, what would be relevant to include, what is duplicate info, or would be better covered in the main docs. 
+
+## Proposed Format
+
+* Patch (if exists)
+* Badges
+* Table of Contents
+* About Pinax (short blurb)
+* App Name (pinax-app)
+* Overview
+  * Supported Django and Python Versions
+  * Features
+* Documentation
+  * Installation
+  * Getting Started
+  * Usage
+* Change Log
+* Contribute
+* Code of Conduct
+* More Info (alternately call this: "Pinax Project Blog and Twitter", "Getting Involved", etc.?)
+* License
+
+## Include If Applicable
+
+* History
+* Backwards Incompatible Changes
+* FAQs
+* App Demo 
+
+## Remove or Duplicate (these are various sections found in Pinax repos that seem to be duplicate or perhaps should be covered in main docs?)
+
+* Pinax
+* Reference Guide
+* Environment Setup
+* Quickstart
+* Dependencies
+* Additional
+* Getting Started and Documentation
+* Setting up Documentation
+* Upgrade Notes (same as Change Log?)
+* Running the Tests (main docs?)
+* Contributors (under authors only?)
+* Pinax Project Blog and Twitter (More Info section?)
+* License & Attribution (remove?)
