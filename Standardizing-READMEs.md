@@ -5,6 +5,7 @@ I've had a request to direct others to a standard format for Pinax repos docs. I
 ## Proposed Format
 
 * Patch (if exists)
+* Header (formal app name)
 * Badges
 * Table of Contents
 * About Pinax (short blurb)
