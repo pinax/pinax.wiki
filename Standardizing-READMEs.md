@@ -20,7 +20,7 @@ I've had a request to direct others to a standard format for Pinax repos docs. I
 * Change Log
 * Contribute
 * Code of Conduct
-* More Info (alternately call this: "Pinax Project Blog and Twitter", "Getting Involved", etc.?)
+* Connect with Pinax
 * License
 
 ## Include If Applicable
