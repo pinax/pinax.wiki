@@ -6,8 +6,8 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 ## Common Issues
 
 * Add `on_delete=models.CASCADE` (or some other value) to all `ForeignKey` and `OneToOne` model fields.
-* Use (or create) compat.py for import compatibility. See [pinax-notifications compat.py](https://github.com/pinax/pinax-notifications/blob/master/pinax/notifications/compat.py) for example imports, then use `from .compat import reverse` for example.
-* Add URL namespacing. Add `app_name = "pinax_notifications"` or similar to urls.py.
+* Use (or create) compat.py for import compatibility. Currently the only import issue we know is `mock` which did not exist in `unittest` until Python 3.3. See [pinax-announcements compat.py](https://github.com/pinax/pinax-announcements/blob/master/pinax/announcements/compat.py) for example imports, then use `from .compat import mock` for example.
+* Add URL namespacing. Add `app_name = "pinax_announcements"` or similar to urls.py.
 * Use django.urls instead of the old (removed) django.core.urlresolvers module.
 * Change `MIDDLEWARE_CLASSES` to `MIDDLEWARE` as per https://docs.djangoproject.com/en/1.11/topics/http/middleware/.
 * `django.shortcuts.render_to_response()` is deprecated in favor of `django.shortcuts.render()`
@@ -16,4 +16,4 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 
 As usual before a new release, update the version number. This update is typically a *minor* version upgrade, i.e. from v2.0.4 to v2.1.
 
-See pinax-notifications [pull request #75](https://github.com/pinax/pinax-notifications/pull/75) for an example of these guidelines implemented in the real world.
+See pinax-announcements [files](https://github.com/pinax/pinax-announcements) for an example of these guidelines implemented in the real world.
