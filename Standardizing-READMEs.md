@@ -5,11 +5,11 @@ I've had a request to direct others to a standard format for Pinax repos docs. I
 ## Proposed Format
 
 * Patch (if exists)
-* Header (formal app name)
+* App Title (i.e. "Pinax Webanalytics")
 * Badges
 * Table of Contents
 * About Pinax (short blurb)
-* App Name (pinax-app)
+* App Name (i.e. "pinax-webanalytics")
 * Overview
   * Supported Django and Python Versions
   * Features
