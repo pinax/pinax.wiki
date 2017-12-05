@@ -13,7 +13,7 @@ Also covers updating the test matrix, coverage, import sorting, .gitignore, and 
 
 ## Convert tox.ini
 
-Use the following sample from real projects for CircleCi support. This configuration performs testing on Python v2.7, 3.4, 3.5, and 3.6 alongside Django v1.8, 1.10, 1.11, and 2.0. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+Use the following sample from real projects for CircleCi support. This configuration performs testing on Python v2.7, 3.4, 3.5, and 3.6 alongside Django v1.11, and 2.0. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
 ```
 [flake8]
@@ -45,9 +45,9 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py27-dj{18,110,111}
-    py34-dj{18,110,111,20}
-    py35-dj{18,110,111,20}
+    py27-dj{111}
+    py34-dj{111,20}
+    py35-dj{111,20}
     py36-dj{111,20}
 
 [testenv]
@@ -55,8 +55,6 @@ passenv = CI CIRCLECI CIRCLE_*
 deps =
     coverage
     codecov
-    dj18: Django>=1.8,<1.9
-    dj110: Django>=1.10,<1.11
     dj111: Django>=1.11,<1.12
     dj20: Django<2.1
     master: https://github.com/django/django/tarball/master
