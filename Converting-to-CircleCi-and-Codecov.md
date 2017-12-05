@@ -334,4 +334,4 @@ setup(
 
 * Convert README.rst to README.md. If this is required, be sure to update MANIFEST.in to reflect new name.
 * *Move all documentation* into README.
-* See [pinax-notifications README](https://github.com/pinax/pinax-notifications/blob/master/README.md) for example layout and content.
+* Organize README sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
