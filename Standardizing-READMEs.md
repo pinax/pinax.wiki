@@ -2,6 +2,10 @@
 
 I've had a request to direct others to a standard format for Pinax repos docs. I've previously looked through the Pinax repos to get a sense of what info there is, what would be relevant to include, what is duplicate info, or would be better covered in the main docs. 
 
+## Markup
+
+We use [Github-flavored MarkDown](https://guides.github.com/features/mastering-markdown/). The read-me file is always named "README.md".
+
 ## Proposed Format
 
 * Patch (if exists)
