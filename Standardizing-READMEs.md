@@ -11,8 +11,8 @@ I've had a request to direct others to a standard format for Pinax repos docs. I
 * About Pinax (short blurb)
 * App Name (i.e. "pinax-webanalytics")
 * Overview
-  * Supported Django and Python Versions
   * Features
+  * Supported Django and Python Versions
 * Documentation
   * Installation
   * Getting Started
