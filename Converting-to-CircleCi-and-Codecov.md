@@ -78,7 +78,7 @@ deps =
 
 Add `.circleci/config.yml` to the project base:
 
-```
+```yaml
 version: 2.0
 
 common: &common
@@ -239,7 +239,7 @@ This version of `setup.py` shows common configuration. App-specific data include
 
 `LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app.
 
-```
+```python
 from setuptools import find_packages, setup
 
 LONG_DESCRIPTION = """
