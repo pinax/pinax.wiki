@@ -14,6 +14,6 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 * Change `User.is_authenticated()` and `User.is_anonymous()` to property references: `User.is_authenticated` and `User.is_anonymous`.
 * Remove references to removed `SessionAuthenticationMiddleware` class. It provided no functionality since session authentication is unconditionally enabled in Django 1.10.
 
-As usual before a new release, update the version number. This update is typically a *minor* version upgrade, i.e. from v2.0.4 to v2.1.
+As usual before a new release, update the version number. Recently the Pinax team decided this update, with corresponding drop of older Django version support, warrants a *major* version upgrade, i.e. from v2.0.4 to v3.0.0.
 
 See pinax-announcements [files](https://github.com/pinax/pinax-announcements) for an example of these guidelines implemented in the real world.
