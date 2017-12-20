@@ -241,7 +241,7 @@ This version of `setup.py` shows common configuration. App-specific data include
 * `install_requires`
 * `tests_require`
 
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the two lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
 
 ```python
 from setuptools import find_packages, setup
@@ -277,6 +277,8 @@ Pinax App
 .. image:: https://img.shields.io/badge/license-MIT-blue.svg
     :target: https://pypi.python.org/pypi/pinax-app/
 
+\ 
+
 ``pinax-app`` is a useful app for the Django web framework.
  
 ``pinax-app`` does this and that.
@@ -284,13 +286,13 @@ Pinax App
 Supported Django and Python Versions
 ------------------------------------
 
-+------------------+-----+-----+-----+-----+
-| Django \\ Python | 2.7 | 3.4 | 3.5 | 3.6 |
-+==================+=====+=====+=====+=====+
-|  1.11            |  *  |  *  |  *  |  *  |
-+------------------+-----+-----+-----+-----+
-|  2.0             |     |  *  |  *  |  *  |
-+------------------+-----+-----+-----+-----+
++-----------------+-----+-----+-----+-----+
+| Django / Python | 2.7 | 3.4 | 3.5 | 3.6 |
++=================+=====+=====+=====+=====+
+|  1.11           |  *  |  *  |  *  |  *  |
++-----------------+-----+-----+-----+-----+
+|  2.0            |     |  *  |  *  |  *  |
++-----------------+-----+-----+-----+-----+
 """
 
 setup(
