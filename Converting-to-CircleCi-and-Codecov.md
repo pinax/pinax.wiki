@@ -249,13 +249,16 @@ from setuptools import find_packages, setup
 LONG_DESCRIPTION = """
 .. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
     :target: https://pypi.python.org/pypi/pinax-app/
-===================
-Pinax Notifications
-===================
+
+=========
+Pinax App
+=========
+
 .. image:: https://img.shields.io/pypi/v/pinax-app.svg
     :target: https://pypi.python.org/pypi/pinax-app/
-.. image:: https://img.shields.io/badge/license-MIT-blue.svg
-    :target: https://pypi.python.org/pypi/pinax-app/
+
+\ 
+
 .. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
     :target: https://circleci.com/gh/pinax/pinax-app
 .. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
@@ -266,8 +269,13 @@ Pinax Notifications
     :target: https://github.com/pinax/pinax-app/pulls
 .. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
     :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
+
+\ 
+
 .. image:: http://slack.pinaxproject.com/badge.svg
     :target: http://slack.pinaxproject.com/
+.. image:: https://img.shields.io/badge/license-MIT-blue.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
 
 ``pinax-app`` is a useful app for the Django web framework.
  
@@ -275,18 +283,18 @@ Pinax Notifications
 
 Features
 --------
-* Good helpful stuff 
+* 
 
 Supported Django and Python Versions
 ------------------------------------
 
-+-----------------+-----+-----+-----+-----+
-| Django \ Python | 2.7 | 3.4 | 3.5 | 3.6 |
-+=================+=====+=====+=====+=====+
-| 1.11            |  *  |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+-----+
-| 2.0             |     |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+-----+
++------------------+-----+-----+-----+-----+
+| Django \\ Python | 2.7 | 3.4 | 3.5 | 3.6 |
++==================+=====+=====+=====+=====+
+|  1.11            |  *  |  *  |  *  |  *  |
++------------------+-----+-----+-----+-----+
+|  2.0             |     |  *  |  *  |  *  |
++------------------+-----+-----+-----+-----+
 """
 
 setup(
