@@ -281,10 +281,6 @@ Pinax App
  
 ``pinax-app`` does this and that.
 
-Features
---------
-* 
-
 Supported Django and Python Versions
 ------------------------------------
 
