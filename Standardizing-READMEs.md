@@ -15,13 +15,14 @@ We use [Github-flavored MarkDown](https://guides.github.com/features/mastering-m
 * About Pinax (short blurb)
 * App Name (i.e. "pinax-webanalytics")
 * Overview
-  * Features
+  * Features (if, applicable)
   * Supported Django and Python Versions
-* Documentation
+* Documentation (headings vary by app)
   * Installation
   * Getting Started
   * Usage
 * Change Log
+* History (if, applicable)
 * Contribute
 * Code of Conduct
 * Connect with Pinax
@@ -29,7 +30,6 @@ We use [Github-flavored MarkDown](https://guides.github.com/features/mastering-m
 
 ## Include If Applicable
 
-* History
 * Backwards Incompatible Changes
 * FAQs
 * App Demo 
