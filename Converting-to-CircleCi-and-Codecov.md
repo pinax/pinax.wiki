@@ -20,7 +20,7 @@ Use the following sample from real projects for CircleCi support. This configura
 ignore = E265,E501
 max-line-length = 100
 max-complexity = 10
-exclude = pinax/<app>/migrations/*
+exclude = **/*/migrations/*
 inline-quotes = double
 
 [isort]
@@ -28,16 +28,17 @@ multi_line_output=3
 known_django=django
 known_third_party=pinax
 sections=FUTURE,STDLIB,DJANGO,THIRDPARTY,FIRSTPARTY,LOCALFOLDER
-skip_glob=*/pinax/<app>/migrations/*
+include_trailing_comma=True
+skip_glob=**/*/migrations/*
 
 [coverage:run]
 source = pinax
-omit = pinax/<app>/conf.py,pinax/<app>/tests/*,pinax/<app>/migrations/*
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
 branch = true
 data_file = .coverage
 
 [coverage:report]
-omit = pinax/<app>/conf.py,pinax/<app>/tests/*,pinax/<app>/migrations/*
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
 exclude_lines =
     coverage: omit
 show_missing = True
@@ -246,6 +247,7 @@ This version of `setup.py` shows common configuration. App-specific data include
 ```python
 from setuptools import find_packages, setup
 
+VERSION = "0.0"
 LONG_DESCRIPTION = """
 .. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
     :target: https://pypi.python.org/pypi/pinax-app/
@@ -301,7 +303,7 @@ setup(
     description="<project description> for the Django web framework",
     name="pinax-app",
     long_description=LONG_DESCRIPTION,
-    version="0.0",
+    version=VERSION,
     url="http://github.com/pinax/pinax-app/",
     license="MIT",
     packages=find_packages(),
