@@ -15,7 +15,18 @@ Also covers updating the test matrix, coverage, import sorting, .gitignore, and 
 
 Use the following sample from real projects for CircleCi support. This configuration performs testing on Python v2.7, 3.4, 3.5, and 3.6 alongside Django v1.11, and 2.0. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
+Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The setup.py example below is appropriate for this snippet from setup.py:
+
+```
+    install_requires=[
+        "django-appconf>=1.0.1",
+        "django-user-account>=2.0.0",
+    ],
+```
+
 ```ini
+# setup.py
+
 [flake8]
 ignore = E265,E501
 max-line-length = 100
@@ -26,7 +37,7 @@ inline-quotes = double
 [isort]
 multi_line_output=3
 known_django=django
-known_third_party=pinax
+known_third_party=account,appconf,pinax
 sections=FUTURE,STDLIB,DJANGO,THIRDPARTY,FIRSTPARTY,LOCALFOLDER
 include_trailing_comma=True
 skip_glob=**/*/migrations/*
