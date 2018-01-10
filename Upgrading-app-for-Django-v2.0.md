@@ -13,7 +13,7 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 * User `django.shortcuts.render()` in place of deprecated `django.shortcuts.render_to_response()`.
 * Use `User.is_authenticated` and `User.is_anonymous` properties in place of deprecated `User.is_authenticated()` and `User.is_anonymous()` functions.
 * Remove references to removed `SessionAuthenticationMiddleware` class. It provided no functionality since session authentication is unconditionally enabled in Django 1.10.
-* Change `@register.assignment_tag` to `@register.simple_tag`.
+* Change `@register.assignment_tag` to `@register.simple_tag`. See [Simple Tag guidance](https://docs.djangoproject.com/en/2.0/howto/custom-template-tags/#simple-tags).
 * Update documentation for `INSTALLED_APPS` value as a list instead of a tuple, i.e. `INSTALLED_APPS = [ "app", ]`. Check for other settings with the same issue.
 * Search for uses of django.contrib.auth `User` model. Consider using `from django.contrib.auth import get_user_model` instead.
 
