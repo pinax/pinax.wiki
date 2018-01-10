@@ -25,7 +25,7 @@ Note the `[isort]` - `known_third_party` section should contain appropriate app 
 ```
 
 ```ini
-# setup.py
+# tox.ini
 
 [flake8]
 ignore = E265,E501
