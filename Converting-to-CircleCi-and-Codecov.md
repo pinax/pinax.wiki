@@ -18,12 +18,15 @@ Use the following sample from real projects for CircleCi support. This configura
 Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The `tox.ini` example below is appropriate for this snippet from `setup.py`:
 
 ```python
-    # setup.py
+# setup.py
 
+setup(
+    # other settings
     install_requires=[
         "django-appconf>=1.0.1",
         "django-user-account>=2.0.0",
     ],
+)
 ```
 
 ```ini
