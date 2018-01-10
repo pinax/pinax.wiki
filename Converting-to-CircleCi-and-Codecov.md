@@ -15,7 +15,7 @@ Also covers updating the test matrix, coverage, import sorting, .gitignore, and 
 
 Use the following sample from real projects for CircleCi support. This configuration performs testing on Python v2.7, 3.4, 3.5, and 3.6 alongside Django v1.11, and 2.0. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
-Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The setup.py example below is appropriate for this snippet from setup.py:
+Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The `tox.ini` example below is appropriate for this snippet from setup.py:
 
 ```
     install_requires=[
