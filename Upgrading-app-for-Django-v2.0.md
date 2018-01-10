@@ -8,7 +8,7 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 * Add `on_delete=models.CASCADE` (or some other value) to all `ForeignKey` and `OneToOne` model fields.
 * Use (or create) compat.py for import compatibility. Currently the only import issue we know is `mock` which did not exist in `unittest` until Python 3.3. See [pinax-announcements compat.py](https://github.com/pinax/pinax-announcements/blob/master/pinax/announcements/compat.py) for example imports, then use `from .compat import mock` for example.
 * Add URL namespacing. Add `app_name = "pinax_announcements"` or similar to urls.py.
-* Use django.urls instead of the old (removed) django.core.urlresolvers module.
+* Import from `django.urls` instead of `django.core.urlresolvers`.
 * Change `MIDDLEWARE_CLASSES` to `MIDDLEWARE` as per https://docs.djangoproject.com/en/1.11/topics/http/middleware/.
 * User `django.shortcuts.render()` in place of deprecated `django.shortcuts.render_to_response()`.
 * Use `User.is_authenticated` and `User.is_anonymous` properties in place of deprecated `User.is_authenticated()` and `User.is_anonymous()` functions.
