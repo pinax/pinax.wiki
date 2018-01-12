@@ -24,7 +24,7 @@ setup(
     # other settings
     install_requires=[
         "django-appconf>=1.0.1",
-        "django-user-account>=2.0.0",
+        "django-user-accounts>=2.0.0",
     ],
 )
 ```
