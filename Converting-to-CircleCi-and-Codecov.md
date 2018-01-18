@@ -361,5 +361,81 @@ setup(
 ## Update README
 
 * Convert README.rst to README.md. If this is required, be sure to update MANIFEST.in to reflect new name.
-* *Move all documentation* into README.
+* *Move all documentation* into README.md.
 * Organize README sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
+* [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+
+### `shell`
+
+> \`\`\`shell  
+> $ pip install pinax-eventlog  
+> \`\`\`  
+
+produces
+
+```shell
+$ pip install pinax-eventlog
+```
+
+### `python`
+
+> \`\`\`python  
+> 
+>     # myapp/apps.py  
+>   
+>     from django.apps import AppConfig  
+>     from django.db.models.signals import post_migrate  
+>   
+>     from myapp.signals import handlers  
+>   
+>     class MyAppConfig(AppConfig):  
+>         name = 'myapp'  
+>         verbose_name = 'My App'  
+>   
+>         def ready(self):  
+>             post_migrate.connect(handlers.create_notice_types, sender=self)  
+> \`\`\`  
+
+produces
+
+```python
+# myapp/apps.py
+
+from django.apps import AppConfig
+from django.db.models.signals import post_migrate
+
+from myapp.signals import handlers
+
+class MyAppConfig(AppConfig):
+    name = 'myapp'
+    verbose_name = 'My App'
+
+    def ready(self):
+        post_migrate.connect(handlers.create_notice_types, sender=self)
+```
+
+### `django`
+
+> \`\`\`django  
+> 
+>     {% testimonials as quotes %}  
+>     {% for quote in quotes %}  
+>     <p class="lead">  
+>         {{quote.text}}  
+>         {{quote.author}}  
+>     </p>  
+>     {% endfor %}  
+> 
+> \`\`\`
+
+produces
+  
+```django
+{% testimonials as quotes %}
+{% for quote in quotes %}
+<p class="lead">
+    {{quote.text}}
+    {{quote.author}}
+</p>
+{% endfor %}
+```
