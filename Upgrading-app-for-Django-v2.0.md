@@ -10,7 +10,7 @@ Bring a Pinax app into compliance with Django v2.0 by following these general st
 * Add URL namespacing. Add `app_name = "pinax_announcements"` or similar to urls.py.
 * Import from `django.urls` instead of `django.core.urlresolvers`.
 * Change `MIDDLEWARE_CLASSES` to `MIDDLEWARE` as per https://docs.djangoproject.com/en/1.11/topics/http/middleware/.
-* User `django.shortcuts.render()` in place of deprecated `django.shortcuts.render_to_response()`.
+* Use `django.shortcuts.render()` in place of deprecated `django.shortcuts.render_to_response()`.
 * Use `User.is_authenticated` and `User.is_anonymous` properties in place of deprecated `User.is_authenticated()` and `User.is_anonymous()` functions.
 * Remove references to removed `SessionAuthenticationMiddleware` class. It provided no functionality since session authentication is unconditionally enabled in Django 1.10.
 * Change `@register.assignment_tag` to `@register.simple_tag`. See [Simple Tag guidance](https://docs.djangoproject.com/en/2.0/howto/custom-template-tags/#simple-tags).
