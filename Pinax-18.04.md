@@ -10,3 +10,9 @@ Starter projects, apps, and themes will be 18.04
 * bring pinax-documents and "documents" starter project up to snuff and add to 18.04 Candidate apps
 
 ## Timeline
+
+* March — work on existing and new apps, projects and themes
+* ? — go into triage mode deciding which apps and projects to include and finishing them off
+* April 15 – freeze on apps
+* April 22 (approx) — release candidate of projects
+* April 30 (approx) — 18.04 tagged
