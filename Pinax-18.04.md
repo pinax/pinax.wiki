@@ -9,6 +9,11 @@ Starter projects, apps, and themes will be 18.04
 * improve pinax-cli and starter projects to support both Django 1.11 and 2.0
 * bring pinax-documents and "documents" starter project up to snuff and add to 18.04 Candidate apps
 
+## Backlog
+
+* progress on [groupware features](https://github.com/pinax/pinax-starter-projects/wiki/Groupware-Starter-Project)
+* progress on symposium / conference / event features
+
 ## Timeline
 
 * March — work on existing and new apps, projects and themes
