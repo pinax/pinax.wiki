@@ -9,6 +9,7 @@ Starter projects, apps, and themes will be 18.04
 * improve pinax-cli and starter projects to support both Django 1.11 and 2.0
 * bring pinax-documents and "documents" starter project up to snuff and add to 18.04 Candidate apps
 * improve documentation (main docs, onboarding, what about DUA and Stripe docs?), Graham has a PR outstanding: https://github.com/pinax/pinax/pull/134
+* resolve templates/javascript file issues and include static file guidance in improved docs
 * possibly introduce new tutorial
 
 ## Backlog
