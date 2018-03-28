@@ -8,11 +8,17 @@ Starter projects, apps, and themes will be 18.04
 * remove DUA dependency to allow a wider audience
 * improve pinax-cli and starter projects to support both Django 1.11 and 2.0
 * bring pinax-documents and "documents" starter project up to snuff and add to 18.04 Candidate apps
+* improve documentation (main docs, onboarding, what about DUA and Stripe docs?), Graham has a PR outstanding: https://github.com/pinax/pinax/pull/134
+* possibly introduce new tutorial
 
 ## Backlog
 
 * progress on [groupware features](https://github.com/pinax/pinax-starter-projects/wiki/Groupware-Starter-Project)
-* progress on symposium / conference / event features
+* progress on symposium / conference / event features (see also: https://github.com/pinax/pinax-starter-projects/wiki/Conference-Starter-Project)
+* package deployment automation: https://circleci.com/blog/continuously-deploying-python-packages-to-pypi-with-circleci
+* increased test coverage
+* other demo projects?
+* issue/PR backlog
 
 ## Timeline
 
