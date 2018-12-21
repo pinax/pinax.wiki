@@ -12,6 +12,7 @@ Starter projects, apps, and themes will be 18.04
 * improve documentation (main docs, onboarding, what about DUA and pinax-stripe docs?), Graham has a PR outstanding: https://github.com/pinax/pinax/pull/134 (now merged)
 * resolve templates/javascript file issues and include static file guidance in improved docs
 * possibly introduce new tutorial
+* fix team@pinaxprojects.com email
 
 ## Backlog
 
