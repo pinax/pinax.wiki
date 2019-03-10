@@ -16,7 +16,8 @@ Starter projects, apps, and themes will be 18.04
 * improve documentation (main docs, REAMDE docs, what about DUA and pinax-stripe docs?)
 * continue to improve onboarding docs (tutorial, CONTRIBUTING.md, see also Graham's how to contribute update: https://github.com/pinax/pinax/pull/134 (now merged))
 * fix team@pinaxprojects.com email, any other out-of-date info, standardize order of settings.py files
-* update licenses, standardize CONTRIBUTING.md, AUTHORS files, etc.
+* standardize CONTRIBUTING.md, AUTHORS files, etc.
+* update licenses (this has been done for all apps included in most recent release + pinax-cli, pinax-templates, pinax-starter-app)
 
 ## Backlog
 
