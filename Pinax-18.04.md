@@ -6,7 +6,7 @@ Starter projects, apps, and themes will be 18.04
 
 * bug fixes after the 18.01 release
 * improve pinax-cli and starter projects/apps to support Django 1.11?, 2.0, 2.2
-* when will Python 2 support be dropped?
+* when will Python 2 support be dropped? Support for Python 3.4 is deprecated after March 2019
 * make decisions about some of the long-standing PRs and issues feature requests in repos such as Symposion
 * add missing templates
 * bring pinax-documents and "documents" starter project up to snuff and add to 18.04 Candidate apps
