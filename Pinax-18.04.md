@@ -17,7 +17,8 @@ Starter projects, apps, and themes will be 18.04
 * continue to improve onboarding docs (tutorial, CONTRIBUTING.md, see also Graham's how to contribute update: https://github.com/pinax/pinax/pull/134 (now merged))
 * fix team@pinaxprojects.com email, any other out-of-date info, standardize order of settings.py files
 * standardize CONTRIBUTING.md, AUTHORS files, etc.
-* update licenses (this has been done for all apps included in most recent release + pinax-cli, pinax-templates, pinax-starter-app)
+* update licenses (this has been done for all apps included in most recent release + pinax-cli, pinax-templates, pinax-starter-app); need to update README footer
+* make code fencing indentation standard
 
 ## Backlog
 
