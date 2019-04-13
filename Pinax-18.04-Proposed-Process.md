@@ -1,0 +1,493 @@
+# Table of Contents
+
+* [Overview](#overview)
+* [Community](#community)
+* [Add or Update CircleCi Configuration](#add-or-update-circleci-configuration)
+* [Convert tox.ini](#convert-toxini)
+* [Add CodeCov Support](#add-codecov-support)
+* [Update setup.py](#update-setuppy)
+* [Improve Packaging](#improve-packaging)
+* [Update README.md](#update-readmemd)
+* [Code-Fencing Example](#code-fencing-example)
+* [Improve .gitignore](#improve-gitignore)
+
+## Overview
+
+The 18.01 release focused on adding support for Django 2.0, dropping Django 1.8, 1.9, 1.10 and Python 3.3 support, converting to CircleCI and CodeCov, changing app README.md layout, and moving docs to the README.mds. Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0). 
+
+The 18.04 release will focus on dropping support for Python 2.7, 3.4 and Django 1.1, and adding support for Python 3.7 and Django 2.2. Whether Django 2.0, 2.1, and 2.2 or only Django 2.1 and 2.2 will be supported is undecided.
+
+We will continue to update apps not included in the 18.01 release.
+
+We will improve our project, app, and community docs.
+
+We will also work on making README.mds more accurate and consistent by verifying badge accuracy, standardizing code fencing, adding features info and updating change logs, where needed.
+
+Michael has also asked that Pinax support https://github.com/ambv/black. See: https://github.com/pinax/pinax/issues/146
+
+## Community
+
+* Verify LICENSE up-to-date
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax-wiki/issues/27
+* Make AUTHORS files consistent in style and up-to-date across all projects/apps
+* Add patches, where needed
+* Mark deprecated repos as deprecated, especially in subject line
+
+## Add or Update CircleCi Configuration
+
+For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated to drop/add support. For those that weren't, any existing `.travis.yml` will need to be deleted, a current `.circleci/config.yml` will need to be added to the project base, and the project will need to be enabled in the CircleCI dashboard by a maintainer with access.
+
+```yaml
+version: 2.0
+
+common: &common
+  working_directory: ~/repo
+  steps:
+    - checkout
+    - restore_cache:
+        keys:
+          - v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+    - run:
+        name: install dependencies
+        command: pip install --user tox
+    - run:
+        name: run tox
+        command: ~/.local/bin/tox
+    - run:
+        name: upload coverage report
+        command: |
+           if [[ "$UPLOAD_COVERAGE" != 0 ]]; then
+               PATH=$HOME/.local/bin:$PATH
+               pip install --user codecov
+               coverage xml
+               ~/.local/bin/codecov --required -X search gcov pycov -f coverage.xml --flags $CIRCLE_JOB
+           fi
+    - save_cache:
+        paths:
+          - .tox
+          - ~/.cache/pip
+          - ~/.local
+          - ./eggs
+        key: v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+
+jobs:
+  lint:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          - TOXENV=checkqa
+          - UPLOAD_COVERAGE=0
+  py35dj20:
+    <<: *common
+    docker:
+      - image: circleci/python:3.5
+        environment:
+          TOXENV=py35-dj20
+  py35dj21:
+    <<: *common
+    docker:
+      - image: circleci/python:3.5
+        environment:
+          TOXENV=py35-dj21
+  py35dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.5
+        environment:
+          TOXENV=py35-dj22
+  py36dj20:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj20
+  py36dj21:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj21
+  py36dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj22
+  py37dj20:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj20
+  py37dj21:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj21
+  py37dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj22
+          
+workflows:
+  version: 2
+  test:
+    jobs:
+      - lint
+      - py35dj20
+      - py35dj21
+      - py35dj22
+      - py36dj20
+      - py36dj21
+      - py36dj22
+      - py37dj20
+      - py37dj21
+      - py37dj22
+```
+
+## Convert tox.ini
+  
+The following could be used in the new release. This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2 (whether Django 2.0, 2.1, and 2.2 will all be supported is undecided). It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+
+Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The `tox.ini` example below is appropriate for this snippet from `setup.py`:
+
+```python
+# setup.py
+
+setup(
+    # other settings
+    install_requires=[
+        "django-appconf>=1.0.1",
+        "django-user-accounts>=2.0.0",
+    ],
+)
+```
+
+```ini
+# tox.ini
+
+[flake8]
+ignore = E265,E501
+max-line-length = 100
+max-complexity = 10
+exclude = **/*/migrations/*
+inline-quotes = double
+
+[isort]
+multi_line_output=3
+known_django=django
+known_third_party=account,appconf,pinax
+sections=FUTURE,STDLIB,DJANGO,THIRDPARTY,FIRSTPARTY,LOCALFOLDER
+include_trailing_comma=True
+skip_glob=**/*/migrations/*
+
+[coverage:run]
+source = pinax
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
+branch = true
+data_file = .coverage
+
+[coverage:report]
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
+exclude_lines =
+    coverage: omit
+show_missing = True
+
+[tox]
+envlist =
+    checkqa,
+    py35-dj{20,21,22}
+    py36-dj{20,21,22}
+    py37-dj{20,21,22}
+    
+[testenv]
+passenv = CI CIRCLECI CIRCLE_*
+deps =
+    coverage
+    codecov
+    dj20: Django<2.1
+    dj21: Django<2.2
+    dj22: Django<2.3
+    master: https://github.com/django/django/tarball/master
+
+usedevelop = True
+commands =
+    coverage run setup.py test
+    coverage report -m --skip-covered
+
+[testenv:checkqa]
+commands =
+    flake8 pinax
+    isort --recursive --check-only --diff pinax -sp tox.ini
+deps =
+    flake8 == 3.4.1
+    flake8-quotes == 0.11.0
+    isort == 4.2.15
+```
+
+## Add CodeCov Support
+
+TODO
+
+## Update setup.py
+
+We need to review our packaging process and incorporate any applicable new best practices
+
+This version of `setup.py` shows common configuration. App-specific data includes:
+
+* `description`
+* `name`
+* `version`
+* `url`
+* `package_data` - app name without the typical `pinax-` prefix
+* `install_requires`
+* `tests_require`
+
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
+
+```python
+from setuptools import find_packages, setup
+
+VERSION = "0.0"
+LONG_DESCRIPTION = """
+.. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+
+=========
+Pinax App
+=========
+
+.. image:: https://img.shields.io/pypi/v/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+
+\ 
+
+.. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
+    :target: https://circleci.com/gh/pinax/pinax-app
+.. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
+    :target: https://codecov.io/gh/pinax/pinax-app
+.. image:: https://img.shields.io/github/contributors/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/graphs/contributors
+.. image:: https://img.shields.io/github/issues-pr/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls
+.. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
+
+\ 
+
+.. image:: http://slack.pinaxproject.com/badge.svg
+    :target: http://slack.pinaxproject.com/
+.. image:: https://img.shields.io/badge/license-MIT-blue.svg
+    :target: https://opensource.org/licenses/MIT/
+
+\ 
+
+``pinax-app`` is a useful app for the Django web framework.
+ 
+``pinax-app`` does this and that.
+
+Supported Django and Python Versions
+------------------------------------
+
++-----------------+-----+-----+-----+
+| Django / Python | 3.5 | 3.6 | 3.7 |
++=================+=====+=====+=====+
+|  2.0            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  2.1            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  2.2            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+"""
+
+setup(
+    author="Pinax Team",
+    author_email="team@pinaxprojects.com",
+    description="<project description> for the Django web framework",
+    name="pinax-app",
+    long_description=LONG_DESCRIPTION,
+    version=VERSION,
+    url="http://github.com/pinax/pinax-app/",
+    license="MIT",
+    packages=find_packages(),
+    package_data={
+        "app_name": []
+    },
+    install_requires=[
+    ],
+    tests_require=[
+    ],
+    test_suite="runtests.runtests",
+    classifiers=[
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Framework :: Django",
+        "Framework :: Django :: 2.0",
+        "Framework :: Django :: 2.1",
+        "Framework :: Django :: 2.2",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Framework :: Django",
+        "Framework :: Django :: 2.0",
+        "Framework :: Django :: 2.1",
+        "Framework :: Django :: 2.2",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3.5",
+        "Programming Language :: Python :: 3.6",
+        "Programming Language :: Python :: 3.7",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+    ],
+    zip_safe=False
+)
+```
+
+## Improve Packaging
+
+* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine; See: https://github.com/pinax/pinax/issues/144
+* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release; See: https://github.com/pinax/pinax-starter-app/issues/24
+* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com); See: https://github.com/pinax/pinax/issues/139
+* Make setup.py content order consistent across all apps
+* Make sure we are consistent with SemVer
+
+## Update README.md
+
+* Continue to organize README sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md) (this has already been done in the README.mds of apps included in the last release).
+* Convert README.rst to README.md if needed, making sure to update the MANIFEST.in to reflect new file name.
+* *Move all documentation* into README.md.
+* Verify badges are in place and accurate (also in setup.py)
+* Add features section/info, if possible (also in setup.py)
+* Make change logs more accurate, if needed
+* Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+
+## Code-Fencing Example
+
+### `shell`
+
+> \`\`\`shell  
+> $ pip install pinax-eventlog  
+> \`\`\`  
+
+produces
+
+```shell
+$ pip install pinax-eventlog
+```
+
+### `python`
+
+> \`\`\`python  
+> 
+>     # myapp/apps.py  
+>   
+>     from django.apps import AppConfig  
+>     from django.db.models.signals import post_migrate  
+>   
+>     from myapp.signals import handlers  
+>   
+>     class MyAppConfig(AppConfig):  
+>         name = 'myapp'  
+>         verbose_name = 'My App'  
+>   
+>         def ready(self):  
+>             post_migrate.connect(handlers.create_notice_types, sender=self)  
+> \`\`\`  
+
+produces
+
+```python
+# myapp/apps.py
+
+from django.apps import AppConfig
+from django.db.models.signals import post_migrate
+
+from myapp.signals import handlers
+
+class MyAppConfig(AppConfig):
+    name = 'myapp'
+    verbose_name = 'My App'
+
+    def ready(self):
+        post_migrate.connect(handlers.create_notice_types, sender=self)
+```
+
+### `django`
+
+> \`\`\`django  
+> 
+>     {% testimonials as quotes %}  
+>     {% for quote in quotes %}  
+>     <p class="lead">  
+>         {{quote.text}}  
+>         {{quote.author}}  
+>     </p>  
+>     {% endfor %}  
+> 
+> \`\`\`
+
+produces
+  
+```django
+{% testimonials as quotes %}
+{% for quote in quotes %}
+<p class="lead">
+    {{quote.text}}
+    {{quote.author}}
+</p>
+{% endfor %}
+```
+
+## Improve .gitignore
+
+Apps included in the last release should already have an up-to-date .gitignore. Although we need to add or update the .gitignore in other apps, before doing so, take a moment to check that you are not removing anything important in the process. Note: pinax-images .gitignore includes additional info.
+
+```
+MANIFEST
+.DS_Store
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+docs/_build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+*.eggs
+.python-version
+
+# Pipfile
+Pipfile
+Pipfile.lock
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# IDEs
+.idea/
+```
