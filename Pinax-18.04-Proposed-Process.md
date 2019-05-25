@@ -15,7 +15,7 @@
 
 The 18.01 release focused on adding support for Django 2.0, dropping Django 1.8, 1.9, 1.10 and Python 3.3 support, converting to CircleCI and CodeCov, changing app README.md layout, and moving docs to the README.mds. Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0). 
 
-The 18.04 release will focus on dropping support for Python 2.7, 3.4 and Django 1.1, and adding support for Python 3.7 and Django 2.2. Whether Django 2.0, 2.1, and 2.2 or only Django 2.1 and 2.2 will be supported is undecided.
+The 18.04 release will focus on dropping support for Python 2.7 and Django 1.11 [(Support for Python 2.7 and Django 1.11 ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django), and adding support for Python 3.7 and Django 2.2. Whether Django 2.0, 2.1, and 2.2 or only Django 2.1 and 2.2 will be supported is undecided. If Django 2.0 is not supported, Python 3.4 support can be dropped.
 
 We will continue to update apps not included in the 18.01 release.
 
