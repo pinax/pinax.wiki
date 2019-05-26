@@ -15,9 +15,9 @@
 
 The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included.
 
-Work completed in apps included in the 18.01 release:
+Updated completed in the 18.01 release:
 * Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
-* Added support for Django 2.0
+* Added support for Django 2.0 (See: [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0))
 * Converted from Travis CI to CircleCI and CodeCov (See: [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov))
 * Changed app README.md layouts
 * Moved docs to README.mds
@@ -26,12 +26,14 @@ Work completed in apps included in the 18.01 release:
 
 ## Pinax 18.04 Release Overview
 
-Work proposed for the 18.01 release:
+Updates proposed for the 18.01 release:
 * Drop support for Django 1.11 and Python 2.7 [(official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
 * Continue to support Django 2.0 (if Django 2.0 is not supported, Python 3.4 support can be dropped)
 * Add support for Django 2.1, 2.2 and Python 3.7
+* Upgrade tox and remove references to ```detox```, which has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
+* Add support for [Black](https://github.com/python/black) (
 
-Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0). 
+Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov). 
 
 We will continue to update apps not included in the 18.01 release.
 
@@ -39,7 +41,7 @@ We will improve our project, app, and community docs.
 
 We will also work on making README.mds more accurate and consistent by verifying badge accuracy, standardizing code fencing, adding features info and updating change logs, where needed.
 
-Michael has also asked that Pinax support https://github.com/ambv/black. See: https://github.com/pinax/pinax/issues/146
+See also: https://github.com/pinax/pinax/issues/146
 
 ## Community
 
