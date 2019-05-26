@@ -1,6 +1,7 @@
 # Table of Contents
 
-* [Overview](#overview)
+* [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
+* [Pinax 18.04 Release Overview](#pinax-1804-release-overview)
 * [Community](#community)
 * [Add or Update CircleCi Configuration](#add-or-update-circleci-configuration)
 * [Convert tox.ini](#convert-toxini)
@@ -13,7 +14,7 @@
 
 ## Pinax 18.01 Release Overview
 
-The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included.
+The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included. Most updates are explained in [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
 
 Updated completed in the 18.01 release:
 * Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
@@ -26,16 +27,18 @@ Updated completed in the 18.01 release:
 
 ## Pinax 18.04 Release Overview
 
+Anytime possible, we will included apps in the 18.04 release that were not included in the 18.01 release.
+
 Updates proposed for the 18.01 release:
-* Drop support for Django 1.11 and Python 2.7 [(official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
+* Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
 * Continue to support Django 2.0 (if Django 2.0 is not supported, Python 3.4 support can be dropped)
 * Add support for Django 2.1, 2.2 and Python 3.7
-* Upgrade tox and remove references to ```detox```, which has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
-* Add support for [Black](https://github.com/python/black) (
+* Upgrade tox and remove references to `detox`, which has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
+* Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
+* For apps included in 18.04 release that were not included in the 18.01 release, convert from Travis CI to CircleCI and CodeCov
+* Update `tox.ini` and `.circleci/config.yml` files with current test matrix info
 
 Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov). 
-
-We will continue to update apps not included in the 18.01 release.
 
 We will improve our project, app, and community docs.
 
