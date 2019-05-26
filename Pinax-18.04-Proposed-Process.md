@@ -11,11 +11,27 @@
 * [Code-Fencing Example](#code-fencing-example)
 * [Improve .gitignore](#improve-gitignore)
 
-## Overview
+## Pinax 18.01 Release Overview
 
-The 18.01 release focused on adding support for Django 2.0, dropping Django 1.8, 1.9, 1.10 and Python 3.3 support, converting to CircleCI and CodeCov, changing app README.md layout, and moving docs to the README.mds. Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0). 
+The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included.
 
-The 18.04 release will focus on dropping support for Python 2.7 and Django 1.11 [(Support for Python 2.7 and Django 1.11 ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django), and adding support for Python 3.7 and Django 2.2. Most likely Django 2.0, 2.1, and 2.2 will be supported. If Django 2.0 is not supported, Python 3.4 support can be dropped.
+Work completed in apps included in the 18.01 release:
+* Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
+* Added support for Django 2.0
+* Converted from Travis CI to CircleCI and CodeCov (See: [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov))
+* Changed app README.md layouts
+* Moved docs to README.mds
+* Updated setup.py format
+* Updated .gitignore
+
+## Pinax 18.04 Release Overview
+
+Work proposed for the 18.01 release:
+* Drop support for Django 1.11 and Python 2.7 [(official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
+* Continue to support Django 2.0 (if Django 2.0 is not supported, Python 3.4 support can be dropped)
+* Add support for Django 2.1, 2.2 and Python 3.7
+
+Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0). 
 
 We will continue to update apps not included in the 18.01 release.
 
@@ -78,6 +94,12 @@ jobs:
         environment:
           - TOXENV=checkqa
           - UPLOAD_COVERAGE=0
+  py34dj20:
+    <<: *common
+    docker:
+      - image: circleci/python:3.4
+        environment:
+          TOXENV=py34-dj20
   py35dj20:
     <<: *common
     docker:
@@ -138,6 +160,7 @@ workflows:
   test:
     jobs:
       - lint
+      - py34dj20
       - py35dj20
       - py35dj21
       - py35dj22
@@ -151,7 +174,7 @@ workflows:
 
 ## Convert tox.ini
   
-The following could be used in the new release. This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2 (whether Django 2.0, 2.1, and 2.2 will all be supported is undecided). It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+The following could be used in the new release. This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
 Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The `tox.ini` example below is appropriate for this snippet from `setup.py`:
 
@@ -200,6 +223,7 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
+    py34-dj{20}
     py35-dj{20,21,22}
     py36-dj{20,21,22}
     py37-dj{20,21,22}
