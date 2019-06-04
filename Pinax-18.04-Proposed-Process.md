@@ -6,8 +6,9 @@
 * [Add or Update CircleCi Configuration](#add-or-update-circleci-configuration)
 * [Convert tox.ini](#convert-toxini)
 * [Add CodeCov Support](#add-codecov-support)
-* [Update setup.py](#update-setuppy)
 * [Improve Packaging](#improve-packaging)
+* [Update setup.cfg](#update-setupcfg)
+* [Update setup.py](#update-setuppy)
 * [Update README.md](#update-readmemd)
 * [Code-Fencing Example](#code-fencing-example)
 * [Improve .gitignore](#improve-gitignore)
@@ -263,9 +264,17 @@ deps =
 
 TODO
 
+## Improve Packaging
+
+* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine; See: https://github.com/pinax/pinax/issues/144
+* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release; See: https://github.com/pinax/pinax-starter-app/issues/24
+* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com); See: https://github.com/pinax/pinax/issues/139
+* Make setup.py content order consistent across all apps
+* Make sure we are consistent with SemVer
+
 ## Update setup.cfg
 
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg. See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info. The univeral wheel syntax is:
+If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead. See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info. The univeral wheel syntax is:
 
 ```python
 [bdist_wheel]
@@ -385,14 +394,6 @@ setup(
     zip_safe=False
 )
 ```
-
-## Improve Packaging
-
-* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine; See: https://github.com/pinax/pinax/issues/144
-* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release; See: https://github.com/pinax/pinax-starter-app/issues/24
-* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com); See: https://github.com/pinax/pinax/issues/139
-* Make setup.py content order consistent across all apps
-* Make sure we are consistent with SemVer
 
 ## Update README.md
 
