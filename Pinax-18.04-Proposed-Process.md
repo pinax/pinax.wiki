@@ -262,6 +262,8 @@ deps =
 
 ## Add CodeCov Support
 
+Do we need to upgrade CodeCov?
+
 TODO
 
 ## Improve Packaging
@@ -271,6 +273,7 @@ TODO
 * Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com); See: https://github.com/pinax/pinax/issues/139
 * Make setup.py content order consistent across all apps
 * Make sure we are consistent with SemVer
+* Consider adding ```check-manifest``` and ```python setup.py``` check tox.ini; See: https://github.com/pypa/sampleproject/blob/master/tox.ini
 
 ## Update setup.cfg
 
