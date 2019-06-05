@@ -2,6 +2,7 @@
 
 * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
 * [Pinax 18.04 Release Overview](#pinax-1804-release-overview)
+* [Pinax Starter App](#pinax-starter-app)
 * [Community](#community)
 * [Add or Update CircleCi Configuration](#add-or-update-circleci-configuration)
 * [Convert tox.ini](#convert-toxini)
@@ -48,11 +49,15 @@ We will also work on making README.mds more accurate and consistent by verifying
 
 See also: https://github.com/pinax/pinax/issues/146
 
+## Pinax Starter App
+
+[Pinax Starter App](https://github.com/pinax/pinax-starter-app) should be updated to reflect the most up-to-date Pinax app best practices.
+
 ## Community
 
 * Verify LICENSE up-to-date
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax-wiki/issues/27
-* Make AUTHORS files consistent in style and up-to-date across all projects/apps
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax/issues/149
+* Make AUTHORS files consistent in style and up-to-date across all projects/apps; See: https://github.com/pinax/pinax/issues/148
 * Add patches, where needed
 * Mark deprecated repos as deprecated, especially in subject line
 
