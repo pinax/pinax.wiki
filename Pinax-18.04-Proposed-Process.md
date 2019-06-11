@@ -33,7 +33,7 @@ Anytime possible, we will included apps in the 18.04 release that were not inclu
 
 Updates proposed for the 18.04 release:
 * Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
-* Continue to support Django 2.0 (if Django 2.0 is not supported, Python 3.4 support can be dropped)
+* Drop support for Django 2.0 (then Python 3.4 support can also be dropped; Django 2.0 end-of-life is April 2019, Python 3.4 end-of-life is March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Add support for Django 2.1, 2.2 and Python 3.7
 * Upgrade tox and remove references to `detox`, which has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
 * Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
@@ -106,12 +106,6 @@ jobs:
         environment:
           - TOXENV=checkqa
           - UPLOAD_COVERAGE=0
-  py34dj20:
-    <<: *common
-    docker:
-      - image: circleci/python:3.4
-        environment:
-          TOXENV=py34-dj20
   py35dj20:
     <<: *common
     docker:
@@ -172,7 +166,6 @@ workflows:
   test:
     jobs:
       - lint
-      - py34dj20
       - py35dj20
       - py35dj21
       - py35dj22
@@ -237,7 +230,6 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py34-dj{20}
     py35-dj{20,21,22}
     py36-dj{20,21,22}
     py37-dj{20,21,22}
@@ -351,15 +343,13 @@ Pinax App
 Supported Django and Python Versions
 ------------------------------------
 
-+-----------------+-----+-----+-----+-----+
-| Django / Python | 3.4 | 3.5 | 3.6 | 3.7 |
-+=================+=====+=====+=====+=====+
-|  2.0            |  *  |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+-----+
-|  2.1            |     |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+-----+
-|  2.2            |     |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+-----+
++-----------------+-----+-----+-----+
+| Django / Python | 3.5 | 3.6 | 3.7 |
++=================+=====+=====+=====+
+|  2.1            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  2.2            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
 """
 
 setup(
@@ -395,7 +385,6 @@ setup(
         "Framework :: Django :: 2.1",
         "Framework :: Django :: 2.2",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.4",
         "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
