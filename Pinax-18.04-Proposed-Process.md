@@ -188,6 +188,8 @@ workflows:
   
 The following could be used in the new release. This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
+`flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
+
 Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. The `tox.ini` example below is appropriate for this snippet from `setup.py`:
 
 ```python
@@ -260,9 +262,9 @@ commands =
     flake8 pinax
     isort --recursive --check-only --diff pinax -sp tox.ini
 deps =
-    flake8 == 3.4.1
-    flake8-quotes == 0.11.0
-    isort == 4.2.15
+    flake8 == 3.7.7
+    flake8-quotes == 2.0.1
+    isort == 4.3.20
 ```
 
 ## Add CodeCov Support
