@@ -1,10 +1,10 @@
 # Table of Contents
 
 * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
-* [Pinax 19.06 Release Overview](#pinax-1906-release-overview)
+* [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
 * [Pinax Starter App](#pinax-starter-app)
-* [Community](#community)
-* [Add or Update CircleCi Configuration](#add-or-update-circleci-configuration)
+* [Files to Include](#files-to-include)
+* [Update CircleCi Configuration](#update-circleci-configuration)
 * [Convert tox.ini](#convert-toxini)
 * [Add CodeCov Support](#add-codecov-support)
 * [Improve Packaging](#improve-packaging)
@@ -12,7 +12,9 @@
 * [Update setup.py](#update-setuppy)
 * [Update README.md](#update-readmemd)
 * [Code-Fencing Example](#code-fencing-example)
+* [Community Files](#community-files)
 * [Improve .gitignore](#improve-gitignore)
+* [Special Instructions for Apps Not Included in 18.01](#special-instructions-for-apps-not-included-in-1801)
 
 ## Pinax 18.01 Release Overview
 
@@ -27,25 +29,17 @@ Updated completed in the 18.01 release:
 * Updated setup.py format
 * Updated .gitignore
 
-## Pinax 19.06 Release Overview
+## Pinax 19.xx Release Overview
 
-Anytime possible, we will included apps in the 19.06 release that were not included in the 18.01 release.
-
-Updates proposed for the 19.06 release:
+High level-updates proposed for the 19.xx release:
 * Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
-* Drop support for Django 2.0 (then Python 3.4 support can also be dropped; Django 2.0 end-of-life is April 2019, Python 3.4 end-of-life is March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
+* Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life is April 2019, Python 3.4 end-of-life is March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Add support for Django 2.1, 2.2 and Python 3.7
-* Upgrade tox and remove references to `detox`, which has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
 * Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
-* For apps included in 19.06 release that were not included in the 18.01 release, convert from Travis CI to CircleCI and CodeCov
-* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; see .gitignore)
-* Update `tox.ini` and `.circleci/config.yml` files with current test matrix info
+* Improve README.mds and community docs
+* Add auto-package publish using CircleCI (Michael has offered to assist with this)
 
-Apps included in the 18.01 release have gone through the updates recorded in Pinax planning files [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov). 
-
-We will improve our project, app, and community docs.
-
-We will also work on making README.mds more accurate and consistent by verifying badge accuracy, standardizing code fencing, adding features info and updating change logs, where needed.
+The 19.xx release will focus on apps that were included in the 18.01 release. Although not the focus of the release, if possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
 
 See also: https://github.com/pinax/pinax/issues/146
 
@@ -53,17 +47,40 @@ See also: https://github.com/pinax/pinax/issues/146
 
 [Pinax Starter App](https://github.com/pinax/pinax-starter-app) should be updated to reflect the most up-to-date Pinax app best practices.
 
-## Community
+## Files to Include
 
-* Verify LICENSE up-to-date
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax/issues/149
-* Make AUTHORS files consistent in style and up-to-date across all projects/apps; See: https://github.com/pinax/pinax/issues/148
-* Add patches, where needed
-* Mark deprecated repos as deprecated, especially in subject line
+All apps should include:
 
-## Add or Update CircleCi Configuration
+```
+.circleci/config.yml
+.coveragerc
+.gitignore
+AUTHORS
+CONTRIBUTING.md
+LICENSE
+Makefile
+MANIFEST.in
+README.md
+runtests.py
+setup.cfg
+setup.py
+tox.ini
+```
 
-For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated to drop/add support. For those that weren't, any existing `.travis.yml` will need to be deleted, a current `.circleci/config.yml` will need to be added to the project base, and the project will need to be enabled in the CircleCI dashboard by a maintainer with access.
+All apps that have models should include:
+
+```
+makemigrations.py
+```
+
+Please note:
+* In Makefile and elsewhere, changed references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
+
+## Update CircleCi Configuration
+
+Update `.circleci/config.yml` files with current test matrix info
+
+Note the additional `- v2-deps` is not a typo. It's for caching and should be added to all app `config.yml` files.
 
 ```yaml
 version: 2.0
@@ -75,6 +92,7 @@ common: &common
     - restore_cache:
         keys:
           - v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+          - v2-deps-
     - run:
         name: install dependencies
         command: pip install --user tox
@@ -179,7 +197,9 @@ workflows:
 
 ## Convert tox.ini
   
-The following could be used in the new release. This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+Update `tox.ini` files with current test matrix info
+
+This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
 `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
@@ -261,8 +281,6 @@ deps =
 
 ## Add CodeCov Support
 
-Do we need to upgrade CodeCov?
-
 TODO
 
 ## Improve Packaging
@@ -273,6 +291,7 @@ TODO
 * Make setup.py content order consistent across all apps
 * Make sure we are consistent with SemVer
 * Consider adding ```check-manifest``` and ```python setup.py``` check tox.ini; See: https://github.com/pypa/sampleproject/blob/master/tox.ini
+* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; see .gitignore)
 
 ## Update setup.cfg
 
@@ -396,10 +415,9 @@ setup(
 
 ## Update README.md
 
-* Continue to organize README sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md) (this has already been done in the README.mds of apps included in the last release).
-* Convert README.rst to README.md if needed, making sure to update the MANIFEST.in to reflect new file name.
-* *Move all documentation* into README.md.
-* Verify badges are in place and accurate (also in setup.py)
+* For apps included in the 18.01 release, README.rst files should have already been converted into README.md files, with the MANIFEST.in reflecting the new file name ending. Docs should have been moved to the READMEs and the READMEs organized into sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
+* Add README.md patches, where needed (Patrick has created these in the past)
+* Verify README.md badges are in place and accurate (also in setup.py)
 * Add features section/info, if possible (also in setup.py)
 * Make change logs more accurate, if needed
 * Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
@@ -481,11 +499,16 @@ produces
 {% endfor %}
 ```
 
+## Community
+
+* Verify LICENSE up-to-date (are all of the license dates correct?)
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax/issues/149
+* Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? See: https://github.com/pinax/pinax/issues/148
+* Mark deprecated repos as deprecated, especially in subject line
+
 ## Improve .gitignore
 
-Apps included in the last release should already have an up-to-date .gitignore. Although we need to add or update the .gitignore in other apps, before doing so, take a moment to check that you are not removing anything important in the process. Note: pinax-images .gitignore includes additional info.
-
-If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
+Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
 
 ```
 MANIFEST
@@ -533,3 +556,9 @@ coverage.xml
 # IDEs
 .idea/
 ```
+
+## Special Instructions for Apps Not Included in 18.01
+
+For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated to drop/add support. For those that weren't, any existing `.travis.yml` will need to be deleted, a current `.circleci/config.yml` will need to be added to the project base, and the project will need to be enabled in the CircleCI dashboard by a maintainer with access.
+
+Before updating a .gitignore, take a moment to check that you are not removing anything important in the process. Note: pinax-images .gitignore includes additional info.
