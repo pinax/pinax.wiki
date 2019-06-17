@@ -73,8 +73,7 @@ All apps that have models should include:
 makemigrations.py
 ```
 
-Please note:
-* In Makefile and elsewhere, changed references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
+Note: In Makefile and elsewhere, change references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
 
 ## Update CircleCi Configuration
 
@@ -281,7 +280,17 @@ deps =
 
 ## Add CodeCov Support
 
-TODO
+Change `app` to the name of the app
+
+```
+[run]
+source = pinax
+omit = pinax/app/tests/*,pinax/app/admin.py
+branch = 1
+
+[report]
+omit = pinax/app/tests/*,pinax/app/admin.py
+```
 
 ## Improve Packaging
 
