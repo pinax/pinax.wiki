@@ -285,17 +285,17 @@ TODO
 
 ## Improve Packaging
 
-* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine; See: https://github.com/pinax/pinax/issues/144
-* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release; See: https://github.com/pinax/pinax-starter-app/issues/24
-* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com); See: https://github.com/pinax/pinax/issues/139
+* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine (See: https://github.com/pinax/pinax/issues/144)
+* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release (See: https://github.com/pinax/pinax-starter-app/issues/24)
+* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
 * Make setup.py content order consistent across all apps
 * Make sure we are consistent with SemVer
-* Consider adding ```check-manifest``` and ```python setup.py``` check tox.ini; See: https://github.com/pypa/sampleproject/blob/master/tox.ini
-* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; see .gitignore)
+* Consider adding ```check-manifest``` and ```python setup.py``` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
+* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
 
 ## Update setup.cfg
 
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead. See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info. The univeral wheel syntax is:
+If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). The univeral wheel syntax is:
 
 ```python
 [bdist_wheel]
@@ -502,8 +502,8 @@ produces
 ## Community
 
 * Verify LICENSE up-to-date (are all of the license dates correct?)
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps; See: https://github.com/pinax/pinax/issues/149
-* Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? See: https://github.com/pinax/pinax/issues/148
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149(
+* Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
 * Mark deprecated repos as deprecated, especially in subject line
 
 ## Improve .gitignore
