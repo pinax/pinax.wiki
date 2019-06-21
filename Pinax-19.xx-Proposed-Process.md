@@ -73,7 +73,7 @@ All apps that have models should include:
 makemigrations.py
 ```
 
-Note: In Makefile and elsewhere, change references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox)
+Note: In Makefile and elsewhere, change references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
 
 ## Update CircleCi Configuration
 
