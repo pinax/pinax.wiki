@@ -79,7 +79,7 @@ Note: In Makefile and elsewhere, change references of `detox` to `tox`. detox ha
 
 Update `.circleci/config.yml` files with current test matrix info
 
-Note the additional `- v2-deps` is not a typo. It's for caching and should be added to all app `config.yml` files.
+Note the additional `- v2-deps` is not a typo. It's for caching and should be added to all app `config.yml` files. Also, all apps should show the same Docker image version numbers.
 
 ```yaml
 version: 2.0
