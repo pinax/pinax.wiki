@@ -33,13 +33,13 @@ Updates completed in the 18.01 release:
 
 High level-updates proposed for the 19.xx release:
 * Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
-* Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life is April 2019, Python 3.4 end-of-life is March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
+* Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life was April 2019, Python 3.4 end-of-life was March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Add support for Django 2.1, 2.2 and Python 3.7
 * Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
 * Improve README.mds and community docs
 * Add auto-package publish using CircleCI (Michael has offered to assist with this)
 
-The 19.xx release will focus on apps that were included in the 18.01 release. Although not the focus of the release, if possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
+The 19.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
 
 See also: https://github.com/pinax/pinax/issues/146
 
@@ -425,11 +425,34 @@ setup(
 ## Update README.md
 
 * For apps included in the 18.01 release, README.rst files should have already been converted into README.md files, with the MANIFEST.in reflecting the new file name ending. Docs should have been moved to the READMEs and the READMEs organized into sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
+* Verify app name is correct throughout README.md (usually pinax-app)
 * Add README.md patches, where needed (Patrick has created these in the past)
-* Verify README.md badges are in place and accurate (also in setup.py)
+* Verify README.md badges are in correct order and working (also in setup.py)
 * Add features section/info, if possible (also in setup.py)
+* Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
 * Make change logs more accurate, if needed
 * Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+
+Note: I am considering adding a dedicated App Demo section.
+
+### Standard README.md Table of Contents
+
+Table of Contents
+* About Pinax
+* Overview
+  * Features
+  * Dependencies (if applicable)
+  * Supported Django and Python Versions
+* Documentation
+  * Installation
+  * Usage
+  * Templates (if applicable)
+* Change Log
+* History (if applicable)
+* Contribute
+* Code of Conduct
+* Connect with Pinax
+* License
 
 ## Code-Fencing Example
 
