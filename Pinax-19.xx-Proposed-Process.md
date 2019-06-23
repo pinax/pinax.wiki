@@ -396,6 +396,7 @@ setup(
         "app_name": []
     },
     install_requires=[
+        "django>=2.1",
     ],
     tests_require=[
     ],
