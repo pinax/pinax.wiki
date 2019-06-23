@@ -8,6 +8,7 @@ Pinax 19.xx
 
 Pinax 18.01
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
+* [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Standardizing-READMEs)
 * [Pinax 18.01](https://github.com/pinax/pinax/wiki/Pinax-18.01)
 * [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
 * [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov)
