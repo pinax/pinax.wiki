@@ -1,8 +1,30 @@
 # Historical Release Links
 
-* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
-* [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process)
+Pinax 19.xx
+* [Pinax 19.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
+* [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
+* [Pinax 19.xx](https://github.com/pinax/pinax/wiki/Pinax-19.xx)
+* [Pinax 19.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-19.xx-Proposed-Process)
+
+Pinax 18.01
+* [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
+* [Pinax 18.01](https://github.com/pinax/pinax/wiki/Pinax-18.01)
+* [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
+* [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov)
+
+Pinax 16.10
+* [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
+
+Pinax 16.07
+* [Pinax 16.07](https://github.com/pinax/pinax/wiki/Pinax-16.07)
+
+Pinax 16.04
 * [Pinax 16.04 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1jyFeFpl7BhWiVyok5Lzf-MbNy6_brJQIyAOzVw3wx7o/edit#gid=0)
 * [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
+
+General
+* [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
+* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
+* [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process)
 * [Document Release Process](https://github.com/pinax/pinax/issues/120)
 * [Proposal for Pinax Distribution Versioning](https://github.com/pinax/pinax/issues/84)
