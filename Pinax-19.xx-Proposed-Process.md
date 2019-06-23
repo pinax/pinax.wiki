@@ -280,7 +280,7 @@ deps =
 
 ## Add CodeCov Support
 
-Because CodeCov can read from the tox.ini file, it is possible that we can remove .coveragerc files. We would need to ensure that the tox.ini includes any relevant info that is only in the .coveragerc files, specifically, all of the omitted paths. Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
+Because CodeCov can read from the tox.ini file, it is possible that we can remove .coveragerc files (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). We would need to ensure that the tox.ini includes any relevant info that is only in the .coveragerc files, specifically, all of the omitted paths. Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
 
 Change `app` to the name of the app
 
