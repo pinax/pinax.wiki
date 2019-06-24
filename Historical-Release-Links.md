@@ -1,5 +1,8 @@
 # Historical Release Links
 
+TODO
+* [Document Expectations for Each Pinax App/Starter Project/Theme](https://github.com/pinax/pinax/issues/98)
+
 Pinax 19.xx
 * [Pinax 19.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
 * [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
