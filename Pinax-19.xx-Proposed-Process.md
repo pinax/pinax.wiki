@@ -123,12 +123,6 @@ jobs:
         environment:
           - TOXENV=checkqa
           - UPLOAD_COVERAGE=0
-  py35dj20:
-    <<: *common
-    docker:
-      - image: circleci/python:3.5
-        environment:
-          TOXENV=py35-dj20
   py35dj21:
     <<: *common
     docker:
@@ -141,12 +135,6 @@ jobs:
       - image: circleci/python:3.5
         environment:
           TOXENV=py35-dj22
-  py36dj20:
-    <<: *common
-    docker:
-      - image: circleci/python:3.6
-        environment:
-          TOXENV=py36-dj20
   py36dj21:
     <<: *common
     docker:
@@ -159,12 +147,6 @@ jobs:
       - image: circleci/python:3.6
         environment:
           TOXENV=py36-dj22
-  py37dj20:
-    <<: *common
-    docker:
-      - image: circleci/python:3.7
-        environment:
-          TOXENV=py37-dj20
   py37dj21:
     <<: *common
     docker:
@@ -183,13 +165,10 @@ workflows:
   test:
     jobs:
       - lint
-      - py35dj20
       - py35dj21
       - py35dj22
-      - py36dj20
       - py36dj21
       - py36dj22
-      - py37dj20
       - py37dj21
       - py37dj22
 ```
@@ -198,7 +177,7 @@ workflows:
   
 Update `tox.ini` files with current test matrix info
 
-This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.0, 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.1, and 2.2. It requires `isort` for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
 `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
@@ -249,16 +228,15 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py35-dj{20,21,22}
-    py36-dj{20,21,22}
-    py37-dj{20,21,22}
+    py35-dj{21,22}
+    py36-dj{21,22}
+    py37-dj{21,22}
     
 [testenv]
 passenv = CI CIRCLECI CIRCLE_*
 deps =
     coverage
     codecov
-    dj20: Django<2.1
     dj21: Django<2.2
     dj22: Django<2.3
     master: https://github.com/django/django/tarball/master
@@ -405,14 +383,12 @@ setup(
         "Development Status :: 5 - Production/Stable",
         "Environment :: Web Environment",
         "Framework :: Django",
-        "Framework :: Django :: 2.0",
         "Framework :: Django :: 2.1",
         "Framework :: Django :: 2.2",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Framework :: Django",
-        "Framework :: Django :: 2.0",
         "Framework :: Django :: 2.1",
         "Framework :: Django :: 2.2",
         "Programming Language :: Python",
