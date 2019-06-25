@@ -189,8 +189,8 @@ Note the `[isort]` - `known_third_party` section should contain appropriate app 
 setup(
     # other settings
     install_requires=[
-        "django-appconf>=1.0.1",
-        "django-user-accounts>=2.0.0",
+        "django-appconf>=1.0.2",
+        "django-user-accounts>=2.1.0",
     ],
 )
 ```
