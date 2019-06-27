@@ -14,6 +14,7 @@
 * [Code-Fencing Example](#code-fencing-example)
 * [Community Files](#community-files)
 * [Improve .gitignore](#improve-gitignore)
+* [Improving Docs](#improving-docs)
 * [Starter Projects](#starter-projects)
 * [Special Instructions for Apps Not Included in 18.01](#special-instructions-for-apps-not-included-in-1801)
 
@@ -37,7 +38,7 @@ High level-updates proposed for the 19.xx release:
 * Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life was April 2019, Python 3.4 end-of-life was March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Add support for Django 2.1, 2.2 and Python 3.7
 * Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
-* Improve README.mds and community docs
+* Improve README.mds and community docs (possibly including auto-deploy)
 * Add auto-package publish using CircleCI (Michael has offered to assist with this)
 
 The 19.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
@@ -522,7 +523,7 @@ produces
 ## Community
 
 * Verify LICENSE up-to-date (are all of the license dates correct?)
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149(
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149)
 * Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
 * Mark deprecated repos as deprecated, especially in subject line
 
@@ -576,6 +577,8 @@ coverage.xml
 # IDEs
 .idea/
 ```
+
+## Improving Docs
 
 ## Starter Projects
 
