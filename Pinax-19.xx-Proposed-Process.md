@@ -14,6 +14,7 @@
 * [Code-Fencing Example](#code-fencing-example)
 * [Community Files](#community-files)
 * [Improve .gitignore](#improve-gitignore)
+* [Starter Projects](#starter-projects)
 * [Special Instructions for Apps Not Included in 18.01](#special-instructions-for-apps-not-included-in-1801)
 
 ## Pinax 18.01 Release Overview
@@ -284,11 +285,19 @@ omit = pinax/app/tests/*,pinax/app/admin.py
 
 ## Update setup.cfg
 
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). The univeral wheel syntax is:
+If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). 
+
+With universal wheel syntax:
 
 ```python
 [bdist_wheel]
 universal=1
+```
+
+Without universal wheel syntax:
+
+```python
+[bdist_wheel]
 ```
 
 ## Update setup.py
@@ -566,6 +575,32 @@ coverage.xml
 
 # IDEs
 .idea/
+```
+
+## Starter Projects
+
+By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
+
+```django
+from django.conf import settings
+from django.contrib import admin
+{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
+from django.conf.urls.static import static
+{% if django_version >= "2" %}from django.urls import include, path{% endif %}
+from django.views.generic import TemplateView
+
+
+urlpatterns = [{% if django_version >= "2" %}
+    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("account/", include("account.urls")),
+{% else %}
+    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    url(r"^admin/", admin.site.urls),
+    url(r"^account/", include("account.urls")),
+{% endif %}]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
 
 ## Special Instructions for Apps Not Included in 18.01
