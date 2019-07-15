@@ -276,7 +276,7 @@ commands =
 deps =
     flake8 == 3.7.7
     flake8-quotes == 2.0.1
-    isort == 4.3.20
+    isort == 4.3.21
 ```
 
 ## Improve Packaging
