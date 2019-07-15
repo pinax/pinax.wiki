@@ -426,6 +426,15 @@ setup(
 
 Note: I am considering adding a dedicated App Demo section.
 
+Supported versions matrix
+
+```
+Django \ Python | 3.5 | 3.6 | 3.7
+--------------- | --- | --- | ---
+2.1 |  *  |  *  |  *  
+2.2  |  *  |  *  |  *
+```
+
 ### Standard README.md Table of Contents
 
 Table of Contents
