@@ -55,7 +55,6 @@ All apps should include:
 
 ```
 .circleci/config.yml
-.coveragerc
 .gitignore
 AUTHORS
 CONTRIBUTING.md
@@ -69,13 +68,17 @@ setup.py
 tox.ini
 ```
 
-All apps that have models should include:
+### .coveragerc
 
-```
-makemigrations.py
-```
+The coverage.py configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because coverage.py can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
 
-Note: In Makefile and elsewhere, change references of `detox` to `tox`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
+### makemigrations.py
+
+All apps that have models should include `makemigrations.py`.
+
+### tox --parallel
+
+In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
 
 ## Update CircleCi Configuration
 
@@ -175,6 +178,24 @@ workflows:
       - py37dj22
 ```
 
+## Add CodeCov Support
+
+The coverage.py configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because coverage.py can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
+
+We would need to ensure that the tox.ini includes any relevant info that is only in the .coveragerc files, specifically, all of the omitted paths. This will primarily involve the `admin.py` path (See `.coveragerc` example below). Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
+
+`app` refers to the name of the app
+
+```
+[run]
+source = pinax
+omit = pinax/app/tests/*,pinax/app/admin.py
+branch = 1
+
+[report]
+omit = pinax/app/tests/*,pinax/app/admin.py
+```
+
 ## Convert tox.ini
   
 Update `tox.ini` files with current test matrix info
@@ -258,22 +279,6 @@ deps =
     isort == 4.3.20
 ```
 
-## Add CodeCov Support
-
-Because CodeCov can read from the tox.ini file, it is possible that we can remove .coveragerc files (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). We would need to ensure that the tox.ini includes any relevant info that is only in the .coveragerc files, specifically, all of the omitted paths. Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
-
-Change `app` to the name of the app
-
-```
-[run]
-source = pinax
-omit = pinax/app/tests/*,pinax/app/admin.py
-branch = 1
-
-[report]
-omit = pinax/app/tests/*,pinax/app/admin.py
-```
-
 ## Improve Packaging
 
 * We need to review our packaging process and incorporate any applicable new best practices, such as using Twine (See: https://github.com/pinax/pinax/issues/144)
@@ -281,7 +286,7 @@ omit = pinax/app/tests/*,pinax/app/admin.py
 * Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
 * Make setup.py content order consistent across all apps
 * Make sure we are consistent with SemVer
-* Consider adding ```check-manifest``` and ```python setup.py``` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
+* Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
 * Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
 
 ## Update setup.cfg
