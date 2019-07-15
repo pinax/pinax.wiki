@@ -201,7 +201,7 @@ setup(
 # tox.ini
 
 [flake8]
-ignore = E265,E501
+ignore = E265,E501,W504
 max-line-length = 100
 max-complexity = 10
 exclude = **/*/migrations/*
@@ -217,12 +217,12 @@ skip_glob=**/*/migrations/*
 
 [coverage:run]
 source = pinax
-omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*,**/*/admin.py
 branch = true
 data_file = .coverage
 
 [coverage:report]
-omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*,**/*/admin.py
 exclude_lines =
     coverage: omit
 show_missing = True
@@ -398,9 +398,6 @@ setup(
         "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
-        "Framework :: Django",
-        "Framework :: Django :: 2.1",
-        "Framework :: Django :: 2.2",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
