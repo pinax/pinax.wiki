@@ -10,6 +10,7 @@ Pinax 19.xx
 * [Pinax 19.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-19.xx-Proposed-Process)
 
 Pinax 18.01
+* [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
 * [Pinax 18.01](https://github.com/pinax/pinax/wiki/Pinax-18.01)
 * [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
@@ -17,14 +18,17 @@ Pinax 18.01
 * [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Standardizing-READMEs)
 
 Pinax 16.10
+* [Release of Pinax 16.07](http://blog.pinaxproject.com/2016/08/15/release-pinax-1607/)
 * [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
 
 Pinax 16.07
 * [Pinax 16.07](https://github.com/pinax/pinax/wiki/Pinax-16.07)
 
 Pinax 16.04
+* [Blog post: Update On Pinax 16.04](http://blog.pinaxproject.com/2016/03/10/update-pinax-1604/)
 * [Pinax 16.04 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1jyFeFpl7BhWiVyok5Lzf-MbNy6_brJQIyAOzVw3wx7o/edit#gid=0)
 * [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
+* [Blog post: Pinax 16.04](http://blog.pinaxproject.com/2016/02/01/pinax-1604/)
 
 General
 * [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
