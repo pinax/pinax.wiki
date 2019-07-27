@@ -3,6 +3,13 @@
 TODO
 * [Document Expectations for Each Pinax App/Starter Project/Theme](https://github.com/pinax/pinax/issues/98)
 
+General
+* [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
+* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
+* [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process)
+* [Document Release Process](https://github.com/pinax/pinax/issues/120)
+* [Proposal for Pinax Distribution Versioning](https://github.com/pinax/pinax/issues/84)
+
 Pinax 19.xx
 * [Pinax 19.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
 * [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
@@ -44,10 +51,3 @@ Cloudspotting Case Study
 * [Blog post: Building Cloudspotting, Part 2](https://eldarion.com/blog/2016/05/24/building-cloudspotting-part-2/)
 * [Blog post: Building Cloudspotting, Part 1](https://eldarion.com/blog/2016/05/02/building-cloudspotting-part-1/)
 * [Blog post: Help with the Pinax Cloudspotting Starter Project](http://blog.pinaxproject.com/2016/04/12/help-pinax-cloudspotting-starter-project/)
-
-General
-* [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
-* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
-* [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process)
-* [Document Release Process](https://github.com/pinax/pinax/issues/120)
-* [Proposal for Pinax Distribution Versioning](https://github.com/pinax/pinax/issues/84)
