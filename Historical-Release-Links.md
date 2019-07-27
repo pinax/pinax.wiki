@@ -30,6 +30,12 @@ Pinax 16.04
 * [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
 * [Blog post: Pinax 16.04](http://blog.pinaxproject.com/2016/02/01/pinax-1604/)
 
+Cloudspotting Case Study
+* [Blog post: Building Cloudspotting](http://blog.pinaxproject.com/2016/06/07/building-cloudspotting/)
+* [Blog post: Building Cloudspotting, Part 2](https://eldarion.com/blog/2016/05/24/building-cloudspotting-part-2/)
+* [Blog post: Building Cloudspotting, Part 1](https://eldarion.com/blog/2016/05/02/building-cloudspotting-part-1/)
+* [Blog post: Help with the Pinax Cloudspotting Starter Project](http://blog.pinaxproject.com/2016/04/12/help-pinax-cloudspotting-starter-project/)
+
 General
 * [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
 * [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
