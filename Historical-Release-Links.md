@@ -10,6 +10,7 @@ Pinax 19.xx
 * [Pinax 19.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-19.xx-Proposed-Process)
 
 Pinax 18.01
+* [Blog post: 10 Tips for Upgrading to Django 2.0](https://eldarion.com/blog/2017/12/26/10-tips-upgrading-django-20/)
 * [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
 * [Pinax 18.01](https://github.com/pinax/pinax/wiki/Pinax-18.01)
@@ -29,6 +30,14 @@ Pinax 16.04
 * [Pinax 16.04 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1jyFeFpl7BhWiVyok5Lzf-MbNy6_brJQIyAOzVw3wx7o/edit#gid=0)
 * [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
 * [Blog post: Pinax 16.04](http://blog.pinaxproject.com/2016/02/01/pinax-1604/)
+
+Important Choices
+* [Blog post: Adoption of a new Import Ordering Standard](http://blog.pinaxproject.com/2017/10/23/adoption-new-import-ordering-standard/)
+* [Blog post: Progress Update on Semantic Templates for Pinax](http://blog.pinaxproject.com/2017/10/18/progress-update-semantic-templates-pinax/)
+* [Blog post: Announcing Pinax Patches](http://blog.pinaxproject.com/2017/09/29/announcing-pinax-patches/)
+* [Blog post: Remarking pinax-theme-bootstrap To Be Semantic](http://blog.pinaxproject.com/2017/09/18/remarking-pinax-theme-bootstrap-be-semantic/)
+* [Proposal: Pinax Templates](https://github.com/pinax/pinax/issues/86)
+* [Blog post: Simplifying the Static Build Process in Django Starter Projects](http://blog.pinaxproject.com/2017/09/08/simplifying-static-build-process-django-projects/)
 
 Cloudspotting Case Study
 * [Blog post: Building Cloudspotting](http://blog.pinaxproject.com/2016/06/07/building-cloudspotting/)
