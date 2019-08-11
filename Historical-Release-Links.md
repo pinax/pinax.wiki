@@ -56,6 +56,8 @@ Important Choices
 * [Blog post: Simplifying the Static Build Process in Django Starter Projects](http://blog.pinaxproject.com/2017/09/08/simplifying-static-build-process-django-projects/)
 
 Cloudspotting Case Study
+* [Cloudspotting 2 GitHub](https://github.com/pinax/cloudspotting2)
+* [Cloudspotting Demo](https://www.youtube.com/watch?v=VlwfpzMVpRA)
 * [Blog post: Building Cloudspotting](http://blog.pinaxproject.com/2016/06/07/building-cloudspotting/)
 * [Blog post: Building Cloudspotting, Part 2](https://eldarion.com/blog/2016/05/24/building-cloudspotting-part-2/)
 * [Blog post: Building Cloudspotting, Part 1](https://eldarion.com/blog/2016/05/02/building-cloudspotting-part-1/)
