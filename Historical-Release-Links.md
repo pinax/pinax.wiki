@@ -3,12 +3,16 @@
 TODO
 * [Document Expectations for Each Pinax App/Starter Project/Theme](https://github.com/pinax/pinax/issues/98)
 
-General
-* [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
-* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
+Release Process- General
+* [Pinax Release Process](http://pinaxproject.com/pinax/release_process)
+* [Pinax How-To Release a Starter Project](http://pinaxproject.com/pinax/how-tos/release-starter-project)
 * [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process)
 * [Document Release Process](https://github.com/pinax/pinax/issues/120)
 * [Proposal for Pinax Distribution Versioning](https://github.com/pinax/pinax/issues/84)
+* [Notes on Projects, Apps, and Tutorials](https://github.com/pinax/pinax/wiki/Notes-on-Projects,-Apps-and-Tutorials)
+
+Distribution Scripts
+* [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
 
 Pinax 19.xx
 * [Pinax 19.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
@@ -20,17 +24,17 @@ Pinax 18.01
 * [Blog post: 10 Tips for Upgrading to Django 2.0](https://eldarion.com/blog/2017/12/26/10-tips-upgrading-django-20/)
 * [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
-* [Pinax 18.01](https://github.com/pinax/pinax/wiki/Pinax-18.01)
+* [Pinax 18.01 Plan](https://github.com/pinax/pinax/wiki/Pinax-18.01)
 * [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
 * [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov)
 * [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Standardizing-READMEs)
 
 Pinax 16.10
-* [Release of Pinax 16.07](http://blog.pinaxproject.com/2016/08/15/release-pinax-1607/)
 * [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
 
 Pinax 16.07
-* [Pinax 16.07](https://github.com/pinax/pinax/wiki/Pinax-16.07)
+* [Blog post: Release of Pinax 16.07](http://blog.pinaxproject.com/2016/08/15/release-pinax-1607/)
+* [Pinax 16.07 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.07)
 
 Pinax 16.04
 * [Blog post: Update On Pinax 16.04](http://blog.pinaxproject.com/2016/03/10/update-pinax-1604/)
@@ -38,11 +42,16 @@ Pinax 16.04
 * [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
 * [Blog post: Pinax 16.04](http://blog.pinaxproject.com/2016/02/01/pinax-1604/)
 
+Pinax Templates and Semantic Markup
+* [Pinax Templates Site](https://templates.pinaxproject.com)
+* [Pinax Templates GitHub](https://github.com/pinax/pinax-templates)
+* [Blog post: Remarking pinax-theme-bootstrap To Be Semantic](http://blog.pinaxproject.com/2017/09/18/remarking-pinax-theme-bootstrap-be-semantic/)
+* [Roadmap to Semantic Markup](https://github.com/pinax/pinax-theme-bootstrap/wiki/Roadmap-to-Semantic-Markup)
+
 Important Choices
 * [Blog post: Adoption of a new Import Ordering Standard](http://blog.pinaxproject.com/2017/10/23/adoption-new-import-ordering-standard/)
 * [Blog post: Progress Update on Semantic Templates for Pinax](http://blog.pinaxproject.com/2017/10/18/progress-update-semantic-templates-pinax/)
 * [Blog post: Announcing Pinax Patches](http://blog.pinaxproject.com/2017/09/29/announcing-pinax-patches/)
-* [Blog post: Remarking pinax-theme-bootstrap To Be Semantic](http://blog.pinaxproject.com/2017/09/18/remarking-pinax-theme-bootstrap-be-semantic/)
 * [Proposal: Pinax Templates](https://github.com/pinax/pinax/issues/86)
 * [Blog post: Simplifying the Static Build Process in Django Starter Projects](http://blog.pinaxproject.com/2017/09/08/simplifying-static-build-process-django-projects/)
 
