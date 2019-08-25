@@ -82,6 +82,8 @@ In Makefile and elsewhere, change references of `detox` to `tox` and `tox --para
 
 ## Update CircleCi Configuration
 
+Note: Patrick has requested that Pinax be added to the [GitHub Actions](https://github.com/features/actions) beta. GitHub Actions now includes CI/CD and might render CircleCi unnecessary for Pinax.
+
 Update `.circleci/config.yml` files with current test matrix info
 
 Note the additional `- v2-deps` is not a typo. It's for caching and should be added to all app `config.yml` files. Also, all apps should show the same Docker image version numbers.
