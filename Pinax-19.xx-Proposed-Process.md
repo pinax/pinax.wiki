@@ -10,13 +10,14 @@
 * [Improve Packaging](#improve-packaging)
 * [Update setup.cfg](#update-setupcfg)
 * [Update setup.py](#update-setuppy)
-* [Update runtests.py](#update-runtestspy)
+* [Tests and runtests.py](#tests-and-runtestspy)
 * [Update README.md](#update-readmemd)
 * [Code-Fencing Example](#code-fencing-example)
 * [Community Files](#community-files)
 * [Improve .gitignore](#improve-gitignore)
 * [Improving Docs](#improving-docs)
-* [Starter Projects](#starter-projects)
+* [Improving Pinax Starter Projects and Demos](#improving-pinax-starter-projects-and-demos)
+* [Dropping Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Special Instructions for Apps Not Included in 18.01](#special-instructions-for-apps-not-included-in-1801)
 
 ## Pinax 18.01 Release Overview
@@ -30,7 +31,7 @@ Updates completed in the 18.01 release:
 * Changed app README.md layouts
 * Moved docs to README.mds
 * Updated setup.py format
-* Updated .gitignore
+* Updated .gitignore (possible additions: VSCode/PyCharm)
 
 ## Pinax 19.xx Release Overview
 
@@ -77,9 +78,23 @@ The coverage.py configs can be consolidated into the `tox.ini` file. The `.cover
 
 All apps that have models should include `makemigrations.py`.
 
-### tox --parallel
+How to run an app's migrations to create database tables:
+
+```python
+    $ python manage.py migrate <app>
+```
+
+As opposed to how to a project's migrations:
+
+```python
+    $ python manage.py migrate
+```
+
+### Makefile
 
 In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
+
+In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. These updates need to be made in deprecated apps.
 
 ## Update CircleCi Configuration
 
@@ -416,7 +431,9 @@ setup(
 )
 ```
 
-## Update runtests.py
+## Tests and runtests.py
+
+A few apps are still missing test coverage.
 
 Starting with Django 1.10:
 
@@ -424,18 +441,25 @@ Starting with Django 1.10:
 
 Some apps contain ```MIDDLEWARE``` in runtests.py, some contain```MIDDLEWARE_CLASSES```, and some, nothing at all. What should it be?
 
+How to run the app's tests:
+
+```python
+    $ python manage.py runtests.py
+```
+
 ## Update README.md
 
 * For apps included in the 18.01 release, README.rst files should have already been converted into README.md files, with the MANIFEST.in reflecting the new file name ending. Docs should have been moved to the READMEs and the READMEs organized into sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
+* Check for README ToC deadlinks, README typos, README layout inconsistency
 * Verify app name is correct throughout README.md (usually pinax-app)
 * Add README.md patches, where needed (Patrick has created these in the past)
 * Verify README.md badges are in correct order and working (also in setup.py)
-* Add features section/info, if possible (also in setup.py)
+* Add/improve features descriptions, if possible (also in setup.py)
 * Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
 * Make change logs more accurate, if needed
 * Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
 
-Note: I am considering adding a dedicated App Demo section.
+Note: I am considering adding a dedicated App Demo section. A link in the README would lead to the exemplary demo the app is included in.
 
 Supported versions matrix
 
@@ -544,10 +568,19 @@ produces
 
 ## Community
 
-* Verify LICENSE up-to-date (are all of the license dates correct?)
+* Verify LICENSE up-to-date (usually MIT License; are all of the license dates correct?)
 * Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149)
 * Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
 * Mark deprecated repos as deprecated, especially in subject line
+
+### Nice to Have: Add Tags
+
+Possible tags:
+
+* django-project-template
+* python
+* django
+* pinax
 
 ## Improve .gitignore
 
@@ -602,7 +635,17 @@ coverage.xml
 
 ## Improving Docs
 
-## Starter Projects
+Apps included in most recent release should all have basic installation instructions. However, Pinax documentation is incomplete. We always have a need for:
+
+* Improved usage docs
+* Tutorials
+
+## Improving Pinax Starter Projects and Demos
+
+* Create or improve a Pinax Starter Project
+* Create a demo that showcases a Pinax Starter project or app(s)
+
+## Dropping Django 2.0 Support in Pinax Starter Projects
 
 By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
 
