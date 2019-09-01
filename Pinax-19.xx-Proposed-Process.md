@@ -10,6 +10,7 @@
 * [Improve Packaging](#improve-packaging)
 * [Update setup.cfg](#update-setupcfg)
 * [Update setup.py](#update-setuppy)
+* [Update runtests.py](#update-runtestspy)
 * [Update README.md](#update-readmemd)
 * [Code-Fencing Example](#code-fencing-example)
 * [Community Files](#community-files)
@@ -414,6 +415,14 @@ setup(
     zip_safe=False
 )
 ```
+
+## Update runtests.py
+
+Starting with Django 1.10:
+
+```MIDDLEWARE_CLASSES=[]``` becomes ```MIDDLEWARE=[]```
+
+Some apps contain ```MIDDLEWARE``` in runtests.py, some contain```MIDDLEWARE_CLASSES```, and some, nothing at all. What should it be?
 
 ## Update README.md
 
