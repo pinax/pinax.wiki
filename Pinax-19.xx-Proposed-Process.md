@@ -2,6 +2,7 @@
 
 * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
 * [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
+* [A Few Important Notes About the Release Process](#a-few-important-notes-about-the-release-process)
 * [Pinax Starter App](#pinax-starter-app)
 * [Files to Include](#files-to-include)
 * [Update CircleCi Configuration](#update-circleci-configuration)
@@ -46,6 +47,36 @@ High level-updates proposed for the 19.xx release:
 The 19.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
 
 See also: https://github.com/pinax/pinax/issues/146
+
+## A Few Important Notes About the Release Process
+
+### Standardization and Consistency
+
+We strive for standardization and consistency anytime possible. This makes it easier to maintain Pinax, and easier for newcomers to understand individual projects and apps and the ecosystem as a whole.
+
+### Version
+
+* Version follows the convention yy.mm for limited timeframe
+* Otherwise yy.xx
+
+### Oversight
+
+* We use a spreadsheet to track updates to individual apps
+* At times, GitHub milestones have been used within repos
+
+### Triaging
+
+Anytime possible:
+
+* Triage PRs
+* Merge PRs
+* Close issues
+
+### Nice to Have
+
+* Automation improvements
+* CI improvements
+* Packaging improvements
 
 ## Pinax Starter App
 
@@ -569,7 +600,7 @@ produces
 ## Community
 
 * Verify LICENSE up-to-date (usually MIT License; are all of the license dates correct?)
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149)
+* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149). Also, CONTRIBUTING.rst should no longer be used.
 * Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
 * Mark deprecated repos as deprecated, especially in subject line
 
