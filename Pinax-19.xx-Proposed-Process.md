@@ -14,9 +14,9 @@
   * [If You Are Accepting a Release PR](#if-you-are-accepting-a-pr)
 * [App Repo Files](#app-repo-files)
   * [Files to Include in App Repos](#files-to-include-in-app-repos)
+  * [makemigrations.py](#makemigrationspy)
   * [Update .gitignore](#update-gitignore)
   * [Update .coveragerc](#update-coveragerc)
-  * [Update makemigrations.py](#update-makemigrationspy)
   * [Update Makefile](#update-makefile)
 * [Continuous Integration, Coverage, and Test Matrix](#continuous-integration-coverage-and-test-matrix)
   * [Update CircleCi Configuration](#update-circleci-configuration)
@@ -30,9 +30,9 @@
 * [Unit Tests](#unit-tests)
   * [Add Tests](#add-tests)
   * [Run Tests](#run-tests)
-* [Update README.md](#update-readmemd)
-  * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents)
-  * [Code-Fencing Example](#code-fencing-example)
+* [README.md](#readmemd)
+  * [Converting Docs from README.rst to README.md](#converting-docs-from-readmerst-to-readmemd)
+  * [README.md Accuracy and Updates](#readmemd-accuracy-and-updates)
 * [Community](#community)
   * [License](#license)
   * [Contributing](#contributing)
@@ -142,6 +142,22 @@ setup.py
 tox.ini
 ```
 
+### makemigrations.py
+
+All apps that have models should include `makemigrations.py`. Double check that they exist and are accurate.
+
+How to run an app's migrations to create database tables:
+
+```python
+    $ python manage.py migrate <app>
+```
+
+As opposed to how to run a project's migrations:
+
+```python
+    $ python manage.py migrate
+```
+
 ### Update .gitignore
 
 Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
@@ -196,22 +212,6 @@ coverage.xml
 ### Update .coveragerc
 
 See the Add CodeCov Support section.
-
-### Update makemigrations.py
-
-All apps that have models should include `makemigrations.py`. Double check that they exist and are accurate.
-
-How to run an app's migrations to create database tables:
-
-```python
-    $ python manage.py migrate <app>
-```
-
-As opposed to how to run a project's migrations:
-
-```python
-    $ python manage.py migrate
-```
 
 ### Update Makefile
 
@@ -582,28 +582,11 @@ How to run the app's tests:
     $ python manage.py runtests.py
 ```
 
-## Update README.md
+## README.md
 
-* For apps included in the 18.01 release, README.rst files should have already been converted into README.md files, with the MANIFEST.in reflecting the new file name ending. Docs should have been moved to the READMEs and the READMEs organized into sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
-* Check for README ToC deadlinks, README typos, README layout inconsistency
-* Verify app name is correct throughout README.md (usually pinax-app)
-* Add README.md patches, where needed (Patrick has created these in the past)
-* Verify README.md badges are in correct order and rendering properly (also in setup.py)
-* Add/improve features descriptions, if possible (also in setup.py)
-* Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
-* Make change logs more accurate, if needed
-* Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+### Converting Docs from README.rst to README.md
 
-Note: I am considering adding a dedicated App Demo section. A link in the README would lead to the exemplary demo the app is included in.
-
-Supported versions matrix
-
-```
-Django \ Python | 3.5 | 3.6 | 3.7
---------------- | --- | --- | ---
-2.1 |  *  |  *  |  *  
-2.2  |  *  |  *  |  *
-```
+For apps included in the 18.01 release, README.rst files should have already been converted into README.md files, with the MANIFEST.in reflecting the new file name ending. Docs should have been moved to the READMEs and the READMEs organized into sections as seen in [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md).
 
 ### Standard README.md Table of Contents
 
@@ -623,6 +606,28 @@ Table of Contents
 * Code of Conduct
 * Connect with Pinax
 * License
+
+### README.md Accuracy and Updates
+
+* Check for README ToC deadlinks, README typos, README layout inconsistency
+* Verify app name is correct throughout README.md (usually pinax-app)
+* Add README.md patches, where needed (Patrick has created these in the past)
+* Verify README.md badges are in correct order and rendering properly (also in setup.py)
+* Add/improve features descriptions, if possible (also in setup.py)
+* Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
+* Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+* Make change logs more accurate, if needed
+
+Note: I am considering adding a dedicated App Demo section. A link in the README would lead to the exemplary demo the app is included in.
+
+Supported versions matrix
+
+```
+Django \ Python | 3.5 | 3.6 | 3.7
+--------------- | --- | --- | ---
+2.1 |  *  |  *  |  *  
+2.2  |  *  |  *  |  *
+```
 
 ### Code-Fencing Example
 
