@@ -3,22 +3,46 @@
 * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
 * [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
 * [A Few Important Notes About the Release Process](#a-few-important-notes-about-the-release-process)
-* [Pinax Starter App](#pinax-starter-app)
-* [Files to Include in App Repos](#files-to-include-in-app-repos)
-* [Update CircleCi Configuration](#update-circleci-configuration)
-* [Convert tox.ini](#convert-toxini)
-* [Add CodeCov Support](#add-codecov-support)
-* [Improve Packaging](#improve-packaging)
-* [Update setup.cfg](#update-setupcfg)
-* [Update setup.py](#update-setuppy)
-* [Tests and runtests.py](#tests-and-runtestspy)
+  * [Standardization and Consistency](#standardization-and-consistency)
+  * [Version](#version)
+  * [Oversight](#oversight)
+  * [Triaging](#triaging)
+  * [Pinax Starter App](#pinax-starter-app)
+  * [Nice to Have](#nice-to-have)
+* [High Level Release Instructions](#high-level-release-instructions)
+  * [If You Are Submitting a Release PR](#if-you-are-submitting-a-release-pr)
+  * [If You Are Accepting a Release PR](#if-you-are-accepting-a-pr)
+* [App Repo Files](#app-repo-files)
+  * [Files to Include in App Repos](#files-to-include-in-app-repos)
+  * [Update .gitignore](#update-gitignore)
+  * [Update .coveragerc](#update-coveragerc)
+  * [Update makemigrations.py](#update-makemigrationspy)
+  * [Update Makefile](#update-makefile)
+* [Continuous Integration, Coverage, and Test Matrix](#continuous-integration-coverage-and-test-matrix)
+  * [Update CircleCi Configuration](#update-circleci-configuration)
+  * [Convert tox.ini](#convert-toxini)
+  * [Add CodeCov Support](#add-codecov-support)
+* [Packaging](#packaging)
+  * [Possible Packaging Improvements](#possible-packaging-improvements)
+  * [Things to Watch For](#things-to-watch-for)
+  * [Update setup.cfg](#update-setupcfg)
+  * [Update setup.py](#update-setuppy)
+* [Unit Tests](#unit-tests)
+  * [Add Tests](#add-tests)
+  * [Run Tests](#run-tests)
 * [Update README.md](#update-readmemd)
-* [Code-Fencing Example](#code-fencing-example)
-* [Community Files](#community-files)
-* [Improve .gitignore](#improve-gitignore)
-* [Improving Docs](#improving-docs)
-* [Improving Pinax Starter Projects and Demos](#improving-pinax-starter-projects-and-demos)
-* [Dropping Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
+  * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents)
+  * [Code-Fencing Example](#code-fencing-example)
+* [Community](#community)
+  * [License](#license)
+  * [Contributing](#contributing)
+  * [Authors](#authors)
+  * [Deprecation](#deprecation)
+  * [Tags](#tags)
+* [Documentation, Pinax Starter Projects, and Demos](#documentation-pinax-starter-projects-and-demos)
+  * [Improve Documentation](#improve-documentation)
+  * [Improving Pinax Starter Projects and Demos](#improve-pinax-starter-projects-and-demos)
+* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Special Instructions for Apps Not Included in 18.01](#special-instructions-for-apps-not-included-in-1801)
 
 ## Pinax 18.01 Release Overview
@@ -72,30 +96,34 @@ Anytime possible:
 * Merge PRs
 * Close issues
 
+### Pinax Starter App
+
+[Pinax Starter App](https://github.com/pinax/pinax-starter-app) should be updated to reflect the latest best practices included in the new release (See: https://github.com/pinax/pinax-starter-app/issues/24). Pinax Starter App can be used to generate a new Pinax app.
+
 ### Nice to Have
 
 * Automation improvements
 * CI improvements
 * Packaging improvements
 
-### High Level Release Instructions
+## High Level Release Instructions
 
-If you are submitting a release PR:
+### If You Are Submitting a Release PR
+
 * Make the relevant updates to the app repo based on the info in this file
 * After making the CircleCI and tox updates in particular, run Makefile by using the command ```Make``` or run ```tox --parallel``` directly; fix the errors you see in the terminal until you see green at the end of the process
 * Update the changelog and app version number in setup.py (see SemVer for more info about how version number works)
 * Create a PR
 
-If you are the maintainer:
+### If You Are Accepting a Release PR
+
 * Before merging PR, check that all of the necessary updates have been made, including update to changelog and app version number
 * Tag the release and publish to PyPi (see the official publishing/PyPi docs and GitHub docs for more info about packaging, releases, and publishing to PyPi)
 * After publishing to PyPi, check that the app PyPi page renders properly (Note: if you need to re-publish, PyPi will not let you use the existing version number)
 
-## Pinax Starter App
+## App Repo Files
 
-[Pinax Starter App](https://github.com/pinax/pinax-starter-app) should be updated to reflect the most up-to-date Pinax app best practices.
-
-## Files to Include in App Repos
+### Files to Include in App Repos
 
 All apps should include:
 
@@ -114,13 +142,64 @@ setup.py
 tox.ini
 ```
 
-### .coveragerc
+### Update .gitignore
 
-The coverage.py configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because coverage.py can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
+Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
 
-### makemigrations.py
+```
+MANIFEST
+.DS_Store
 
-All apps that have models should include `makemigrations.py`.
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+docs/_build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+*.eggs
+.python-version
+
+# Pipfile
+Pipfile
+Pipfile.lock
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# IDEs
+.idea/
+```
+
+### Update .coveragerc
+
+See the Add CodeCov Support section.
+
+### Update makemigrations.py
+
+All apps that have models should include `makemigrations.py`. Double check that they exist and are accurate.
 
 How to run an app's migrations to create database tables:
 
@@ -134,13 +213,15 @@ As opposed to how to run a project's migrations:
     $ python manage.py migrate
 ```
 
-### Makefile
+### Update Makefile
 
 In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
 
-In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. These updates need to be made in deprecated apps.
+In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. Docs no longer need to be generated via Makefile. This update might not have been made yet in deprecated apps.
 
-## Update CircleCi Configuration
+## Continuous Integration, Coverage, and Test Matrix
+
+### Update CircleCi Configuration
 
 Note: Patrick has requested that Pinax be added to the [GitHub Actions](https://github.com/features/actions) beta. GitHub Actions now includes CI/CD and might render CircleCi unnecessary for Pinax.
 
@@ -240,7 +321,7 @@ workflows:
       - py37dj22
 ```
 
-## Add CodeCov Support
+### Add CodeCov Support
 
 The coverage.py configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because coverage.py can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
 
@@ -258,7 +339,7 @@ branch = 1
 omit = pinax/app/tests/*,pinax/app/admin.py
 ```
 
-## Convert tox.ini
+### Convert tox.ini
   
 Update `tox.ini` files with current test matrix info
 
@@ -341,17 +422,21 @@ deps =
     isort == 4.3.21
 ```
 
-## Improve Packaging
+## Packaging
+
+### Possible Packaging Improvements
 
 * We need to review our packaging process and incorporate any applicable new best practices, such as using Twine (See: https://github.com/pinax/pinax/issues/144)
-* Update https://github.com/pinax/pinax/pinax-starter-app to be in line with new release (See: https://github.com/pinax/pinax-starter-app/issues/24)
-* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
-* Make setup.py content order consistent across all apps
-* Make sure we are consistent with SemVer
 * Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
 * Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
 
-## Update setup.cfg
+### Things to Watch For
+
+* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+* Make setup.py content order consistent across all apps
+* Make sure we are consistent with SemVer
+
+### Update setup.cfg
 
 If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a set.cfg is needed at all.
 
@@ -368,7 +453,7 @@ Without universal wheel syntax:
 [bdist_wheel]
 ```
 
-## Update setup.py
+### Update setup.py
 
 We need to review our packaging process and incorporate any applicable new best practices
 
@@ -475,9 +560,15 @@ setup(
 )
 ```
 
-## Tests and runtests.py
+## Unit Tests
+
+### Add Tests
 
 A few apps are still missing test coverage.
+
+TODO
+
+### Run Tests
 
 Starting with Django 1.10:
 
@@ -533,9 +624,9 @@ Table of Contents
 * Connect with Pinax
 * License
 
-## Code-Fencing Example
+### Code-Fencing Example
 
-### `shell`
+#### `shell`
 
 > \`\`\`shell  
 > $ pip install pinax-eventlog  
@@ -547,7 +638,7 @@ produces
 $ pip install pinax-eventlog
 ```
 
-### `python`
+#### `python`
 
 > \`\`\`python  
 > 
@@ -612,12 +703,25 @@ produces
 
 ## Community
 
-* Verify LICENSE up-to-date (usually MIT License; are all of the license dates correct?)
-* Simplify and standardize CONTRIBUTING.md files across all projects/apps (See: https://github.com/pinax/pinax/issues/149). Also, CONTRIBUTING.rst should no longer be used.
-* Make AUTHORS files consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
-* Mark deprecated repos as deprecated, especially in subject line
+### License
 
-### Nice to Have: Add Tags
+Verify the Pinax repo LICENSE is up-to-date. Most Pinax repos include an MIT License. Some dates could be incorrect at this time, especially for deprecated or non-app repos.
+
+### Contributing
+
+The CONTRIBUTING.md used across all projects/apps is in the process of being updated (See: https://github.com/pinax/pinax/issues/149). 
+
+### Authors
+
+AUTHORS files should be made consistent in style and up-to-date across all projects/apps; Could this be automated? (See: https://github.com/pinax/pinax/issues/148)
+
+### Deprecation
+
+Mark deprecated repos as deprecated, especially in the repo description line.
+
+### Tags
+
+Although not a necessity, tags are nice to have, and already included in some Pinax repos.
 
 Possible tags:
 
@@ -626,65 +730,16 @@ Possible tags:
 * django
 * pinax
 
-## Improve .gitignore
+## Documentation, Pinax Starter Projects, and Demos
 
-Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
-
-```
-MANIFEST
-.DS_Store
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-
-# Distribution / packaging
-.Python
-env/
-build/
-develop-eggs/
-dist/
-docs/_build/
-eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
-*.eggs
-.python-version
-
-# Pipfile
-Pipfile
-Pipfile.lock
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.cache
-nosetests.xml
-coverage.xml
-
-# IDEs
-.idea/
-```
-
-## Improving Docs
+### Improving Documentation
 
 Apps included in most recent release should all have basic installation instructions. However, Pinax documentation is incomplete. We always have a need for:
 
 * Improved usage docs
 * Tutorials
 
-## Improving Pinax Starter Projects and Demos
+### Improving Pinax Starter Projects and Demos
 
 * Create or improve a Pinax Starter Project
 * Create a demo that showcases a Pinax Starter project or app(s)
