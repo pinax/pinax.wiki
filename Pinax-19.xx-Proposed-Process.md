@@ -4,7 +4,7 @@
 * [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
 * [A Few Important Notes About the Release Process](#a-few-important-notes-about-the-release-process)
 * [Pinax Starter App](#pinax-starter-app)
-* [Files to Include](#files-to-include)
+* [Files to Include in App Repos](#files-to-include-in-app-repos)
 * [Update CircleCi Configuration](#update-circleci-configuration)
 * [Convert tox.ini](#convert-toxini)
 * [Add CodeCov Support](#add-codecov-support)
@@ -78,11 +78,24 @@ Anytime possible:
 * CI improvements
 * Packaging improvements
 
+### High Level Release Instructions
+
+If you are submitting a release PR:
+* Make the relevant updates to the app repo based on the info in this file
+* After making the CircleCI and tox updates in particular, run Makefile by using the command ```Make``` or run ```tox --parallel``` directly; fix the errors you see in the terminal until you see green at the end of the process
+* Update the changelog and app version number in setup.py (see SemVer for more info about how version number works)
+* Create a PR
+
+If you are the maintainer:
+* Before merging PR, check that all of the necessary updates have been made, including update to changelog and app version number
+* Tag the release and publish to PyPi (see the official publishing/PyPi docs and GitHub docs for more info about packaging, releases, and publishing to PyPi)
+* After publishing to PyPi, check that the app PyPi page renders properly (Note: if you need to re-publish, PyPi will not let you use the existing version number)
+
 ## Pinax Starter App
 
 [Pinax Starter App](https://github.com/pinax/pinax-starter-app) should be updated to reflect the most up-to-date Pinax app best practices.
 
-## Files to Include
+## Files to Include in App Repos
 
 All apps should include:
 
@@ -115,7 +128,7 @@ How to run an app's migrations to create database tables:
     $ python manage.py migrate <app>
 ```
 
-As opposed to how to a project's migrations:
+As opposed to how to run a project's migrations:
 
 ```python
     $ python manage.py migrate
@@ -340,7 +353,7 @@ deps =
 
 ## Update setup.cfg
 
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). 
+If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a set.cfg is needed at all.
 
 With universal wheel syntax:
 
@@ -484,7 +497,7 @@ How to run the app's tests:
 * Check for README ToC deadlinks, README typos, README layout inconsistency
 * Verify app name is correct throughout README.md (usually pinax-app)
 * Add README.md patches, where needed (Patrick has created these in the past)
-* Verify README.md badges are in correct order and working (also in setup.py)
+* Verify README.md badges are in correct order and rendering properly (also in setup.py)
 * Add/improve features descriptions, if possible (also in setup.py)
 * Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
 * Make change logs more accurate, if needed
