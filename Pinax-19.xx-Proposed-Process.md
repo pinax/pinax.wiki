@@ -27,6 +27,7 @@
   * [Things to Watch For](#things-to-watch-for)
   * [Update setup.cfg](#update-setupcfg)
   * [Update setup.py](#update-setuppy)
+  * [Update MANIFEST.in](#update-manifestin)
 * [Unit Tests](#unit-tests)
   * [Add Tests](#add-tests)
   * [Run Tests](#run-tests)
@@ -85,6 +86,7 @@ We strive for standardization and consistency anytime possible. This makes it ea
 
 ### Oversight
 
+* We use a wiki to store current and historical release info: https://github.com/pinax/pinax/wiki
 * We use a spreadsheet to track updates to individual apps
 * At times, GitHub milestones have been used within repos
 
@@ -111,8 +113,8 @@ Anytime possible:
 ### If You Are Submitting a Release PR
 
 * Make the relevant updates to the app repo based on the info in this file
-* After making the CircleCI and tox updates in particular, run Makefile by using the command ```Make``` or run ```tox --parallel``` directly; fix the errors you see in the terminal until you see green at the end of the process
-* Update the changelog and app version number in setup.py (see SemVer for more info about how version number works)
+* After making the CircleCI and tox updates in particular, run Makefile by using the command ```Make``` or run ```tox --parallel``` directly to test the new matrix; fix the errors you see in the terminal until you see green at the end of the process
+* Update the changelog and app version number in setup.py (see [SemVer](https://semver.org/) for more info about how version number works)
 * Create a PR
 
 ### If You Are Accepting a Release PR
@@ -426,7 +428,9 @@ deps =
 
 ### Possible Packaging Improvements
 
-* We need to review our packaging process and incorporate any applicable new best practices, such as using Twine (See: https://github.com/pinax/pinax/issues/144)
+We need to review our packaging process and incorporate any applicable new best practices
+
+* Consider using Twine (See: https://github.com/pinax/pinax/issues/144)
 * Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
 * Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
 
@@ -454,8 +458,6 @@ Without universal wheel syntax:
 ```
 
 ### Update setup.py
-
-We need to review our packaging process and incorporate any applicable new best practices
 
 This version of `setup.py` shows common configuration. App-specific data includes:
 
@@ -560,6 +562,24 @@ setup(
 )
 ```
 
+### MANIFEST.in
+
+The MANIFEST.in should include:
+
+```python
+include AUTHORS
+include LICENSE
+include README.md
+```
+
+The MANIFEST.in could include any of the following lines, depending upon if that folder is included in the app:
+
+```python
+recursive-include pinax/<app>/static *
+recursive-include pinax/<app>/locale *
+recursive-include pinax/<app>/templates *
+```
+
 ## Unit Tests
 
 ### Add Tests
@@ -612,20 +632,21 @@ Table of Contents
 * Check for README ToC deadlinks, README typos, README layout inconsistency
 * Verify app name is correct throughout README.md (usually pinax-app)
 * Add README.md patches, where needed (Patrick has created these in the past)
-* Verify README.md badges are in correct order and rendering properly (also in setup.py)
+* Verify README.md badges are correct (including CircleCi and CodeCov badges), in correct order, and rendering properly (also in setup.py)
 * Add/improve features descriptions, if possible (also in setup.py)
 * Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
-* Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly. Here are some examples:
+* Update the test support matrix in README.md  (and setup.py; See Supported Versions Matrix Example section)
+* Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly (See Code Fencing Example section)
 * Make change logs more accurate, if needed
 
 Note: I am considering adding a dedicated App Demo section. A link in the README would lead to the exemplary demo the app is included in.
 
-Supported versions matrix
+### Supported Versions Matrix Example
 
 ```
-Django \ Python | 3.5 | 3.6 | 3.7
---------------- | --- | --- | ---
-2.1 |  *  |  *  |  *  
+Django \ Python  | 3.5 | 3.6 | 3.7
+---------------- | --- | --- | ---
+2.1  |  *  |  *  |  *  
 2.2  |  *  |  *  |  *
 ```
 
