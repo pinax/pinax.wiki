@@ -589,6 +589,10 @@ A few apps are still missing test coverage.
 
 TODO
 
+### Test URLs
+
+Apps that do not include URLs need not have a test directory ```urls.py``` file or a ```ROOT_URLCONF="pinax.<app>.tests.urls",``` setting in the ```runtests.py``` file.
+
 ### Run Tests
 
 Starting with Django 1.10:
