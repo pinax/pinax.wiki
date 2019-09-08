@@ -31,6 +31,7 @@
 * [Unit Tests](#unit-tests)
   * [Add Tests](#add-tests)
   * [Run Tests](#run-tests)
+* [Templates](#templates)
 * [README.md](#readmemd)
   * [Converting Docs from README.rst to README.md](#converting-docs-from-readmerst-to-readmemd)
   * [README.md Accuracy and Updates](#readmemd-accuracy-and-updates)
@@ -430,7 +431,7 @@ deps =
 
 We need to review our packaging process and incorporate any applicable new best practices
 
-* Consider using Twine (See: https://github.com/pinax/pinax/issues/144)
+* Consider using [Twine](https://github.com/pypa/twine), including updating docs (See: https://github.com/pinax/pinax/issues/144)
 * Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
 * Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
 
@@ -602,6 +603,12 @@ How to run the app's tests:
     $ python manage.py runtests.py
 ```
 
+## Templates
+
+Some apps should have templates and are missing them. Some templates that should be in pinax-templates are still in individual apps. Add or move templates when possible.
+
+If templates are added to pinax-templates, add the standard pinax-templates blurb to the README of the app the templates belong to.
+
 ## README.md
 
 ### Converting Docs from README.rst to README.md
@@ -636,6 +643,7 @@ Table of Contents
 * Add/improve features descriptions, if possible (also in setup.py)
 * Make any necessary updates to dependencies, support Django/Python versions, and installation/usage
 * Update the test support matrix in README.md  (and setup.py; See Supported Versions Matrix Example section)
+* If templates have been added to pinax-templates, a standard pinax-templates blurb should have been added to README of the app the templates belong to.
 * Make code fencing consistent across README.mds (spacing varies among README.mds); [Code-fence](https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting) all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly (See Code Fencing Example section)
 * Make change logs more accurate, if needed
 
