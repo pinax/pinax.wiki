@@ -24,8 +24,8 @@
   * [Update setup.py](#update-setuppy)
   * [Update MANIFEST.in](#update-manifestin)
 * [Continuous Integration, Coverage, and Test Matrix](#continuous-integration-coverage-and-test-matrix)
-  * [Option 1: Implement GitHub Actions CI](#option-1:-implement-github-actions-ci)
-  * [Option 2: Update CircleCI Configuration](#option-2:-update-circleci-configuration)
+  * [Option 1- Implement GitHub Actions CI](#option-1-implement-github-actions-ci)
+  * [Option 2- Update CircleCI Configuration](#option-2-update-circleci-configuration)
   * [Convert tox.ini](#convert-toxini)
   * [Add CodeCov Support](#add-codecov-support)
 * [App Repo Files](#app-repo-files)
@@ -132,13 +132,23 @@ Anytime possible:
 
 ## Possible Innovations
 
+The following are a few innovations that could be used to make the Pinax workload more manageable.
+
 ### Packaging Automation
 
+Pinax packages could be auto-published using a GitHub Action. See [Semantic Release](https://github.com/semantic-release/semantic-release) (node.js) as an example.
+
 ### GitHub Actions CI
+
+CircleCI could be replaced with a simpler, native GitHub Actions CI workflow. 
+
+See the Continuous Integration, Coverage, and Test Matrix section for more information.
 
 ### Documentation Automation
 
 ### Bots
+
+Bots could be used to automate some repetitive tasks in the Pinax GitHub organization. See [Probot Apps](https://probot.github.io/apps/) or [GitHub Actions Marketplace](https://github.com/marketplace?type=actions) for examples.
 
 ## Packaging
 
@@ -298,15 +308,15 @@ recursive-include pinax/<app>/templates *
 
 ## Continuous Integration, Coverage, and Test Matrix
 
-### Option 1: Implement GitHub Actions CI
+### Option 1- Implement GitHub Actions CI
 
-In August, GitHub announced that [GitHub Actions now supports continuous integration](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/). As of November 13, GitHub Actions has entered general availability. Here is the documentation for "[Setting up continuous integration using GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/setting-up-continuous-integration-using-github-actions)." Using GitHub Actions for CI would render CircleCI unnecessary for Pinax.
+In August, GitHub announced that [GitHub Actions now supports continuous integration](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/). As of November 13, GitHub Actions has entered general availability. Here is the documentation for "[Setting up continuous integration using GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/setting-up-continuous-integration-using-github-actions)" and the documentation for "[Caching dependencies to speed up workflows](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/caching-dependencies-to-speed-up-workflows)." Using GitHub Actions for CI would render CircleCI unnecessary for Pinax.
 
 Here is a Python/Django [GitHub Actions Matrix Demo](https://github.com/jefftriplett/python-github-actions-matrix-demo).
 
 If GitHub Actions CI is used instead of CircleCI, all references to CircleCI throughout the repo would need to be removed, for instance, in the `tox.ini` file.
 
-### Option 2: Update CircleCi Configuration
+### Option 2- Update CircleCi Configuration
 
 Update `.circleci/config.yml` files with current test matrix info
 
