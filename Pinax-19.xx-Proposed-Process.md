@@ -12,22 +12,28 @@
 * [High Level Release Instructions](#high-level-release-instructions)
   * [If You Are Submitting a Release PR](#if-you-are-submitting-a-release-pr)
   * [If You Are Accepting a Release PR](#if-you-are-accepting-a-pr)
-* [App Repo Files](#app-repo-files)
-  * [Files to Include in App Repos](#files-to-include-in-app-repos)
-  * [makemigrations.py](#makemigrationspy)
-  * [Update .gitignore](#update-gitignore)
-  * [Update .coveragerc](#update-coveragerc)
-  * [Update Makefile](#update-makefile)
-* [Continuous Integration, Coverage, and Test Matrix](#continuous-integration-coverage-and-test-matrix)
-  * [Update CircleCi Configuration](#update-circleci-configuration)
-  * [Convert tox.ini](#convert-toxini)
-  * [Add CodeCov Support](#add-codecov-support)
+* [Possible Innovations](#possible-innovations)
+  * [Packaging Automation](#packaging-automation)
+  * [GitHub Actions CI](#github-actions-ci)
+  * [Documentation Automation](#documentation-automation)
+  * [Bots](#bots)
 * [Packaging](#packaging)
   * [Possible Packaging Improvements](#possible-packaging-improvements)
   * [Things to Watch For](#things-to-watch-for)
   * [Update setup.cfg](#update-setupcfg)
   * [Update setup.py](#update-setuppy)
   * [Update MANIFEST.in](#update-manifestin)
+* [Continuous Integration, Coverage, and Test Matrix](#continuous-integration-coverage-and-test-matrix)
+  * [Option 1: Implement GitHub Actions CI](#option-2-implement-github-actions-ci)
+  * [Option 2: Update CircleCI Configuration](#option-1-update-circleci-configuration)
+  * [Convert tox.ini](#convert-toxini)
+  * [Add CodeCov Support](#add-codecov-support)
+* [App Repo Files](#app-repo-files)
+  * [Files to Include in App Repos](#files-to-include-in-app-repos)
+  * [makemigrations.py](#makemigrationspy)
+  * [Update .gitignore](#update-gitignore)
+  * [Update .coveragerc](#update-coveragerc)
+  * [Update Makefile](#update-makefile)
 * [Unit Tests](#unit-tests)
   * [Add Tests](#add-tests)
   * [Run Tests](#run-tests)
@@ -124,107 +130,175 @@ Anytime possible:
 * Tag the release and publish to PyPi (see the official publishing/PyPi docs and GitHub docs for more info about packaging, releases, and publishing to PyPi)
 * After publishing to PyPi, check that the app PyPi page renders properly (Note: if you need to re-publish, PyPi will not let you use the existing version number)
 
-## App Repo Files
+## Possible Innovations
 
-### Files to Include in App Repos
+### Packaging Automation
 
-All apps should include:
+### GitHub Actions CI
 
-```
-.circleci/config.yml
-.gitignore
-AUTHORS
-CONTRIBUTING.md
-LICENSE
-Makefile
-MANIFEST.in
-README.md
-runtests.py
-setup.cfg
-setup.py
-tox.ini
-```
+### Documentation Automation
 
-### makemigrations.py
+### Bots
 
-All apps that have models should include `makemigrations.py`. Double check that they exist and are accurate.
+## Packaging
 
-How to run an app's migrations to create database tables:
+### Possible Packaging Improvements
+
+We need to review our packaging process and incorporate any applicable new best practices
+
+* Consider using [Twine](https://github.com/pypa/twine), including updating docs (See: https://github.com/pinax/pinax/issues/144)
+* Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
+* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
+
+### Things to Watch For
+
+* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+* Make setup.py content order consistent across all apps
+* Make sure we are consistent with SemVer
+
+### Update setup.cfg
+
+If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a set.cfg is needed at all.
+
+With universal wheel syntax:
 
 ```python
-    $ python manage.py migrate <app>
+[bdist_wheel]
+universal=1
 ```
 
-As opposed to how to run a project's migrations:
+Without universal wheel syntax:
 
 ```python
-    $ python manage.py migrate
+[bdist_wheel]
 ```
 
-### Update .gitignore
+### Update setup.py
 
-Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
+This version of `setup.py` shows common configuration. App-specific data includes:
 
+* `description`
+* `name`
+* `version`
+* `url`
+* `package_data` - app name without the typical `pinax-` prefix
+* `install_requires`
+* `tests_require`
+
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
+
+```python
+from setuptools import find_packages, setup
+
+VERSION = "0.0"
+LONG_DESCRIPTION = """
+.. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+
+=========
+Pinax App
+=========
+
+.. image:: https://img.shields.io/pypi/v/pinax-app.svg
+    :target: https://pypi.python.org/pypi/pinax-app/
+
+\ 
+
+.. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
+    :target: https://circleci.com/gh/pinax/pinax-app
+.. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
+    :target: https://codecov.io/gh/pinax/pinax-app
+.. image:: https://img.shields.io/github/contributors/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/graphs/contributors
+.. image:: https://img.shields.io/github/issues-pr/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls
+.. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
+    :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
+
+\ 
+
+.. image:: http://slack.pinaxproject.com/badge.svg
+    :target: http://slack.pinaxproject.com/
+.. image:: https://img.shields.io/badge/license-MIT-blue.svg
+    :target: https://opensource.org/licenses/MIT/
+
+\ 
+
+``pinax-app`` is a useful app for the Django web framework.
+ 
+``pinax-app`` does this and that.
+
+Supported Django and Python Versions
+------------------------------------
+
++-----------------+-----+-----+-----+
+| Django / Python | 3.5 | 3.6 | 3.7 |
++=================+=====+=====+=====+
+|  2.1            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  2.2            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+"""
+
+setup(
+    author="Pinax Team",
+    author_email="team@pinaxproject.com",
+    description="<project description> for the Django web framework",
+    name="pinax-app",
+    long_description=LONG_DESCRIPTION,
+    version=VERSION,
+    url="http://github.com/pinax/pinax-app/",
+    license="MIT",
+    packages=find_packages(),
+    package_data={
+        "app_name": []
+    },
+    install_requires=[
+        "django>=2.1",
+    ],
+    tests_require=[
+    ],
+    test_suite="runtests.runtests",
+    classifiers=[
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Framework :: Django",
+        "Framework :: Django :: 2.1",
+        "Framework :: Django :: 2.2",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3.5",
+        "Programming Language :: Python :: 3.6",
+        "Programming Language :: Python :: 3.7",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+    ],
+    zip_safe=False
+)
 ```
-MANIFEST
-.DS_Store
 
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
+### MANIFEST.in
 
-# Distribution / packaging
-.Python
-env/
-build/
-develop-eggs/
-dist/
-docs/_build/
-eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
-*.eggs
-.python-version
+The MANIFEST.in should include:
 
-# Pipfile
-Pipfile
-Pipfile.lock
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.cache
-nosetests.xml
-coverage.xml
-
-# IDEs
-.idea/
+```python
+include AUTHORS
+include LICENSE
+include README.md
 ```
 
-### Update .coveragerc
+The MANIFEST.in could include any of the following lines, depending upon if that folder is included in the app:
 
-See the Add CodeCov Support section.
-
-### Update Makefile
-
-In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
-
-In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. Docs no longer need to be generated via Makefile. This update might not have been made yet in deprecated apps.
+```python
+recursive-include pinax/<app>/static *
+recursive-include pinax/<app>/locale *
+recursive-include pinax/<app>/templates *
+```
 
 ## Continuous Integration, Coverage, and Test Matrix
 
-### Option 1: Implement GitHub Actions Ci
+### Option 1: Implement GitHub Actions CI
 
 In August, GitHub announced that [GitHub Actions now supports continuous integration](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/). As of November 13, GitHub Actions has entered general availability. Here is the documentation for "[Setting up continuous integration using GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/setting-up-continuous-integration-using-github-actions)." Using GitHub Actions for CI would render CircleCI unnecessary for Pinax.
 
@@ -431,161 +505,103 @@ deps =
     isort == 4.3.21
 ```
 
-## Packaging
+## App Repo Files
 
-### Possible Packaging Improvements
+### Files to Include in App Repos
 
-We need to review our packaging process and incorporate any applicable new best practices
+All apps should include:
 
-* Consider using [Twine](https://github.com/pypa/twine), including updating docs (See: https://github.com/pinax/pinax/issues/144)
-* Consider adding `check-manifest` and `python setup.py` check tox.ini (See: https://github.com/pypa/sampleproject/blob/master/tox.ini)
-* Add auto-package publish using CircleCI (not sure how credentials would be dealt with; See .gitignore)
-
-### Things to Watch For
-
-* Update Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
-* Make setup.py content order consistent across all apps
-* Make sure we are consistent with SemVer
-
-### Update setup.cfg
-
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the set.cfg and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a set.cfg is needed at all.
-
-With universal wheel syntax:
-
-```python
-[bdist_wheel]
-universal=1
+```
+.circleci/config.yml
+.gitignore
+AUTHORS
+CONTRIBUTING.md
+LICENSE
+Makefile
+MANIFEST.in
+README.md
+runtests.py
+setup.cfg
+setup.py
+tox.ini
 ```
 
-Without universal wheel syntax:
+### makemigrations.py
+
+All apps that have models should include `makemigrations.py`. Double check that they exist and are accurate.
+
+How to run an app's migrations to create database tables:
 
 ```python
-[bdist_wheel]
+    $ python manage.py migrate <app>
 ```
 
-### Update setup.py
-
-This version of `setup.py` shows common configuration. App-specific data includes:
-
-* `description`
-* `name`
-* `version`
-* `url`
-* `package_data` - app name without the typical `pinax-` prefix
-* `install_requires`
-* `tests_require`
-
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
+As opposed to how to run a project's migrations:
 
 ```python
-from setuptools import find_packages, setup
-
-VERSION = "0.0"
-LONG_DESCRIPTION = """
-.. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
-    :target: https://pypi.python.org/pypi/pinax-app/
-
-=========
-Pinax App
-=========
-
-.. image:: https://img.shields.io/pypi/v/pinax-app.svg
-    :target: https://pypi.python.org/pypi/pinax-app/
-
-\ 
-
-.. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
-    :target: https://circleci.com/gh/pinax/pinax-app
-.. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
-    :target: https://codecov.io/gh/pinax/pinax-app
-.. image:: https://img.shields.io/github/contributors/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/graphs/contributors
-.. image:: https://img.shields.io/github/issues-pr/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/pulls
-.. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
-
-\ 
-
-.. image:: http://slack.pinaxproject.com/badge.svg
-    :target: http://slack.pinaxproject.com/
-.. image:: https://img.shields.io/badge/license-MIT-blue.svg
-    :target: https://opensource.org/licenses/MIT/
-
-\ 
-
-``pinax-app`` is a useful app for the Django web framework.
- 
-``pinax-app`` does this and that.
-
-Supported Django and Python Versions
-------------------------------------
-
-+-----------------+-----+-----+-----+
-| Django / Python | 3.5 | 3.6 | 3.7 |
-+=================+=====+=====+=====+
-|  2.1            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-|  2.2            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-"""
-
-setup(
-    author="Pinax Team",
-    author_email="team@pinaxproject.com",
-    description="<project description> for the Django web framework",
-    name="pinax-app",
-    long_description=LONG_DESCRIPTION,
-    version=VERSION,
-    url="http://github.com/pinax/pinax-app/",
-    license="MIT",
-    packages=find_packages(),
-    package_data={
-        "app_name": []
-    },
-    install_requires=[
-        "django>=2.1",
-    ],
-    tests_require=[
-    ],
-    test_suite="runtests.runtests",
-    classifiers=[
-        "Development Status :: 5 - Production/Stable",
-        "Environment :: Web Environment",
-        "Framework :: Django",
-        "Framework :: Django :: 2.1",
-        "Framework :: Django :: 2.2",
-        "Intended Audience :: Developers",
-        "License :: OSI Approved :: MIT License",
-        "Operating System :: OS Independent",
-        "Programming Language :: Python",
-        "Programming Language :: Python :: 3.5",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
-        "Topic :: Software Development :: Libraries :: Python Modules",
-    ],
-    zip_safe=False
-)
+    $ python manage.py migrate
 ```
 
-### MANIFEST.in
+### Update .gitignore
 
-The MANIFEST.in should include:
+Apps included in the last release should already have an up-to-date .gitignore. If auto-package publish using CircleCI is added, we will need to update the .gitignore accordingly.
 
-```python
-include AUTHORS
-include LICENSE
-include README.md
+```
+MANIFEST
+.DS_Store
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+docs/_build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+*.eggs
+.python-version
+
+# Pipfile
+Pipfile
+Pipfile.lock
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+
+# IDEs
+.idea/
 ```
 
-The MANIFEST.in could include any of the following lines, depending upon if that folder is included in the app:
+### Update .coveragerc
 
-```python
-recursive-include pinax/<app>/static *
-recursive-include pinax/<app>/locale *
-recursive-include pinax/<app>/templates *
-```
+See the Add CodeCov Support section.
+
+### Update Makefile
+
+In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. detox has been merged into tox (tox [parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode) has replaced detox) (See also: https://github.com/pinax/pinax/issues/143)
+
+In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. Docs no longer need to be generated via Makefile. This update might not have been made yet in deprecated apps.
 
 ## Unit Tests
 
