@@ -224,9 +224,15 @@ In the apps included in the most recent release, references to docs, documentati
 
 ## Continuous Integration, Coverage, and Test Matrix
 
-### Update CircleCi Configuration
+### Option 1: Implement GitHub Actions Ci
 
-Note: Patrick has requested that Pinax be added to the [GitHub Actions](https://github.com/features/actions) beta. GitHub Actions now includes CI/CD and might render CircleCi unnecessary for Pinax.
+In August, GitHub announced that [GitHub Actions now supports continuous integration](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/). As of November 13, GitHub Actions has entered general availability. Here is the documentation for "[Setting up continuous integration using GitHub Actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/setting-up-continuous-integration-using-github-actions)." Using GitHub Actions for CI would render CircleCI unnecessary for Pinax.
+
+Here is a Python/Django [GitHub Actions Matrix Demo](https://github.com/jefftriplett/python-github-actions-matrix-demo).
+
+If GitHub Actions CI is used instead of CircleCI, all references to CircleCI throughout the repo would need to be removed, for instance, in the `tox.ini` file.
+
+### Option 2: Update CircleCi Configuration
 
 Update `.circleci/config.yml` files with current test matrix info
 
