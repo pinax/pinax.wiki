@@ -10,7 +10,7 @@
 * [Commands](#commands) 
   * [Migrate](#migrate)  
   * [Run Unit Tests](#run-unit-tests)  
-  * [Run Test Matrix](#run-test-matrix)  
+  * [Run Supported Versions Matrix](#run-supported-versions-matrix)  
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
@@ -57,7 +57,7 @@
   * [README.md Supported Versions Matrix Example](#readmemd-supported-versions-matrix-example) 
   * [Code-Fencing Examples](#code-fencing-examples) 
 * [Looking Ahead](#looking-ahead)
-  * [Replacing `tox` with GitHub Actions](#replacing-tox-with-github-actions) 
+  * [Replacing tox with GitHub Actions](#replacing-tox-with-github-actions) 
   * [SemVer Bots](#semver-bots) 
   * [Documentation Automation](#documentation-automation) 
   * [Security Policy](#security-policy) 
@@ -129,7 +129,7 @@ Run the app's tests:
     $ python manage.py runtests.py
 ```
 
-### Run Test Matrix 
+### Run Supported Versions Matrix 
 
 All apps should include `Makefile`. 
 
@@ -149,10 +149,10 @@ Updates completed in the 18.01 release:
 * Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
 * Added support for Django 2.0 (See: [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0))
 * Converted from Travis CI to CircleCI and CodeCov (See: [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov))
-* Changed app README.md layouts
-* Moved docs to README.mds
-* Updated setup.py format
-* Updated .gitignore (possible additions: VSCode/PyCharm)
+* Changed app `README.md` layouts
+* Moved docs to `README.md`s
+* Updated `setup.py` format
+* Updated `.gitignore`
 
 ### Pinax 19.xx Release Overview
 
@@ -161,8 +161,8 @@ High level-updates proposed for the 19.xx release:
 * Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life was April 2019, Python 3.4 end-of-life was March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Convert CircleCI to GitHub Actions Continuous Integration
 * Add PyPI GitHub Action to automate package publishing
-* Create organization-level community health file repo and add existing and new community health files
-* Add support for [Black](https://github.com/python/black) pending stable release [(Django Technical Board has adopted Black as Django's official formatter)](https://twitter.com/andrewgodwin/status/1127027840296177666)
+* Create organization-level, default community health file repo and add existing and new community health files
+* Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
 The 19.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
 
@@ -174,17 +174,17 @@ The 19.xx release will focus on apps that were included in the 18.01 release. If
 
 ### Release Planning Checklist
 
-- [ ] Test matrix updated with supported Python and Django versions
+- [ ] Supported versions matrix updated with supported Python and Django versions
 - [ ] Dependencies up-to-date, accurate, and documented (`setup.py` and `README.md`)
 - [ ] `setup.py` consistent across all apps
 - [ ] Consistent use of [SemVer](https://semver.org/) and `Change Log`
-- [ ] Ensure that community health files in organization-level community health file are up-to-date
+- [ ] Ensure that community health files in organization-level, default community health file are up-to-date
 
 ### Testing and Release Checklist
 
 - [ ] Make the relevant updates to the app repo, based on the guidance in this file
 - [ ] Make the relevant GitHub Actions and tox updates based on the guidance on this file
-- [ ] Run the `Makefile` using the `Make` command to test the new matrix
+- [ ] Run the `Makefile` using the `Make` command to test the new supported versions matrix
 - [ ] Fix the errors you see in the terminal until you see green at the end of the process
 - [ ] Update `Change Log`
 - [ ] Update app version number in `setup.py` (Pinax uses [SemVer](https://semver.org/))
@@ -193,7 +193,7 @@ The 19.xx release will focus on apps that were included in the 18.01 release. If
 ### Release Pull Request Checklist
 
 Before publishing
-- [ ] Accurate pull request; test included, if needed
+- [ ] Accurate pull request; unit test(s) included, if needed
 - [ ] Updated `Change Log`
 - [ ] Updated app version number in `setup.py` (Pinax uses [SemVer](https://semver.org/))
 
@@ -217,8 +217,8 @@ Nice to Have
 
 ### Community
 
-- [ ] Ensure repo has a correct, up-to-date license, if needed (Most Pinax repos include an MIT License; some dates could be incorrect at this time, especially for deprecated or non-app repos)
-- [ ] Ensure authors file is up-to-date (it's possible the process will be automated)
+- [ ] Ensure repo has a correct, up-to-date `LICENSE`, if needed (Most Pinax repos include an MIT License; some dates could be incorrect at this time, especially for deprecated or non-app repos)
+- [ ] Ensure `AUTHORS` file is up-to-date (it's possible the process will be automated)
 - [ ] Mark deprecated repos as deprecated, especially in the repo description line
 - [ ] Add repo tags (Possible tags: django-project-template, python, django, pinax)
 
@@ -254,7 +254,7 @@ tox.ini
 
 The following is a new, simpler Pinax app root file tree.
 
-`.circleci/config.yml` will be replaced by `.github/workflows/test.yml`. `.coveragerc` can be read from the `tox` file. `setup.cfg` will no longer be needed. `CONTRIBUTING.md` will be moved to a community health file repo.
+`.circleci/config.yml` will be replaced by `.github/workflows/test.yml`. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
 
 ```
 .github/workflows/test.yml
@@ -323,7 +323,7 @@ GitHub Actions for Continuous Integration
 All references to CircleCI throughout the repo need to be removed, for instance, in the `tox.ini` file.
 -->
 
-[tox](https://tox.readthedocs.org) is used to run the test matrix. [detox](https://github.com/tox-dev/detox), a [tox](https://tox.readthedocs.org) plugin used to run tox testenvs in parallel, has been used in Pinax extensively in the past, but will be replaced with [tox parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode). `detox` is now an archived project.
+[tox](https://tox.readthedocs.org) is used to run the test matrix. [detox](https://github.com/tox-dev/detox), a [tox](https://tox.readthedocs.org) plugin used to run tox testenvs in parallel, has been used in Pinax extensively in the past, but will be replaced with [tox parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode). detox is now an archived project.
 
 [Codecov](https://codecov.io) is used to provide coverage reports. [Coverage](http://coverage.readthedocs.org) is [required to collect coverage metrics](https://github.com/codecov/example-python#how-to-generate-coverage-reports).
 
@@ -335,13 +335,13 @@ All references to CircleCI throughout the repo need to be removed, for instance,
   
 ### Update Makefile
 
-In Makefile and elsewhere, change references of `detox` to `tox` and `tox --parallel`. 
+In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel`. 
 
-In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to READMEs. Docs no longer need to be generated via Makefile. This update might not have been made yet in deprecated apps.
+In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
 
 ### Update tox.ini
 
-Update `tox.ini` files with current test matrix info. Any reference to CircleCI needs to be removed.
+Update `tox.ini` files with current supported versions matrix info. Any reference to CircleCI needs to be removed.
  
 <!--
 This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.1, and 2.2. 
@@ -420,7 +420,7 @@ double check example
 
 Update dependencies to their most recent version, unless otherwise noted.
 
-Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in setup.py `install_requires` section. This snippet from `setup.py` is appropriate for the `tox.ini` above:
+Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in `setup.py` `install_requires` section. This snippet from `setup.py` is appropriate for the `tox.ini` above:
 
 ```python
 # setup.py
@@ -440,9 +440,9 @@ setup(
 
 ### Remove .coveragerc
 
-The coverage.py configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because coverage.py can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
+The `coverage.py` configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because `coverage.py` can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
 
-We would need to ensure that the tox.ini includes any relevant info that is only in the .coveragerc files, specifically, all of the omitted paths. This will primarily involve the `admin.py` path (See `.coveragerc` example below). Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
+We would need to ensure that the `tox.ini` includes any relevant info that is only in the `.coveragerc` files, specifically, all of the omitted paths. This will primarily involve the `admin.py` path (See `.coveragerc` example below). Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
 
 `app` refers to the name of the app
 
@@ -480,7 +480,7 @@ This version of `setup.py` shows common configuration. App-specific data include
 * `install_requires`
 * `tests_require`
 
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in setup.py with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
+`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in `setup.py` with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
 
 ```python
 from setuptools import find_packages, setup
@@ -579,13 +579,13 @@ setup(
 - [ ] Correct `setup.py` variables
 - [ ] Updated supported versions matrix (Also in `README.md`)
 - [ ] Improved features descriptions, if possible (Also in `README.md`)
-- [ ] Updated Pinax team email in setup.py (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
 - [ ] If needed, updated classifiers `install_requires` and `tests_require`
 - [ ] Updated classifiers
 
 ### Remove setup.cfg
 
-If we drop Python 2 support, apparently we can remove the universal wheel syntax from the `setup.cfg` and use a pure Python wheel instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a `setup.cfg` is needed at all.
+When Python 2 support dropped, apparently the universal wheel syntax can be removed from the `setup.cfg` and a pure Python wheel used instead (See the [PyPi Sample Project](https://github.com/pypa/sampleproject/blob/master/setup.cfg) or [Packaging Tutorial Wheels](https://packaging.python.org/guides/distributing-packages-using-setuptools/#wheels) section for more info). That is, if a `setup.cfg` is needed at all.
 
 With universal wheel syntax:
 
@@ -689,7 +689,7 @@ If templates are added to pinax-templates, add the standard pinax-templates blur
 - [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
 - [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
 - [ ] Improved features descriptions, if possible (Also in `setup.py`)
-- [ ] Updated supported versions matrix (Also in `setup.py`: See: supported versions matrix example)
+- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
 - [ ] Updated dependencies information
 - [ ] Accurate installation instructions
 - [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
@@ -700,7 +700,7 @@ If templates are added to pinax-templates, add the standard pinax-templates blur
 - [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
 - [ ] Lack of typos
 
-Note: I am considering adding a dedicated App Demo section. A link in the `README.md` would lead to the exemplary demo the app is included in.
+Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
 
 ### Standard README.md Table of Contents
 
@@ -725,7 +725,7 @@ Table of Contents
 
 ### Code-Fencing Examples
 
-Code-fence all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly (See Code Fencing Example section)
+Code-fence all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly.
 
 #### `shell`
 
@@ -804,13 +804,13 @@ produces
 
 ## Looking Ahead
 
-### Replacing `tox` with GitHub Actions
+### Replacing tox with GitHub Actions
 
 We are replacing CircleCI with GitHub Actions CI.
 
-While it's tempting to go one step further and use GitHub Actions in place of tox as well, Pinax already has a well-established local testing process handled by `tox` and a `Makefile`. 
+While it's tempting to go one step further and use GitHub Actions in place of tox as well, Pinax already has a well-established local testing process handled by tox and a `Makefile`. 
 
-Perhaps it's best to leave `tox` in place and re-evaluate in the future as GitHub Actions tools and examples mature.
+Perhaps it's best to leave tox in place and re-evaluate in the future as GitHub Actions tools and examples mature.
 
 ### SemVer Bots
 
@@ -829,7 +829,7 @@ Pinax does not have a dedicated security plan.
 
 Although it's rare to have a Pinax security issue brought up, it's an important aspect of maintenance. 
 
-A security policy can be added to an organizational-level default community health files repo as a file named `SECURITY.md`. 
+A security policy can be added to an organizational-level, default community health files repo as a file named `SECURITY.md`. 
 
 Although more detailed than what would be needed for Pinax, check out [Django's security policy](https://docs.djangoproject.com/en/dev/internals/security/) for an example of a thorough, large-scale policy.
 
