@@ -15,7 +15,7 @@
   * [Run Supported Versions Matrix](#run-supported-versions-matrix)  
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
-  * [Pinax 19.xx Release Overview](#pinax-19xx-release-overview)
+  * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
 * [General Checklists](#general-checklists)
   * [Release Planning Checklist](#release-planning-checklist)  
   * [Testing and Release Checklist](#testing-and-release-checklist)  
@@ -169,9 +169,9 @@ Updates completed in the 18.01 release:
 * Updated `setup.py` format
 * Updated `.gitignore`
 
-### Pinax 19.xx Release Overview
+### Pinax 20.xx Release Overview
 
-High level-updates proposed for the 19.xx release:
+High level-updates proposed for the 20.xx release:
 * Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
 * Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life was April 2019, Python 3.4 end-of-life was March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
 * Convert CircleCI to GitHub Actions Continuous Integration
@@ -179,7 +179,7 @@ High level-updates proposed for the 19.xx release:
 * Create organization-level, default community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
-The 19.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 19.xx release that were not included in the 18.01 release.
+The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
 
 <!--
 * Add support for Django 2.1, 2.2 and Python 3.7
