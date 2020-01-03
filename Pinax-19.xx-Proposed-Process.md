@@ -7,6 +7,8 @@
   * [Oversight](#oversight)
   * [Existing Pull Requests and Issues](#existing-pull-requests-and-issues)
   * [Nice to Have](#nice-to-have)
+* [Overview of How Pinax Works](#overview-of-how-pinax-works) 
+  * [Pinax Package Architecture](#pinax-package-architecture) 
 * [Commands](#commands) 
   * [Migrate](#migrate)  
   * [Run Unit Tests](#run-unit-tests)  
@@ -56,6 +58,7 @@
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
   * [README.md Supported Versions Matrix Example](#readmemd-supported-versions-matrix-example) 
   * [Code-Fencing Examples](#code-fencing-examples) 
+* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Looking Ahead](#looking-ahead)
   * [Replacing tox with GitHub Actions](#replacing-tox-with-github-actions) 
   * [SemVer Bots](#semver-bots) 
@@ -77,9 +80,15 @@ We strive for clarity, standardization, and discoverability anytime possible. Th
 
 Generally, Pinax supports the officially supported versions of Python and Django. 
 
-For more information see the Django docs section "[What Python version should I use with Django?](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)" and Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)."
+For more information, see the following Django docs:
+* [Django supported versions chart](https://www.djangoproject.com/download/)
+* [Django supported versions policy](https://docs.djangoproject.com/en/dev/internals/release-process/#supported-versions)
+* "[Upgrading Django to a newer version](https://docs.djangoproject.com/en/dev/howto/upgrade-version/)"
+* "[What Python version should I use with Django?](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)" 
+* Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)"
 
-For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." For information about upgrading Django support see "[Upgrading Django to a newer version](https://docs.djangoproject.com/en/dev/howto/upgrade-version/)."
+For information about dropping support for Python 2 see:
+* "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)" 
 
 ### Oversight
 
@@ -100,6 +109,12 @@ Anytime possible:
 * Automation improvements
 * CI improvements
 * Packaging improvements
+
+## Overview of How Pinax Works
+
+### Pinax Package Architecture
+
+Pinax uses a helper class called [django-appconf](https://django-appconf.readthedocs.io) to handle Django app packaging defaults "gracefully."
 
 ## Commands
 
@@ -319,8 +334,6 @@ A few apps are still missing test coverage.
 
 <!--
 GitHub Actions for Continuous Integration
-
-All references to CircleCI throughout the repo need to be removed, for instance, in the `tox.ini` file.
 -->
 
 [tox](https://tox.readthedocs.org) is used to run the test matrix. [detox](https://github.com/tox-dev/detox), a [tox](https://tox.readthedocs.org) plugin used to run tox testenvs in parallel, has been used in Pinax extensively in the past, but will be replaced with [tox parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode). detox is now an archived project.
@@ -435,6 +448,12 @@ setup(
 ```
 
 ### Convert CircleCI to GitHub Actions Continuous Integration
+
+For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be deleted. For those that weren't, any existing `.travis.yml` will need to be deleted
+
+All references to CircleCI throughout the repo need to be removed, for instance, in the `tox.ini` file.
+
+A `.github/workflows/test.yml` file will need to be added to the repo.
 
 `.github/workflows/test.yml` Example
 
@@ -800,6 +819,32 @@ produces
     {{quote.author}}
 </p>
 {% endfor %}
+```
+
+## Dropping Django 2.0 Support in Pinax Starter Projects
+
+By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
+
+```django
+from django.conf import settings
+from django.contrib import admin
+{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
+from django.conf.urls.static import static
+{% if django_version >= "2" %}from django.urls import include, path{% endif %}
+from django.views.generic import TemplateView
+
+
+urlpatterns = [{% if django_version >= "2" %}
+    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("account/", include("account.urls")),
+{% else %}
+    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    url(r"^admin/", admin.site.urls),
+    url(r"^account/", include("account.urls")),
+{% endif %}]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
 
 ## Looking Ahead
