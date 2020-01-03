@@ -85,7 +85,7 @@ For more information, see the following Django docs:
 * [Django supported versions policy](https://docs.djangoproject.com/en/dev/internals/release-process/#supported-versions)
 * "[Upgrading Django to a newer version](https://docs.djangoproject.com/en/dev/howto/upgrade-version/)"
 * "[What Python version should I use with Django?](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)" 
-* Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)"
+* Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)")
 
 For information about dropping support for Python 2 see:
 * "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)" 
@@ -485,6 +485,8 @@ Add PyPI GitHub Actions to automate package publishing.
 
 The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
 
+(After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
+
 `.github/workflows/publish.yml` Example
 
 ### Update setup.py
@@ -643,7 +645,9 @@ recursive-include pinax/<app>/templates *
 
 Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
 
-Note: pinax-images `.gitignore` includes additional info.
+(Possible addition: VSCode/PyCharm)
+
+Note: pinax-images `.gitignore` includes additional info
 
 ```
 MANIFEST
@@ -703,6 +707,7 @@ If templates are added to pinax-templates, add the standard pinax-templates blur
 ### README.md Checklist
 
 - [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
+- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
 - [ ] Table of contents, in correct order, with no deadlinks
 - [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
 - [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
@@ -867,6 +872,8 @@ Several Probot apps of interest:
 * [Release Drafter](https://probot.github.io/apps/release-drafter/)
 
 ### Documentation Automation
+
+(See also issue: "[Automatic site building and deployments with mkdocs](https://github.com/pinax/pinax/issues/137)")
 
 ### Security Policy
 
