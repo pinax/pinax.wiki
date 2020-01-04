@@ -28,8 +28,11 @@
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
 * [Community](#community)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
-  * [New ISSUE_TEMPLATE.md](#new-issue_templatemd) 
+  * [Revised CONTRIBUTING.md](#revised-contributingmd) 
   * [New ISSUE_TEMPLATE/config.yml](#new-issue_templateconfigyml) 
+  * [New ISSUE_TEMPLATE/bug_report.md](#new-issue_templatebug_reportmd) 
+  * [New ISSUE_TEMPLATE/feature_request.md](#new-issue_templatefeature_requestmd) 
+  * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
   * [Automate Adding Authors to AUTHORS File](#automate-adding-authors-to-authors-file) 
 * [Dropping Support for Python 2](#dropping-support-for-python-2)
@@ -295,19 +298,35 @@ The following is a new organization-level, default community health file repo tr
 `CONTRIBUTING.md` will be deleted from individual repos. `ISSUE_TEMPLATE.md` and `PULL_REQUEST_TEMPLATE.md` will be created for the first time.
 
 ```
-README.md
+.github/.github/ISSUE_TEMPLATE/bug_report.md
+.github/.github/ISSUE_TEMPLATE/config.yml
+.github/.github/ISSUE_TEMPLATE/feature_request.md
+.github/.github/ISSUE_TEMPLATE/question.md
+.github/.github/PULL_REQUEST_TEMPLATE.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
-ISSUE_TEMPLATE.md
-ISSUE_TEMPLATE/config.yml
-PULL_REQUEST_TEMPLATE.md
 ```
 
-### New ISSUE_TEMPLATE.md
+### Revised CONTRIBUTING.md
 
 ### New ISSUE_TEMPLATE/config.yml
 
+### New ISSUE_TEMPLATE/bug_report.md
+
+### New ISSUE_TEMPLATE/feature_request.md
+
+### New ISSUE_TEMPLATE/question.md
+
 ### New PULL_REQUEST_TEMPLATE.md
+
+```
+Closes # .
+
+Changes proposed in this PR:
+
+-
+-
+```
 
 ### Automate Adding Authors to AUTHORS File
 
