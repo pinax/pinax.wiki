@@ -293,29 +293,59 @@ tox.ini
  
 ### Organization-Level Default Community Health File Repo Tree
  
-The following is a new organization-level, default community health file repo tree.
+The following is a new organization-level, default community health file repo tree (See: https://github.com/pinax/.github).
 
 `CONTRIBUTING.md` will be deleted from individual repos. `ISSUE_TEMPLATE.md` and `PULL_REQUEST_TEMPLATE.md` will be created for the first time.
 
 ```
-.github/.github/ISSUE_TEMPLATE/bug_report.md
-.github/.github/ISSUE_TEMPLATE/config.yml
-.github/.github/ISSUE_TEMPLATE/feature_request.md
-.github/.github/ISSUE_TEMPLATE/question.md
-.github/.github/PULL_REQUEST_TEMPLATE.md
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/question.md
+.github/PULL_REQUEST_TEMPLATE.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 ```
 
 ### Revised CONTRIBUTING.md
 
+(See: https://github.com/pinax/.github/blob/master/CONTRIBUTING.md)
+
 ### New ISSUE_TEMPLATE/config.yml
+
+```
+blank_issues_enabled: true
+contact_links:
+  - name: Pinax Documentation
+    url: https://pinaxproject.com/pinax/
+    about: Comprehensive Pinax docs
+  - name: Pinax Community Health File Repo
+    url: https://github.com/pinax/.github
+    about: Pinax default community health files
+  - name: Pinax Slack
+    url: http://slack.pinaxproject.com/
+    about: Pinax support channel
+```
 
 ### New ISSUE_TEMPLATE/bug_report.md
 
 ### New ISSUE_TEMPLATE/feature_request.md
 
 ### New ISSUE_TEMPLATE/question.md
+
+```
+---
+name: Question
+about: Ask a question about this project
+title: ''
+labels: 'question'
+assignees: ''
+
+---
+
+**Ask a question**
+A clear and concise description of what the question is. 
+```
 
 ### New PULL_REQUEST_TEMPLATE.md
 
@@ -500,9 +530,11 @@ omit = pinax/app/tests/*,pinax/app/admin.py
   
 ### Add PyPI GitHub Action to Automate Package Publishing
 
-Add PyPI GitHub Actions to automate package publishing.
+Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
 
 The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
+
+The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
 
 (After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
 
