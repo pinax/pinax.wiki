@@ -360,6 +360,7 @@ Changes proposed in this PR:
 
 ### Automate Adding Authors to AUTHORS File
 
+(See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)" 
 
 ## Dropping Support for Python 2
 
