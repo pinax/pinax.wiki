@@ -35,11 +35,12 @@
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
   * [Automate Adding Authors to AUTHORS File](#automate-adding-authors-to-authors-file) 
-* [Dropping Support for Python 2](#dropping-support-for-python-2)
 * [Unit Tests](#unit-tests)
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
 * [Supported Versions Matrix, Coverage, and Continuous Integration](#supported-versions-matrix-coverage-and-continuous-integration)
+  * [Considerations for Supported Versions](#considerations-for-supported-versions)
+  * [Dropping Support for Python 2](#dropping-support-for-python-2)
   * [Update Pinax Testing Tools](#update-pinax-testing-tools) 
   * [Update Makefile](#update-makefile)
   * [Update tox.ini](#update-toxini) 
@@ -179,18 +180,17 @@ Updates completed in the 18.01 release:
 ### Pinax 20.xx Release Overview
 
 High level-updates proposed for the 20.xx release:
-* Drop support for Django 1.11 and Python 2.7 [(Official support ends in 2020)](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)
-* Drop support for Django 2.0 and Python 3.4 (Django 2.0 end-of-life was April 2019, Python 3.4 end-of-life was March 2019: https://docs.djangoproject.com/en/2.2/releases/2.0/#python-compatibility)
+* Drop support for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
+* Drop support for Django 1.11 and Python 2.7 (Support ends in 2020)
+* Support will continue for Python 3.6. 
+* Support will be added for Django 2.2, and Python 3.7 and 3.8
+* Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
 * Convert CircleCI to GitHub Actions Continuous Integration
 * Add PyPI GitHub Action to automate package publishing
 * Create organization-level, default community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
 The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
-
-<!--
-* Add support for Django 2.1, 2.2 and Python 3.7
--->
 
 ## General Checklists
 
@@ -339,10 +339,6 @@ New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.gi
 
 (See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)")
 
-## Dropping Support for Python 2
-
-For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
-
 ## Unit Tests
 
 ### Update Unit Tests
@@ -356,6 +352,24 @@ Apps that do not include URLs need not have a test directory ```urls.py``` file 
 A few apps are still missing test coverage.
 
 ## Supported Versions Matrix, Coverage, and Continuous Integration
+
+### Considerations for Supported Versions
+
+Considerations when deciding which versions of Python to drop/add to the supported versions matrix:
+* Support will be dropped for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
+* Support will be dropped for Django 1.11 and Python 2.7 (Support ends in early 2020)
+* Support will continue for Python 3.6. 
+* Support will be added for Django 2.2, and Python 3.7 and 3.8
+* Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
+
+New features and tools available as of Python 3.6 and up:
+* Option to use Black
+* Python support for type hints
+* Python support for f-strings
+
+### Dropping Support for Python 2
+
+For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
   
 ### Update Pinax Testing Tools
 
