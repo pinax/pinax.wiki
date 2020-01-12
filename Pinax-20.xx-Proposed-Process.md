@@ -1,7 +1,7 @@
 ## Table of Contents
 
 * [High Level Release Process](#high-level-release-process)
- * [Release Overviews](#release-overviews)
+* [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
 * [General Checklists](#general-checklists)
@@ -81,8 +81,7 @@ Updates completed in the 18.01 release:
 High level-updates proposed for the 20.xx release:
 * Drop support for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
 * Drop support for Django 1.11 and Python 2.7 (Support ends in 2020)
-* Support will continue for Python 3.6. 
-* Support will be added for Django 2.2, and Python 3.7 and 3.8
+* Support will continue/be added for Django 2.2, 3.0, and 3.1, and Python 3.6, 3.7, and 3.8
 * Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
 * Convert CircleCI to GitHub Actions Continuous Integration
 * Add PyPI GitHub Action to automate package publishing
@@ -257,8 +256,7 @@ A few apps are still missing test coverage.
 Considerations when deciding which versions of Python to drop/add to the supported versions matrix:
 * Support will be dropped for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
 * Support will be dropped for Django 1.11 and Python 2.7 (Support ends in early 2020)
-* Support will continue for Python 3.6. 
-* Support will be added for Django 2.2, and Python 3.7 and 3.8
+* Support will continue/be added for Django 2.2, 3.0, and 3.1, and Python 3.6, 3.7, and 3.8
 * Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
 
 New features and tools available as of Python 3.6 and up:
@@ -294,10 +292,14 @@ In the apps included in the most recent release, references to docs, documentati
 
 ### Update tox.ini
 
+<!--
+double check example
+-->
+
 Update `tox.ini` files with current supported versions matrix info. Any reference to CircleCI needs to be removed.
  
 <!--
-This configuration performs testing on Python 3.5, 3.6, and 3.7 alongside Django 2.1, and 2.2. 
+This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2, 3.0, and 3.1. 
 -->
 
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
@@ -337,17 +339,18 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py35-dj{21,22}
-    py36-dj{21,22}
-    py37-dj{21,22}
-    
+    py36-dj{22,30,31}
+    py37-dj{22,30,31}
+    py38-dj{22,30,31}
+   
 [testenv]
 passenv = CI CIRCLECI CIRCLE_*
 deps =
     coverage
     codecov
-    dj21: Django<2.2
     dj22: Django<2.3
+    dj30: Django<3.1
+    dj31: Django<3.2
     master: https://github.com/django/django/tarball/master
 
 usedevelop = True
@@ -490,11 +493,13 @@ Supported Django and Python Versions
 ------------------------------------
 
 +-----------------+-----+-----+-----+
-| Django / Python | 3.5 | 3.6 | 3.7 |
+| Django / Python | 3.6 | 3.7 | 3.8 |
 +=================+=====+=====+=====+
-|  2.1            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
 |  2.2            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  3.0            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  3.1            |  *  |  *  |  *  |
 +-----------------+-----+-----+-----+
 """
 
@@ -512,7 +517,7 @@ setup(
         "app_name": []
     },
     install_requires=[
-        "django>=2.1",
+        "django>=2.2",
     ],
     tests_require=[
     ],
@@ -521,15 +526,16 @@ setup(
         "Development Status :: 5 - Production/Stable",
         "Environment :: Web Environment",
         "Framework :: Django",
-        "Framework :: Django :: 2.1",
         "Framework :: Django :: 2.2",
+        "Framework :: Django :: 3.0",
+        "Framework :: Django :: 3.1",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
     zip_safe=False
@@ -689,6 +695,10 @@ Table of Contents
 
 ### README.md Supported Versions Matrix Example
 
+<!--
+double check examples
+-->
+
 ### Code-Fencing Examples
 
 Code-fence all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly.
@@ -769,6 +779,10 @@ produces
 ```
 
 ## Dropping Django 2.0 Support in Pinax Starter Projects
+
+<!--
+double check example
+-->
 
 By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
 
