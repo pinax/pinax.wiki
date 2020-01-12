@@ -25,12 +25,15 @@ Pinax 18.01
 * [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
 * [Pinax 18.01 Plan](https://github.com/pinax/pinax/wiki/Pinax-18.01)
-* [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
-* [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
-* [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Pinax-18.01--Standardizing-READMEs)
+* [Pinax 18.01- Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
+* [Pinax 18.01- Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
+* [Pinax 18.01- Standardizing READMEs](https://github.com/pinax/pinax/wiki/Pinax-18.01--Standardizing-READMEs)
+* [Pinax 18.01- Proposed Docs Outline](https://github.com/pinax/pinax/wiki/Pinax-18.01--Proposed-Docs-Outline)
+* [Pinax 18.01- Contributor's Portal Idea](https://github.com/pinax/pinax/wiki/Pinax-18.01--Contributors-Portal-Idea)
 
 Pinax 16.10
 * [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
+* [Pinax 16.10 Starter Projects](https://github.com/pinax/pinax/wiki/Pinax-16.10--Starter-Projects)
 
 Pinax 16.07
 * [Blog post: Release of Pinax 16.07](http://blog.pinaxproject.com/2016/08/15/release-pinax-1607/)
