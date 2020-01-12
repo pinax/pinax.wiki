@@ -1,16 +1,5 @@
 # Release
 
-## Table of Contents
-
-* [High Level Release Process](#high-level-release-process)
-  * [Clarity, Standardization, and Discoverability](#clarity-standardization-and-discoverability)
-  * [Release Version](#release-version)
-  * [Dropping and Adding Support for Python and Django Versions](#dropping-and-adding-support-for-python-and-django-versions)
-  * [Oversight](#oversight)
-  * [Existing Pull Requests and Issues](#existing-pull-requests-and-issues)
-  * [Nice to Have](#nice-to-have)
-  * [Checklist](#checklist)
-
 ## High Level Release Process
 
 ### Clarity, Standardization, and Discoverability
