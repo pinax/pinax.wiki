@@ -14,20 +14,20 @@ Release Process- General
 Distribution Scripts
 * [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
 
-Pinax 19.xx
-* [Pinax 19.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
+Pinax 20.xx
+* [Pinax 20.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
 * [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
-* [Pinax 19.xx](https://github.com/pinax/pinax/wiki/Pinax-19.xx)
-* [Pinax 19.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-19.xx-Proposed-Process)
+* [Pinax 20.xx](https://github.com/pinax/pinax/wiki/Pinax-20.xx)
+* [Pinax 20.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-20.xx-Proposed-Process)
 
 Pinax 18.01
 * [Blog post: 10 Tips for Upgrading to Django 2.0](https://eldarion.com/blog/2017/12/26/10-tips-upgrading-django-20/)
 * [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
 * [Pinax 18.01 Plan](https://github.com/pinax/pinax/wiki/Pinax-18.01)
-* [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
-* [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov)
-* [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Standardizing-READMEs)
+* [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
+* [Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
+* [Standardizing READMEs](https://github.com/pinax/pinax/wiki/Pinax-18.01--Standardizing-READMEs)
 
 Pinax 16.10
 * [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
