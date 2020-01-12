@@ -125,6 +125,10 @@ Pinax uses a helper class called [django-appconf](https://django-appconf.readthe
 
 All apps that have models should include `makemigrations.py`. 
 
+<!--
+Instructions are needed for how to use `makemigrations.py`
+-->
+
 Run an app's migrations to create database tables:
 
 ```shell
@@ -309,54 +313,27 @@ CONTRIBUTING.md
 
 ### Revised CONTRIBUTING.md
 
-(See: https://github.com/pinax/.github/blob/master/CONTRIBUTING.md)
+New `CONTRIBUTING.md`:https://github.com/pinax/.github/blob/master/CONTRIBUTING.md
 
 ### New ISSUE_TEMPLATE/config.yml
 
-```
-blank_issues_enabled: true
-contact_links:
-  - name: Pinax Documentation
-    url: https://pinaxproject.com/pinax/
-    about: Comprehensive Pinax docs
-  - name: Pinax Community Health File Repo
-    url: https://github.com/pinax/.github
-    about: Pinax default community health files
-  - name: Pinax Slack
-    url: http://slack.pinaxproject.com/
-    about: Pinax support channel
-```
+New `config.yml`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/config.yml
 
 ### New ISSUE_TEMPLATE/bug_report.md
 
+New `bug_report.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/bug_report.md
+
 ### New ISSUE_TEMPLATE/feature_request.md
+
+New `feature_request.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/feature_request.md
 
 ### New ISSUE_TEMPLATE/question.md
 
-```
----
-name: Question
-about: Ask a question about this project
-title: ''
-labels: 'question'
-assignees: ''
-
----
-
-**Ask a question**
-A clear and concise description of what the question is. 
-```
+New `question.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/question.md
 
 ### New PULL_REQUEST_TEMPLATE.md
 
-```
-Closes # .
-
-Changes proposed in this PR:
-
--
--
-```
+New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md
 
 ### Automate Adding Authors to AUTHORS File
 
