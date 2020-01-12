@@ -1,13 +1,7 @@
 ## Table of Contents
 
 * [High Level Release Process](#high-level-release-process)
-* [Overview of How Pinax Works](#overview-of-how-pinax-works) 
-  * [Pinax Package Architecture](#pinax-package-architecture) 
-* [Commands](#commands) 
-  * [Migrate](#migrate)  
-  * [Run Unit Tests](#run-unit-tests)  
-  * [Run Supported Versions Matrix](#run-supported-versions-matrix)  
-* [Release Overviews](#release-overviews)
+ * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
 * [General Checklists](#general-checklists)
@@ -66,54 +60,6 @@
 ## High Level Release Process
 
 For info about our high level release process, read the [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process) page in the [Pinax Wiki](https://github.com/pinax/pinax/wiki/).
-
-## Overview of How Pinax Works
-
-### Pinax Package Architecture
-
-Pinax uses a helper class called [django-appconf](https://django-appconf.readthedocs.io) to handle Django app packaging defaults "gracefully."
-
-## Commands
-
-### Migrate
-
-All apps that have models should include `makemigrations.py`. 
-
-<!--
-Instructions are needed for how to use `makemigrations.py`
--->
-
-Run an app's migrations to create database tables:
-
-```shell
-    $ python manage.py migrate <app>
-```
-
-Run a project's migrations:
-
-```shell
-    $ python manage.py migrate
-```
-
-### Run Unit Tests
-
-All apps should include `runtests.py`. 
-
-Run the app's tests:
-
-```shell
-    $ python manage.py runtests.py
-```
-
-### Run Supported Versions Matrix 
-
-All apps should include `Makefile`. 
-
-Run the `Makefile`:
-
-```shell
-    $ Make
-```
 
 ## Release Overviews
 
