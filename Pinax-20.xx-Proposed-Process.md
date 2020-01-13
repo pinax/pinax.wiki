@@ -4,12 +4,6 @@
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
-* [General Checklists](#general-checklists)
-  * [Release Planning Checklist](#release-planning-checklist)  
-  * [Testing and Release Checklist](#testing-and-release-checklist)  
-  * [Release Pull Request Checklist](#release-pull-request-checklist)  
-  * [Documentation, Tutorials, Demos](#documentation-tutorials-demos) 
-  * [Community](#community) 
 * [Pinax Starter App Updates](#pinax-starter-app-updates)  
 * [App Repo File Tree](#app-repo-file-tree)
   * [Old Pinax App Repo File Tree](#old-pinax-app-repo-file-tree) 
@@ -66,12 +60,12 @@ For info about our high level release process, read the [App Release Process](ht
 
 ### Pinax 18.01 Release Overview
 
-The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included. Most updates are explained in [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0)
+The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included. Most updates are explained in [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
 
 Updates completed in the 18.01 release:
 * Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
-* Added support for Django 2.0 (See: [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Upgrading-app-for-Django-v2.0))
-* Converted from Travis CI to CircleCI and CodeCov (See: [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Converting-to-CircleCi-and-Codecov))
+* Added support for Django 2.0 (See: [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0))
+* Converted from Travis CI to CircleCI and CodeCov (See: [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Converting-to-CircleCi-and-Codecov))
 * Changed app `README.md` layouts
 * Moved docs to `README.md`s
 * Updated `setup.py` format
@@ -90,58 +84,6 @@ High level-updates proposed for the 20.xx release:
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
 The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
-
-## General Checklists
-
-### Release Planning Checklist
-
-- [ ] Supported versions matrix updated with supported Python and Django versions
-- [ ] Dependencies up-to-date, accurate, and documented (`setup.py` and `README.md`)
-- [ ] `setup.py` consistent across all apps
-- [ ] Consistent use of [SemVer](https://semver.org/) and `Change Log`
-- [ ] Ensure that community health files in organization-level, default community health file are up-to-date
-
-### Testing and Release Checklist
-
-- [ ] Make the relevant updates to the app repo, based on the guidance in this file
-- [ ] Make the relevant GitHub Actions and tox updates based on the guidance on this file
-- [ ] Run the `Makefile` using the `Make` command to test the new supported versions matrix
-- [ ] Fix the errors you see in the terminal until you see green at the end of the process
-- [ ] Update `Change Log`
-- [ ] Update app version number in `setup.py` (Pinax uses [SemVer](https://semver.org/))
-- [ ] Create a pull request
-
-### Release Pull Request Checklist
-
-Before publishing
-- [ ] Accurate pull request; unit test(s) included, if needed
-- [ ] Updated `Change Log`
-- [ ] Updated app version number in `setup.py` (Pinax uses [SemVer](https://semver.org/))
-
-Publishing
-- [ ] Tag the release
-- [ ] Package should be automatically published to PyPI or test instance of PyPI by new PyPI GitHub Action anytime a tagged commit is pushed
-
-After publishing
-- [ ] App PyPI page renders properly (Note: if you need to re-publish, PyPI will not let you use the existing version number; consider publishing to the test instance of PyPI first)
-
-### Documentation, Tutorials, Demos
-
-Must Have
-- [ ] Accurate installation instructions (Apps included in the most recent release should all have basic installation instructions)
-
-Nice to Have
-- [ ] Improved usage docs
-- [ ] New tutorials
-- [ ] New or improved Pinax Starter Project
-- [ ] New or improved demo that showcases a Pinax Starter Project or app
-
-### Community
-
-- [ ] Ensure repo has a correct, up-to-date `LICENSE`, if needed (Most Pinax repos include an MIT License; some dates could be incorrect at this time, especially for deprecated or non-app repos)
-- [ ] Ensure `AUTHORS` file is up-to-date (it's possible the process will be automated)
-- [ ] Mark deprecated repos as deprecated, especially in the repo description line
-- [ ] Add repo tags (Possible tags: django-project-template, python, django, pinax)
 
 ## Pinax Starter App Updates
 
