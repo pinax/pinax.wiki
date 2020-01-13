@@ -194,6 +194,7 @@ New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.gi
 <!--
 `django.test.runner.DiscoverRunner`
 https://docs.djangoproject.com/en/3.0/topics/testing/advanced/#using-different-testing-frameworks
+https://docs.djangoproject.com/en/3.0/topics/testing/tools/#testcase
 -->
 
 #### Test URLs
@@ -253,9 +254,7 @@ double check example
 
 Update `tox.ini` files with current supported versions matrix info. Any reference to CircleCI needs to be removed.
  
-<!--
 This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2, 3.0, and 3.1. 
--->
 
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
