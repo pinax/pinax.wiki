@@ -14,36 +14,59 @@ Release Process- General
 Distribution Scripts
 * [Pinax check.py Script](https://github.com/pinax/pinax/blob/master/check.py)
 
+## Pinax 20.xx
+
 Pinax 20.xx
 * [Pinax 20.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
 * [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
-* [Pinax 20.xx](https://github.com/pinax/pinax/wiki/Pinax-20.xx)
 * [Pinax 20.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-20.xx-Proposed-Process)
 
-Pinax 18.01
+## Pinax 18.01
+
+Pinax 18.01- Blog Posts
 * [Blog post: 10 Tips for Upgrading to Django 2.0](https://eldarion.com/blog/2017/12/26/10-tips-upgrading-django-20/)
 * [Blog post: Pinax 18.01: Django 2.0, Stripe Connect, Templates, and Patches](http://blog.pinaxproject.com/2018/02/01/django-20-stripe-connect-templates-patches/)
+
+Pinax 18.01- Candidate App Readiness Spreadsheet
 * [Pinax 18.01 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1SYa5dIcbUJAmAqDQ2GzHpCMk5q0z_iIEqZs6H2pUjbI/edit?usp=sharing)
+
+Pinax 18.01- Plans
 * [Pinax 18.01 Plan](https://github.com/pinax/pinax/wiki/Pinax-18.01)
 * [Pinax 18.01- Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
 * [Pinax 18.01- Converting to CircleCI and CodeCov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
 * [Pinax 18.01- Standardizing READMEs](https://github.com/pinax/pinax/wiki/Pinax-18.01--Standardizing-READMEs)
+
+Pinax 18.01- Docs
 * [Pinax 18.01- Proposed Docs Outline](https://github.com/pinax/pinax/wiki/Pinax-18.01--Proposed-Docs-Outline)
+
+Pinax 18.01- Idea
 * [Pinax 18.01- Contributor's Portal Idea](https://github.com/pinax/pinax/wiki/Pinax-18.01--Contributors-Portal-Idea)
 
-Pinax 16.10
+## Pinax 16.10
+
+Pinax 16.10- Plan and Starter Projects
 * [Pinax 16.10 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.10-Plan)
 * [Pinax 16.10 Starter Projects](https://github.com/pinax/pinax/wiki/Pinax-16.10--Starter-Projects)
 
-Pinax 16.07
+## Pinax 16.07
+
+Pinax 16.07- Plan and Blog Post
 * [Blog post: Release of Pinax 16.07](http://blog.pinaxproject.com/2016/08/15/release-pinax-1607/)
 * [Pinax 16.07 Plan](https://github.com/pinax/pinax/wiki/Pinax-16.07)
 
-Pinax 16.04
+## Pinax 16.04
+
+Pinax 16.04- Blog Posts
 * [Blog post: Update On Pinax 16.04](http://blog.pinaxproject.com/2016/03/10/update-pinax-1604/)
-* [Pinax 16.04 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1jyFeFpl7BhWiVyok5Lzf-MbNy6_brJQIyAOzVw3wx7o/edit#gid=0)
-* [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
 * [Blog post: Pinax 16.04](http://blog.pinaxproject.com/2016/02/01/pinax-1604/)
+
+Pinax 16.04- Candidate App Readiness Spreadsheet
+* [Pinax 16.04 Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1jyFeFpl7BhWiVyok5Lzf-MbNy6_brJQIyAOzVw3wx7o/edit#gid=0)
+
+Pinax 16.04- Checklist
+* [Checklist for 16.04 candidate apps](https://github.com/pinax/pinax/issues/113)
+
+## Important Choices
 
 Pinax Templates and Semantic Markup
 * [Pinax Templates Site](https://templates.pinaxproject.com)
@@ -58,7 +81,8 @@ Important Choices
 * [Proposal: Pinax Templates](https://github.com/pinax/pinax/issues/86)
 * [Blog post: Simplifying the Static Build Process in Django Starter Projects](http://blog.pinaxproject.com/2017/09/08/simplifying-static-build-process-django-projects/)
 
-Cloudspotting Case Study
+## Case Study- Cloudspotting
+
 * [Cloudspotting 2 GitHub](https://github.com/pinax/cloudspotting2)
 * [Cloudspotting Demo](https://www.youtube.com/watch?v=VlwfpzMVpRA)
 * [Blog post: Building Cloudspotting](http://blog.pinaxproject.com/2016/06/07/building-cloudspotting/)
