@@ -23,7 +23,8 @@
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
   * [Automate Adding Authors to AUTHORS File](#automate-adding-authors-to-authors-file) 
-* [Unit Tests](#unit-tests)
+* [Smoke Tests and Unit Tests](#smoke-tests-and-unit-tests)
+  * [Smoke Tests](#smoke-tests)
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
 * [Supported Versions Matrix, Coverage, and Continuous Integration](#supported-versions-matrix-coverage-and-continuous-integration)
@@ -237,9 +238,21 @@ New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.gi
 
 (See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)")
 
-## Unit Tests
+## Smoke Tests and Unit Tests
+
+### Smoke Tests
+
+* [Smoke Testing](https://en.wikipedia.org/wiki/Smoke_testing_(software))
 
 ### Update Unit Tests
+
+* [Unit Testing Wikipedia](https://en.wikipedia.org/wiki/Unit_testing)
+* [unittest](https://docs.python.org/3/library/unittest.html)
+
+<!--
+`django.test.runner.DiscoverRunner`
+https://docs.djangoproject.com/en/3.0/topics/testing/advanced/#using-different-testing-frameworks
+-->
 
 #### Test URLs
 
