@@ -25,6 +25,7 @@
   * [Considerations for Supported Versions](#considerations-for-supported-versions)
   * [Dropping Support for Python 2](#dropping-support-for-python-2)
   * [Update Pinax Testing Tools](#update-pinax-testing-tools) 
+  * ['python setup.py test' Deprecation](#python-setuppy-test-deprecation) 
   * [Update Makefile](#update-makefile)
   * [Update tox.ini](#update-toxini) 
   * [Update Third-Party Dependencies](#update-third-party-dependencies)
@@ -239,6 +240,10 @@ GitHub Actions for Continuous Integration
 [Flake8 Quotes](https://github.com/zheller/flake8-quotes), a Flake8 extension for quote linting, is used to enforce double quotes. This is a Pinax design choice.
 
 [isort](http://isort.readthedocs.io) is used to programmatically sort imports.
+
+### 'python setup.py test' Deprecation
+
+'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
   
 ### Update Makefile
 
