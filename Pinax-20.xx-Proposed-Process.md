@@ -21,6 +21,7 @@
   * [Smoke Tests](#smoke-tests)
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
+  * [Increase Coverage](#increase-coverage)
 * [Supported Versions Matrix, Coverage, and Continuous Integration](#supported-versions-matrix-coverage-and-continuous-integration)
   * [Considerations for Supported Versions](#considerations-for-supported-versions)
   * [Dropping Support for Python 2](#dropping-support-for-python-2)
@@ -205,6 +206,10 @@ Apps that do not include URLs need not have a test directory ```urls.py``` file 
 ### Add Unit Tests
 
 A few apps are still missing test coverage.
+
+### Increase Test Coverage
+
+Increase test coverage to > 80, where needed.
 
 ## Supported Versions Matrix, Coverage, and Continuous Integration
 
