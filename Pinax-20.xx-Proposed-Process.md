@@ -18,7 +18,7 @@
   * [Remove setup.cfg](#remove-setupcfg)
   * [Update MANIFEST.in](#update-manifestin) 
   * [Update .gitignore](#update-gitignore)
-  * [Update setup.py](#update-setup.py)
+  * [Update setup.py](#update-setuppy)
   * [Update README.md](#update-readmemd)
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
   * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
@@ -427,7 +427,6 @@ Supported Django and Python Versions
         "Framework :: Django",
         "Framework :: Django :: 2.2",
         "Framework :: Django :: 3.0",
-        "Framework :: Django :: 3.1",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
@@ -439,7 +438,7 @@ Supported Django and Python Versions
     ],
 ```
 
-### Updated README.md
+### Update README.md
 
 #### Update Change Log
 
