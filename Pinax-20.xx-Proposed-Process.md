@@ -4,11 +4,39 @@
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
-* [Pinax Starter App Updates](#pinax-starter-app-updates)  
+* [Pinax Testing Tools Overview](#pinax-testing-tools-overview)
 * [App Repo File Tree](#app-repo-file-tree)
   * [Old Pinax App Repo File Tree](#old-pinax-app-repo-file-tree) 
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
-* [Community](#community)
+* [App Updates- Must Have](#app-updates-must-have)
+  * [Drop Support for Python 2](#drop-support-for-python-2)
+  * [Update Makefile](#update-makefile)
+  * [Convert to CircleCI](#convert-to-circleci) 
+  * [Update tox.ini](#update-toxini) 
+  * [Update Third-Party Dependencies](#update-third-party-dependencies)
+  * [Remove .coveragerc](#remove-coveragerc)
+  * [Remove setup.cfg](#remove-setupcfg)
+  * [Update MANIFEST.in](#update-manifestin) 
+  * [Update .gitignore](#update-gitignore)
+  * [Update setup.py](#update-setup.pu)
+  * [Update README.md](#update-readmemd)
+  * [Remove CONTRIBUTING.md](#remove-contributingmd)
+  * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
+* [App Updates- Nice to Have](#app-updates-nice-to-have)
+  * [Update Templates](#update-templates)
+  * [Add Smoke Tests](#add-smoke-tests)
+  * [Update Unit Tests](#update-unit-tests)
+  * [Add Unit Tests](#add-unit-tests)
+  * [Increase Coverage](#increase-coverage)
+* [Pinax Starter App Updates](#pinax-starter-app-updates) 
+* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
+* [Checklists](#checklists)
+  * [setup.py Checklist](#setuppy-checklist)
+  * [README.md Checklist](#readmemd-checklist)  
+* [README.md](#readmemd) 
+  * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
+  * [Code-Fencing Examples](#code-fencing-examples) 
+* [Default Community Health File Repo](#default-community-health-file-repo)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
   * [Revised CONTRIBUTING.md](#revised-contributingmd) 
   * [New ISSUE_TEMPLATE/config.yml](#new-issue_templateconfigyml) 
@@ -17,39 +45,10 @@
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
   * [Automate Adding Authors to AUTHORS File](#automate-adding-authors-to-authors-file) 
-* [Smoke Tests and Unit Tests](#smoke-tests-and-unit-tests)
-  * [Smoke Tests](#smoke-tests)
-  * [Update Unit Tests](#update-unit-tests)
-  * [Add Unit Tests](#add-unit-tests)
-  * [Increase Coverage](#increase-coverage)
-* [Supported Versions Matrix, Coverage, and Continuous Integration](#supported-versions-matrix-coverage-and-continuous-integration)
-  * [Considerations for Supported Versions](#considerations-for-supported-versions)
-  * [Dropping Support for Python 2](#dropping-support-for-python-2)
-  * [Update Pinax Testing Tools](#update-pinax-testing-tools) 
-  * ['python setup.py test' Deprecation](#python-setuppy-test-deprecation) 
-  * [Update Makefile](#update-makefile)
-  * [Update tox.ini](#update-toxini) 
-  * [Update Third-Party Dependencies](#update-third-party-dependencies)
-  * [Convert CircleCI to GitHub Actions Continuous Integration](#convert-circleci-to-github-actions-continuous-integration)
-  * [Remove .coveragerc](#remove-coveragerc)
-  * [Status Checks](#status-checks) 
-* [Packaging](#packaging)
-  * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
-  * [Update setup.py](#update-setuppy) 
-  * [setup.py Checklist](#setuppy-checklist)
-  * [Remove setup.cfg](#remove-setupcfg)
-  * [Update MANIFEST.in](#update-manifestin)  
-* [Additional Files](#additional-files)
-  * [.gitignore Example](#gitignore-example)
-  * [Update Templates](#update-templates)
-* [README.md](#readmemd)
-  * [README.md Checklist](#readmemd-checklist)  
-  * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
-  * [README.md Supported Versions Matrix Example](#readmemd-supported-versions-matrix-example) 
-  * [Code-Fencing Examples](#code-fencing-examples) 
-* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Looking Ahead](#looking-ahead)
-  * [Replacing tox with GitHub Actions](#replacing-tox-with-github-actions) 
+  * [Remove 'python setup.py test'](#remove-python-setuppy-test)
+  * [Convert CircleCI to GitHub Actions Continuous Integration](#convert-circleci-to-github-actions-continuous-integration)
+  * [Replace tox with GitHub Actions](#replace-tox-with-github-actions) 
   * [SemVer Bots](#semver-bots) 
   * [Documentation Automation](#documentation-automation) 
   * [Security Policy](#security-policy) 
@@ -76,21 +75,40 @@ Updates completed in the 18.01 release:
 ### Pinax 20.xx Release Overview
 
 High level-updates proposed for the 20.xx release:
-* Drop support for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
-* Drop support for Django 1.11 and Python 2.7 (Support ends in 2020)
-* Support will continue/be added for Django 2.2, 3.0, and 3.1, and Python 3.6, 3.7, and 3.8
-* Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
+* Drop support for Django 2.0, Django 2.1, and Python 3.4 (Official support ended in 2019)
+* Drop support for Python 2.7 (Official support ended in January 2020)
+* Continue support for Django 1.11 (Official support ends in spring 2020)
+* Continue/add support for Django 2.2, Django 3.0, and Python 3.6, 3.7, and 3.8
+* Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
 * Convert CircleCI to GitHub Actions Continuous Integration
 * Add PyPI GitHub Action to automate package publishing
 * Create organization-level, default community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
+New features and tools available as of Python 3.6 and up:
+* Option to use Black
+* Python support for type hints
+* Python support for f-strings
+
 The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
 
-## Pinax Starter App Updates
+## Pinax Testing Tools Overview
 
-[Pinax Starter App](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. Pinax Starter App should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
+<!--
+Explainer
+## Supported Versions Matrix, Coverage, and Continuous Integration
+-->
 
+[tox](https://tox.readthedocs.org) is used to test the supported versions matrix. [detox](https://github.com/tox-dev/detox), a [tox](https://tox.readthedocs.org) plugin used to run tox testenvs in parallel, has been used in Pinax extensively in the past, but will be replaced with [tox parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode). detox is now an archived project.
+
+[Codecov](https://codecov.io) is used to provide coverage reports. [Coverage](http://coverage.readthedocs.org) is [required to collect coverage metrics](https://github.com/codecov/example-python#how-to-generate-coverage-reports).
+
+[Flake8](http://flake8.pycqa.org) is used to check style and complexity. Flake8 includes [Doc8](https://github.com/PyCQA/doc8) style checker, [pydocstyle](http://www.pydocstyle.org/) docstring style checker, and [McCabe](http://pypi.python.org/pypi/mccabe) complexity checker.
+
+[Flake8 Quotes](https://github.com/zheller/flake8-quotes), a Flake8 extension for quote linting, is used to enforce double quotes. This is a Pinax design choice.
+
+[isort](http://isort.readthedocs.io) is used to programmatically sort imports.
+ 
 ## App Repo File Tree
 
 ### Old Pinax App Repo File Tree
@@ -119,10 +137,11 @@ tox.ini
 
 The following is a new, simpler Pinax app root file tree.
 
-`.circleci/config.yml` will be replaced by `.github/workflows/test.yml`. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
+`.github/workflows/publish.yml` will be added to auto-publish packages. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
 
 ```
-.github/workflows/test.yml
+.circleci/config.yml
+.github/workflows/publish.yml
 pinax/
 .gitignore
 AUTHORS
@@ -136,119 +155,11 @@ setup.py
 tox.ini
 ```
  
-## Community 
- 
-### Organization-Level Default Community Health File Repo Tree
- 
-The following is a new organization-level, default community health file repo tree (See: https://github.com/pinax/.github).
+## App Updates- Must Have
 
-`CONTRIBUTING.md` will be deleted from individual repos. `ISSUE_TEMPLATE.md` and `PULL_REQUEST_TEMPLATE.md` will be created for the first time.
-
-```
-.github/ISSUE_TEMPLATE/bug_report.md
-.github/ISSUE_TEMPLATE/config.yml
-.github/ISSUE_TEMPLATE/feature_request.md
-.github/ISSUE_TEMPLATE/question.md
-.github/PULL_REQUEST_TEMPLATE.md
-CODE_OF_CONDUCT.md
-CONTRIBUTING.md
-```
-
-### Revised CONTRIBUTING.md
-
-New `CONTRIBUTING.md`:https://github.com/pinax/.github/blob/master/CONTRIBUTING.md
-
-### New ISSUE_TEMPLATE/config.yml
-
-New `config.yml`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/config.yml
-
-### New ISSUE_TEMPLATE/bug_report.md
-
-New `bug_report.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/bug_report.md
-
-### New ISSUE_TEMPLATE/feature_request.md
-
-New `feature_request.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/feature_request.md
-
-### New ISSUE_TEMPLATE/question.md
-
-New `question.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/question.md
-
-### New PULL_REQUEST_TEMPLATE.md
-
-New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md
-
-### Automate Adding Authors to AUTHORS File
-
-(See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)")
-
-## Smoke Tests and Unit Tests
-
-### Smoke Tests
-
-* [Smoke Testing](https://en.wikipedia.org/wiki/Smoke_testing_(software))
-
-### Update Unit Tests
-
-* [Unit Testing Wikipedia](https://en.wikipedia.org/wiki/Unit_testing)
-* [unittest](https://docs.python.org/3/library/unittest.html)
-
-<!--
-`django.test.runner.DiscoverRunner`
-https://docs.djangoproject.com/en/3.0/topics/testing/advanced/#using-different-testing-frameworks
-https://docs.djangoproject.com/en/3.0/topics/testing/tools/#testcase
--->
-
-#### Test URLs
-
-Apps that do not include URLs need not have a test directory ```urls.py``` file or a ```ROOT_URLCONF="pinax.<app>.tests.urls",``` setting in the ```runtests.py``` file.
-
-### Add Unit Tests
-
-A few apps are still missing test coverage.
-
-### Increase Test Coverage
-
-Increase test coverage to > 80, where needed.
-
-## Supported Versions Matrix, Coverage, and Continuous Integration
-
-### Considerations for Supported Versions
-
-Considerations when deciding which versions of Python to drop/add to the supported versions matrix:
-* Support will be dropped for Django 2.0, Django 2.1, and Python 3.4 (Support ended in 2019)
-* Support will be dropped for Django 1.11 and Python 2.7 (Support ends in early 2020)
-* Support will continue/be added for Django 2.2, 3.0, and 3.1, and Python 3.6, 3.7, and 3.8
-* Support for Python 3.5 will be dropped, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
-
-New features and tools available as of Python 3.6 and up:
-* Option to use Black
-* Python support for type hints
-* Python support for f-strings
-
-### Dropping Support for Python 2
+### Drop Support for Python 2
 
 For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
-  
-### Update Pinax Testing Tools
-
-<!--
-GitHub Actions for Continuous Integration
--->
-
-[tox](https://tox.readthedocs.org) is used to run the test matrix. [detox](https://github.com/tox-dev/detox), a [tox](https://tox.readthedocs.org) plugin used to run tox testenvs in parallel, has been used in Pinax extensively in the past, but will be replaced with [tox parallel mode](https://tox.readthedocs.io/en/latest/example/basic.html#parallel-mode). detox is now an archived project.
-
-[Codecov](https://codecov.io) is used to provide coverage reports. [Coverage](http://coverage.readthedocs.org) is [required to collect coverage metrics](https://github.com/codecov/example-python#how-to-generate-coverage-reports).
-
-[Flake8](http://flake8.pycqa.org) is used to check style and complexity. Flake8 includes [Doc8](https://github.com/PyCQA/doc8) style checker, [pydocstyle](http://www.pydocstyle.org/) docstring style checker, and [McCabe](http://pypi.python.org/pypi/mccabe) complexity checker.
-
-[Flake8 Quotes](https://github.com/zheller/flake8-quotes), a Flake8 extension for quote linting, is used to enforce double quotes. This is a Pinax design choice.
-
-[isort](http://isort.readthedocs.io) is used to programmatically sort imports.
-
-### 'python setup.py test' Deprecation
-
-'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
   
 ### Update Makefile
 
@@ -256,15 +167,26 @@ In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --pa
 
 In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
 
+### Convert to CircleCI
+
+<!--
+add example; double check cache
+-->
+
+For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated. For those that weren't, any existing `.travis.yml` will need to be deleted and a `.circleci/config.yml` will need to be created.
+
 ### Update tox.ini
 
 <!--
+Make a note about coverage bug (current fix is `coverage<5`)
+https://github.com/nedbat/coveragepy/issues/703
 double check example
+Any reference to CircleCI needs to be removed.
 -->
 
-Update `tox.ini` files with current supported versions matrix info. Any reference to CircleCI needs to be removed.
+Update `tox.ini` files with current supported versions matrix info. 
  
-This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2, 3.0, and 3.1. 
+This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2 and 3.0. 
 
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
@@ -354,16 +276,6 @@ setup(
 )
 ```
 
-### Convert CircleCI to GitHub Actions Continuous Integration
-
-For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be deleted. For those that weren't, any existing `.travis.yml` will need to be deleted
-
-All references to CircleCI throughout the repo need to be removed, for instance, in the `tox.ini` file.
-
-A `.github/workflows/test.yml` file will need to be added to the repo.
-
-`.github/workflows/test.yml` Example
-
 ### Remove .coveragerc
 
 The `coverage.py` configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because `coverage.py` can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
@@ -381,140 +293,6 @@ branch = 1
 [report]
 omit = pinax/app/tests/*,pinax/app/admin.py
 ```
-
-### Status Checks
-
-## Packaging
-  
-### Add PyPI GitHub Action to Automate Package Publishing
-
-Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
-
-The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
-
-The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
-
-(After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
-
-`.github/workflows/publish.yml` Example
-
-### Update setup.py
- 
-This version of `setup.py` shows common configuration. App-specific data includes:
-
-* `description`
-* `name`
-* `version`
-* `url`
-* `package_data` - app name without the typical `pinax-` prefix
-* `install_requires`
-* `tests_require`
-
-`LONG_DESCRIPTION` contains project badges and description, in reStructured Text format, for display on PyPi.org. Replace "pinax-app" in `setup.py` with the full name of your app. Note the lines beginning with a backslash (`\`) and a space. These serve to separate badge groups and must be included exactly as is.
-
-```python
-from setuptools import find_packages, setup
-
-VERSION = "0.0"
-LONG_DESCRIPTION = """
-.. image:: http://pinaxproject.com/pinax-design/patches/pinax-app.svg
-    :target: https://pypi.python.org/pypi/pinax-app/
-
-=========
-Pinax App
-=========
-
-.. image:: https://img.shields.io/pypi/v/pinax-app.svg
-    :target: https://pypi.python.org/pypi/pinax-app/
-
-\ 
-
-.. image:: https://img.shields.io/circleci/project/github/pinax/pinax-app.svg
-    :target: https://circleci.com/gh/pinax/pinax-app
-.. image:: https://img.shields.io/codecov/c/github/pinax/pinax-app.svg
-    :target: https://codecov.io/gh/pinax/pinax-app
-.. image:: https://img.shields.io/github/contributors/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/graphs/contributors
-.. image:: https://img.shields.io/github/issues-pr/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/pulls
-.. image:: https://img.shields.io/github/issues-pr-closed/pinax/pinax-app.svg
-    :target: https://github.com/pinax/pinax-app/pulls?q=is%3Apr+is%3Aclosed
-
-\ 
-
-.. image:: http://slack.pinaxproject.com/badge.svg
-    :target: http://slack.pinaxproject.com/
-.. image:: https://img.shields.io/badge/license-MIT-blue.svg
-    :target: https://opensource.org/licenses/MIT/
-
-\ 
-
-``pinax-app`` is a useful app for the Django web framework.
- 
-``pinax-app`` does this and that.
-
-Supported Django and Python Versions
-------------------------------------
-
-+-----------------+-----+-----+-----+
-| Django / Python | 3.6 | 3.7 | 3.8 |
-+=================+=====+=====+=====+
-|  2.2            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-|  3.0            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-|  3.1            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-"""
-
-setup(
-    author="Pinax Team",
-    author_email="team@pinaxproject.com",
-    description="<project description> for the Django web framework",
-    name="pinax-app",
-    long_description=LONG_DESCRIPTION,
-    version=VERSION,
-    url="http://github.com/pinax/pinax-app/",
-    license="MIT",
-    packages=find_packages(),
-    package_data={
-        "app_name": []
-    },
-    install_requires=[
-        "django>=2.2",
-    ],
-    tests_require=[
-    ],
-    test_suite="runtests.runtests",
-    classifiers=[
-        "Development Status :: 5 - Production/Stable",
-        "Environment :: Web Environment",
-        "Framework :: Django",
-        "Framework :: Django :: 2.2",
-        "Framework :: Django :: 3.0",
-        "Framework :: Django :: 3.1",
-        "Intended Audience :: Developers",
-        "License :: OSI Approved :: MIT License",
-        "Operating System :: OS Independent",
-        "Programming Language :: Python",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
-        "Topic :: Software Development :: Libraries :: Python Modules",
-    ],
-    zip_safe=False
-)
-```
-
-### setup.py Checklist
-
-- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
-- [ ] Correct `setup.py` variables
-- [ ] Updated supported versions matrix (Also in `README.md`)
-- [ ] Improved features descriptions, if possible (Also in `README.md`)
-- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
-- [ ] If needed, updated classifiers `install_requires` and `tests_require`
-- [ ] Updated classifiers
 
 ### Remove setup.cfg
 
@@ -551,9 +329,7 @@ recursive-include pinax/<app>/locale *
 recursive-include pinax/<app>/templates *
 ```
 
-## Additional Files
-
-### .gitignore Example
+### Update .gitignore
 
 Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
 
@@ -608,13 +384,161 @@ coverage.xml
 .idea/
 ```
 
+### Update setup.py
+ 
+```
+VERSION = "0.0"
+```
+
+```
+Supported Django and Python Versions
+------------------------------------
+
++-----------------+-----+-----+-----+
+| Django / Python | 3.6 | 3.7 | 3.8 |
++=================+=====+=====+=====+
+|  2.2            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  3.0            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+|  3.1            |  *  |  *  |  *  |
++-----------------+-----+-----+-----+
+```
+
+```
+    author_email="team@pinaxproject.com",
+```
+
+```
+    install_requires=[
+        "django>=2.2",
+    ],
+```
+
+``` 
+    tests_require=[
+    ],
+```
+
+```
+    classifiers=[
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Framework :: Django",
+        "Framework :: Django :: 2.2",
+        "Framework :: Django :: 3.0",
+        "Framework :: Django :: 3.1",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3.6",
+        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+    ],
+```
+
+### Updated README.md
+
+#### Update Change Log
+
+### Remove CONTRIBUTING.md
+
+`CONTRIBUTING.md` will be deleted from individual repos. 
+
+### Add PyPI GitHub Action to Automate Package Publishing
+
+Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
+
+The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
+
+The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
+
+(After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
+
+`.github/workflows/publish.yml` Example
+
+## App Updates- Nice to Have
+
+### Add Smoke Tests
+
+* [Smoke Testing](https://en.wikipedia.org/wiki/Smoke_testing_(software))
+
+### Update Unit Tests
+
+* [Unit Testing Wikipedia](https://en.wikipedia.org/wiki/Unit_testing)
+* [unittest](https://docs.python.org/3/library/unittest.html)
+
+<!--
+`django.test.runner.DiscoverRunner`
+https://docs.djangoproject.com/en/3.0/topics/testing/advanced/#using-different-testing-frameworks
+https://docs.djangoproject.com/en/3.0/topics/testing/tools/#testcase
+-->
+
+#### Test URLs
+
+Apps that do not include URLs need not have a test directory ```urls.py``` file or a ```ROOT_URLCONF="pinax.<app>.tests.urls",``` setting in the ```runtests.py``` file.
+
+### Add Unit Tests
+
+A few apps are still missing test coverage.
+
+### Increase Test Coverage
+
+Increase test coverage to > 80, where needed.
+
 ### Update Templates
 
 Some apps should have templates and are missing them. Some templates that should be in pinax-templates are still in individual apps. Add or move templates when possible.
 
 If templates are added to pinax-templates, add the standard pinax-templates blurb to the `README.md` of the app the templates belong to.
 
-## README.md
+## Pinax Starter App Updates
+
+[Pinax Starter App](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. Pinax Starter App should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
+
+## Dropping Django 2.0 Support in Pinax Starter Projects
+
+<!--
+double check example
+-->
+
+By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
+
+```django
+from django.conf import settings
+from django.contrib import admin
+{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
+from django.conf.urls.static import static
+{% if django_version >= "2" %}from django.urls import include, path{% endif %}
+from django.views.generic import TemplateView
+
+
+urlpatterns = [{% if django_version >= "2" %}
+    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("account/", include("account.urls")),
+{% else %}
+    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    url(r"^admin/", admin.site.urls),
+    url(r"^account/", include("account.urls")),
+{% endif %}]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
+## Checklists
+
+### setup.py Checklist
+
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Correct `setup.py` variables
+- [ ] Updated supported versions matrix (Also in `README.md`)
+- [ ] Improved features descriptions, if possible (Also in `README.md`)
+- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+- [ ] If needed, updated classifiers `install_requires` and `tests_require`
+- [ ] Updated classifiers
 
 ### README.md Checklist
 
@@ -638,6 +562,8 @@ If templates are added to pinax-templates, add the standard pinax-templates blur
 
 Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
 
+## README.md
+
 ### Standard README.md Table of Contents
 
 Table of Contents
@@ -656,12 +582,6 @@ Table of Contents
 * Code of Conduct
 * Connect with Pinax
 * License
-
-### README.md Supported Versions Matrix Example
-
-<!--
-double check examples
--->
 
 ### Code-Fencing Examples
 
@@ -742,39 +662,69 @@ produces
 {% endfor %}
 ```
 
-## Dropping Django 2.0 Support in Pinax Starter Projects
+## Default Community Health File Repo 
+ 
+### Organization-Level Default Community Health File Repo Tree
+ 
+The following is a new organization-level, default community health file repo tree (See: https://github.com/pinax/.github).
 
-<!--
-double check example
--->
+`CONTRIBUTING.md` will be deleted from individual repos. `ISSUE_TEMPLATE.md` and `PULL_REQUEST_TEMPLATE.md` will be created for the first time.
 
-By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
-
-```django
-from django.conf import settings
-from django.contrib import admin
-{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
-from django.conf.urls.static import static
-{% if django_version >= "2" %}from django.urls import include, path{% endif %}
-from django.views.generic import TemplateView
-
-
-urlpatterns = [{% if django_version >= "2" %}
-    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
-    path("admin/", admin.site.urls),
-    path("account/", include("account.urls")),
-{% else %}
-    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
-    url(r"^admin/", admin.site.urls),
-    url(r"^account/", include("account.urls")),
-{% endif %}]
-
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/ISSUE_TEMPLATE/question.md
+.github/PULL_REQUEST_TEMPLATE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+```
+
+### Revised CONTRIBUTING.md
+
+New `CONTRIBUTING.md`:https://github.com/pinax/.github/blob/master/CONTRIBUTING.md
+
+### New ISSUE_TEMPLATE/config.yml
+
+New `config.yml`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/config.yml
+
+### New ISSUE_TEMPLATE/bug_report.md
+
+New `bug_report.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/bug_report.md
+
+### New ISSUE_TEMPLATE/feature_request.md
+
+New `feature_request.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/feature_request.md
+
+### New ISSUE_TEMPLATE/question.md
+
+New `question.md`: https://github.com/pinax/.github/blob/master/.github/ISSUE_TEMPLATE/question.md
+
+### New PULL_REQUEST_TEMPLATE.md
+
+New `PULL_REQUEST_TEMPLATE.md`: https://github.com/pinax/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md
+
+### Automate Adding Authors to AUTHORS File
+
+(See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)")
 
 ## Looking Ahead
 
-### Replacing tox with GitHub Actions
+### Remove 'python setup.py test'
+
+'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
+
+### Convert CircleCI to GitHub Actions Continuous Integration
+
+For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be deleted. For those that weren't, any existing `.travis.yml` will need to be deleted
+
+All references to CircleCI throughout the repo will need to be removed, for instance, in the `tox.ini` file.
+
+A `.github/workflows/test.yml` file will need to be added to the repo.
+
+`.github/workflows/test.yml` Example
+
+### Replace tox with GitHub Actions
 
 We are replacing CircleCI with GitHub Actions CI.
 
