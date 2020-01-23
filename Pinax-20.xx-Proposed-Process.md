@@ -524,7 +524,7 @@ Supported Django and Python Versions
 
 ```
     install_requires=[
-        "django>=2.2",
+        "django>=1.11",
     ],
 ```
 
