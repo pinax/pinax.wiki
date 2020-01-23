@@ -19,7 +19,9 @@
   * [Update MANIFEST.in](#update-manifestin) 
   * [Update .gitignore](#update-gitignore)
   * [Update setup.py](#update-setuppy)
+  * [setup.py Checklist](#setuppy-checklist)
   * [Update README.md](#update-readmemd)
+  * [README.md Checklist](#readmemd-checklist)  
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
   * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
 * [App Updates- Nice to Have](#app-updates--nice-to-have)
@@ -27,13 +29,10 @@
   * [Add Smoke Tests](#add-smoke-tests)
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
-  * [Increase Coverage](#increase-coverage)
+  * [Increase Test Coverage](#increase-test-coverage)
 * [Pinax Starter App Updates](#pinax-starter-app-updates) 
 * [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
-* [Checklists](#checklists)
-  * [setup.py Checklist](#setuppy-checklist)
-  * [README.md Checklist](#readmemd-checklist)  
-* [README.md](#readmemd) 
+* [README.md Reference](#readmemd-reference) 
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
   * [Code-Fencing Examples](#code-fencing-examples) 
 * [Default Community Health File Repo](#default-community-health-file-repo)
@@ -75,12 +74,14 @@ Updates completed in the 18.01 release:
 ### Pinax 20.xx Release Overview
 
 High level-updates proposed for the 20.xx release:
-* Drop support for Django 2.0, Django 2.1, and Python 3.4 (Official support ended in 2019)
+* Drop support for Django 2.0, 2.1, and Python 3.4 (Official support ended in 2019)
 * Drop support for Python 2.7 (Official support ended in January 2020)
 * Continue support for Django 1.11 (Official support ends in spring 2020)
-* Continue/add support for Django 2.2, Django 3.0, and Python 3.6, 3.7, and 3.8
+* Continue/add support for Django 2.2, 3.0, and Python 3.6, 3.7, and 3.8
 * Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
+<!--
 * Convert CircleCI to GitHub Actions Continuous Integration
+-->
 * Add PyPI GitHub Action to automate package publishing
 * Create organization-level, default community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
@@ -163,25 +164,133 @@ For information about dropping support for Python 2 see "[Porting Python 2 Code 
   
 ### Update Makefile
 
+<!--
+example Makefile
+-->
+
 In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel`. 
 
 In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
 
 ### Convert to CircleCI
 
-<!--
-add example; double check cache
--->
-
 For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated. For those that weren't, any existing `.travis.yml` will need to be deleted and a `.circleci/config.yml` will need to be created.
+
+Note `- v2-deps-` is used if checksum fails, therefore is not a typo.
+
+```yml
+version: 2.0
+
+common: &common
+  working_directory: ~/repo
+  steps:
+    - checkout
+    - restore_cache:
+        keys:
+          - v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+          - v2-deps-
+    - run:
+        name: install dependencies
+        command: pip install --user tox
+    - run:
+        name: run tox
+        command: ~/.local/bin/tox
+    - run:
+        name: upload coverage report
+        command: |
+           if [[ "$UPLOAD_COVERAGE" != 0 ]]; then
+               PATH=$HOME/.local/bin:$PATH
+               pip install --user codecov
+               coverage xml
+               ~/.local/bin/codecov --required -X search gcov pycov -f coverage.xml --flags $CIRCLE_JOB
+           fi
+    - save_cache:
+        paths:
+          - .tox
+          - ~/.cache/pip
+          - ~/.local
+          - ./eggs
+        key: v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+
+jobs:
+  lint:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          - TOXENV=checkqa
+          - UPLOAD_COVERAGE=0
+  py36dj111:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj111
+  py36dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj22
+  py36dj30:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj30
+  py37dj111:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj111
+  py37dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj22
+  py37dj30:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj30
+  py38dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          TOXENV=py38-dj22
+  py38dj30:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          TOXENV=py38-dj30
+
+workflows:
+  version: 2
+  test:
+    jobs:
+      - lint
+      - py36dj111
+      - py36dj21
+      - py36dj22
+      - py36dj30
+      - py37dj111
+      - py37dj21
+      - py37dj22
+      - py37dj30
+      - py38dj22
+      - py38dj30
+```
 
 ### Update tox.ini
 
 <!--
-Make a note about coverage bug (current fix is `coverage<5`)
-https://github.com/nedbat/coveragepy/issues/703
-double check example
-Any reference to CircleCI needs to be removed.
+double check `deps` versions and special command in pinax-ratings
+Any reference to CircleCI needs to be removed, when CircleCI is converted to GitHub Actions.
 -->
 
 Update `tox.ini` files with current supported versions matrix info. 
@@ -191,6 +300,8 @@ This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
 `isort` is required for automated import sorting and `flake8-quotes` for enforcing double quote standard.
+
+Note: coverage is pinned as `coverage<5` due to a Python 3.6.0 bug (See: https://github.com/nedbat/coveragepy/issues/703).
 
 ```ini
 # tox.ini
@@ -225,18 +336,17 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py36-dj{22,30,31}
-    py37-dj{22,30,31}
-    py38-dj{22,30,31}
+    py{36,37}-dj{111,22,30}
+    py38-dj{22,30}
    
 [testenv]
 passenv = CI CIRCLECI CIRCLE_*
 deps =
-    coverage
+    coverage<5
     codecov
-    dj22: Django<2.3
-    dj30: Django<3.1
-    dj31: Django<3.2
+    dj111: Django>=1.11,<1.12
+    dj22: Django>=2.2,<3.0
+    dj30: Django>=3.0,<3.1
     master: https://github.com/django/django/tarball/master
 
 usedevelop = True
@@ -257,7 +367,7 @@ deps =
 ### Update Third-Party Dependencies
 
 <!--
-double check example
+double check dependency versions and perhaps give list of likely dependencies
 -->
 
 Update dependencies to their most recent version, unless otherwise noted.
@@ -331,9 +441,12 @@ recursive-include pinax/<app>/templates *
 
 ### Update .gitignore
 
-Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
-
+<!--
+Add `.coveragerc` to `.gitignore`?
 (Possible addition: VSCode/PyCharm)
+-->
+
+Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
 
 Note: pinax-images `.gitignore` includes additional info
 
@@ -425,6 +538,7 @@ Supported Django and Python Versions
         "Development Status :: 5 - Production/Stable",
         "Environment :: Web Environment",
         "Framework :: Django",
+        "Framework :: Django :: 1.11",
         "Framework :: Django :: 2.2",
         "Framework :: Django :: 3.0",
         "Intended Audience :: Developers",
@@ -438,15 +552,51 @@ Supported Django and Python Versions
     ],
 ```
 
+### setup.py Checklist
+
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Correct `setup.py` variables
+- [ ] Updated supported versions matrix (Also in `README.md`)
+- [ ] Improved features descriptions, if possible (Also in `README.md`)
+- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+- [ ] If needed, updated classifiers `install_requires` and `tests_require`
+- [ ] Updated classifiers
+
 ### Update README.md
 
 #### Update Change Log
+
+### README.md Checklist
+
+- [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
+- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
+- [ ] Table of contents, in correct order, with no deadlinks
+- [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
+- [ ] Improved features descriptions, if possible (Also in `setup.py`)
+- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
+- [ ] Updated dependencies information
+- [ ] Accurate installation instructions
+- [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
+- [ ] Improved usage docs
+- [ ] If templates have been added or moved to pinax-templates, a standard pinax-templates blurb should have been added to `README.md` of the app the templates belong to
+- [ ] Accurate `Change Log`
+- [ ] If applicable, `History` section that provides special project/app history
+- [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
+- [ ] Lack of typos
+
+Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
 
 ### Remove CONTRIBUTING.md
 
 `CONTRIBUTING.md` will be deleted from individual repos. 
 
 ### Add PyPI GitHub Action to Automate Package Publishing
+
+<!--
+give example, including pushing to PyPI test instance
+-->
 
 Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
 
@@ -459,6 +609,12 @@ The workflow can also be setup to publish first to the test instance of PyPI, [T
 `.github/workflows/publish.yml` Example
 
 ## App Updates- Nice to Have
+
+### Update Templates
+
+Some apps should have templates and are missing them. Some templates that should be in pinax-templates are still in individual apps. Add or move templates when possible.
+
+If templates are added to pinax-templates, add the standard pinax-templates blurb to the `README.md` of the app the templates belong to.
 
 ### Add Smoke Tests
 
@@ -486,12 +642,6 @@ A few apps are still missing test coverage.
 ### Increase Test Coverage
 
 Increase test coverage to > 80, where needed.
-
-### Update Templates
-
-Some apps should have templates and are missing them. Some templates that should be in pinax-templates are still in individual apps. Add or move templates when possible.
-
-If templates are added to pinax-templates, add the standard pinax-templates blurb to the `README.md` of the app the templates belong to.
 
 ## Pinax Starter App Updates
 
@@ -527,41 +677,7 @@ urlpatterns = [{% if django_version >= "2" %}
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
 
-## Checklists
-
-### setup.py Checklist
-
-- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
-- [ ] Correct `setup.py` variables
-- [ ] Updated supported versions matrix (Also in `README.md`)
-- [ ] Improved features descriptions, if possible (Also in `README.md`)
-- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
-- [ ] If needed, updated classifiers `install_requires` and `tests_require`
-- [ ] Updated classifiers
-
-### README.md Checklist
-
-- [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
-- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
-- [ ] Table of contents, in correct order, with no deadlinks
-- [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
-- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
-- [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
-- [ ] Improved features descriptions, if possible (Also in `setup.py`)
-- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
-- [ ] Updated dependencies information
-- [ ] Accurate installation instructions
-- [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
-- [ ] Improved usage docs
-- [ ] If templates have been added or moved to pinax-templates, a standard pinax-templates blurb should have been added to `README.md` of the app the templates belong to
-- [ ] Accurate `Change Log`
-- [ ] If applicable, `History` section that provides special project/app history
-- [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
-- [ ] Lack of typos
-
-Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
-
-## README.md
+## README.md Reference
 
 ### Standard README.md Table of Contents
 
