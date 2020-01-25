@@ -11,7 +11,7 @@
 * [App Updates- Must Have](#app-updates--must-have)
   * [Drop Support for Python 2](#drop-support-for-python-2)
   * [Update Makefile](#update-makefile)
-  * [Convert to CircleCI](#convert-to-circleci) 
+  * [Create or Update CircleCI config.yml](#create-or-update-circleci-configyml) 
   * [Update tox.ini](#update-toxini) 
   * [Update Third-Party Dependencies](#update-third-party-dependencies)
   * [Remove .coveragerc](#remove-coveragerc)
@@ -20,6 +20,7 @@
   * [Update .gitignore](#update-gitignore)
   * [Update setup.py](#update-setuppy)
   * [setup.py Checklist](#setuppy-checklist)
+  * [Update Version in setup.py and Change Log](#update-version-in-setuppy-and-change-log)
   * [Update README.md](#update-readmemd)
   * [README.md Checklist](#readmemd-checklist)  
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
@@ -83,12 +84,12 @@ High level-updates proposed for the 20.xx release:
 * Convert CircleCI to GitHub Actions Continuous Integration
 -->
 * Add PyPI GitHub Action to automate package publishing
-* Create organization-level, default community health file repo and add existing and new community health files
+* Create organization-level, default, community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
 New features and tools available as of Python 3.6 and up:
 * Option to use Black
-* Python support for type hints
+* Python support for static type checking
 * Python support for f-strings
 
 The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
@@ -172,7 +173,7 @@ In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --pa
 
 In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
 
-### Convert to CircleCI
+### Create or Update CircleCI config.yml
 
 For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated. For those that weren't, any existing `.travis.yml` will need to be deleted and a `.circleci/config.yml` will need to be created.
 
@@ -295,7 +296,7 @@ Any reference to CircleCI needs to be removed, when CircleCI is converted to Git
 
 Update `tox.ini` files with current supported versions matrix info. 
  
-This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2 and 3.0. 
+This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 1.11, 2.2 and 3.0. 
 
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
@@ -562,9 +563,21 @@ Supported Django and Python Versions
 - [ ] If needed, updated classifiers `install_requires` and `tests_require`
 - [ ] Updated classifiers
 
+### Update Version Number, Supported Versions Matrix, and Change Log
+
+The version number should be updated in `setup.py`, if not already. This version number should be noted in the `README.md` Change Log, including updates made (these will go in the release notes when tagging to publish) and PR/issue links, if applicable. The supported versions matrices should also be updated in the `setup.py` and `README.md`.
+
 ### Update README.md
 
-#### Update Change Log
+A organization-level, default, community health file repo has been created that includes global `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SUPPORT.md` files, among others.
+
+Inspired by a [Project Information example](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job?slide=9) by Hynek Schlawak, the most important Pinax links will be placed at the top of each Pinax `README.md`. Included will be links to the new files in the community health file repo.
+
+There are two major benefits of doing this:
+1. To improve the discoverability of the most important Pinax links
+2. To direct contributors to the new, global `CONTRIBUTING.md` (the individual `CONTRIBUTING.md` files in each repo are going to be removed)
+
+The Contribute, Code of Conduct, and Connect with Pinax sections currently at the bottom of Pinax `README.md`s will be moved to the top and revised, with some of the info moved to the community health file repo.
 
 ### README.md Checklist
 
@@ -781,7 +794,7 @@ produces
  
 ### Organization-Level Default Community Health File Repo Tree
  
-The following is a new organization-level, default community health file repo tree (See: https://github.com/pinax/.github).
+The following is a new organization-level, default, community health file repo tree (See: https://github.com/pinax/.github).
 
 `CONTRIBUTING.md` will be deleted from individual repos. `ISSUE_TEMPLATE.md` and `PULL_REQUEST_TEMPLATE.md` will be created for the first time.
 
@@ -866,7 +879,7 @@ Pinax does not have a dedicated security plan.
 
 Although it's rare to have a Pinax security issue brought up, it's an important aspect of maintenance. 
 
-A security policy can be added to an organizational-level, default community health files repo as a file named `SECURITY.md`. 
+A security policy can be added to an organizational-level, default, community health files repo as a file named `SECURITY.md`. 
 
 Although more detailed than what would be needed for Pinax, check out [Django's security policy](https://docs.djangoproject.com/en/dev/internals/security/) for an example of a thorough, large-scale policy.
 
