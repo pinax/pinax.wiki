@@ -35,6 +35,7 @@
 * [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [README.md Reference](#readmemd-reference) 
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
+  * [README.md Supported Django and Python Versions](#readmemd-supported-django-and-python-versions)
   * [Code-Fencing Examples](#code-fencing-examples) 
   * [Standard License](#standard-license)
 * [Default Community Health File Repo](#default-community-health-file-repo)
@@ -713,6 +714,14 @@ Table of Contents
 * Connect with Pinax
 * License
 
+### README.md Supported Django and Python Versions
+
+Django / Python | 3.6 | 3.7 | 3.8
+--------------- | --- | --- | ---
+1.11 |  *  |  *  |
+2.2  |  *  |  *  |  *
+3.0  |  *  |  *  |  *
+
 ### Code-Fencing Examples
 
 Code-fence all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly.
@@ -816,6 +825,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+```
+
+Update README.md entry as well.
+
+```
+## License
+
+Copyright (c) 2012-present James Tauber and contributors under the [MIT license](https://opensource.org/licenses/MIT).
 ```
 
 ## Default Community Health File Repo 
