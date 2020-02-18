@@ -36,6 +36,7 @@
 * [README.md Reference](#readmemd-reference) 
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
   * [Code-Fencing Examples](#code-fencing-examples) 
+  * [Standard License](#standard-license)
 * [Default Community Health File Repo](#default-community-health-file-repo)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
   * [Revised CONTRIBUTING.md](#revised-contributingmd) 
@@ -796,7 +797,7 @@ produces
 ```
 The MIT License (MIT)
 
-Copyright (c) 2012-2020 James Tauber and contributors
+Copyright (c) 2012-present James Tauber and contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
