@@ -444,10 +444,11 @@ recursive-include pinax/<app>/templates *
 
 <!--
 Add `.coveragerc` to `.gitignore`?
-(Possible addition: VSCode/PyCharm)
 -->
 
 Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
+
+Possible addition: VSCode
 
 Note: pinax-images `.gitignore` includes additional info
 
