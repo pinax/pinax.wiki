@@ -164,6 +164,8 @@ tox.ini
 ### Drop Support for Python 2
 
 For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
+
+An example provided by @mfonism about dropping Python 2 support in Django User Accounts https://gist.github.com/mfonism/e12890d34dedc3e4de30efe2d7795184
   
 ### Update Makefile
 
