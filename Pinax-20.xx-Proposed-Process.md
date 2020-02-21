@@ -184,7 +184,7 @@ For apps that were included in the 18.01 release, the existing `.circleci/config
 Note `- v2-deps-` is used if checksum fails, therefore is not a typo.
 
 ```yml
-version: 2.0
+version: 2.1
 
 common: &common
   working_directory: ~/repo
@@ -280,11 +280,9 @@ workflows:
     jobs:
       - lint
       - py36dj111
-      - py36dj21
       - py36dj22
       - py36dj30
       - py37dj111
-      - py37dj21
       - py37dj22
       - py37dj30
       - py38dj22
@@ -364,8 +362,8 @@ commands =
     flake8 pinax
     isort --recursive --check-only --diff pinax -sp tox.ini
 deps =
-    flake8 == 3.7.7
-    flake8-quotes == 2.0.1
+    flake8 == 3.7.9
+    flake8-quotes == 2.1.1
     isort == 4.3.21
 ```
   
