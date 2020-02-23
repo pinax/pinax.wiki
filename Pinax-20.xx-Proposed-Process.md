@@ -583,7 +583,7 @@ The Contribute, Code of Conduct, and Connect with Pinax sections currently at th
 
 [Contributing](https://github.com/pinax/.github/blob/master/CONTRIBUTING.md) and [support](https://github.com/pinax/.github/blob/master/SUPPORT.md) information can be found in the [Pinax community health file repo](https://github.com/pinax/.github).
 
-Global Pinax documentation can be found at the [Pinax documentation website](https://pinaxproject.com/pinax/). App specific docs live in repo `README.md`s.
+Global Pinax documentation can be found at the [Pinax documentation website](https://pinaxproject.com/pinax/). App specific documentation lives in individual repos.
 
 Current and historical release docs can be found in the [Pinax Wiki](https://github.com/pinax/pinax/wiki).
 
