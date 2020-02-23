@@ -418,12 +418,6 @@ With universal wheel syntax:
 universal=1
 ```
 
-Without universal wheel syntax:
-
-```python
-[bdist_wheel]
-```
-
 ### Update MANIFEST.in
 
 The `MANIFEST.in` should include:
@@ -514,11 +508,11 @@ Supported Django and Python Versions
 +-----------------+-----+-----+-----+
 | Django / Python | 3.6 | 3.7 | 3.8 |
 +=================+=====+=====+=====+
+|  1.11           |  *  |  *  |     |
++-----------------+-----+-----+-----+
 |  2.2            |  *  |  *  |  *  |
 +-----------------+-----+-----+-----+
 |  3.0            |  *  |  *  |  *  |
-+-----------------+-----+-----+-----+
-|  3.1            |  *  |  *  |  *  |
 +-----------------+-----+-----+-----+
 ```
 
@@ -580,7 +574,39 @@ There are two major benefits of doing this:
 1. To improve the discoverability of the most important Pinax links
 2. To direct contributors to the new, global `CONTRIBUTING.md` (the individual `CONTRIBUTING.md` files in each repo are going to be removed)
 
-The Contribute, Code of Conduct, and Connect with Pinax sections currently at the bottom of Pinax `README.md`s will be moved to the top and revised, with some of the info moved to the community health file repo.
+The Contribute, Code of Conduct, and Connect with Pinax sections currently at the bottom of Pinax `README.md`s will be moved to the top and/or revised, with some of the info moved to the community health file repo.
+
+#### Important Links README.md Blurb
+
+```
+## Important Links
+
+[Contributing](https://github.com/pinax/.github/blob/master/CONTRIBUTING.md) and [support](https://github.com/pinax/.github/blob/master/SUPPORT.md) information can be found in the [Pinax community health file repo](https://github.com/pinax/.github).
+
+Global Pinax documentation can be found at the [Pinax documentation website](https://pinaxproject.com/pinax/). App specific docs live in repo `README.md`s.
+
+Current and historical release docs can be found in the [Pinax Wiki](https://github.com/pinax/pinax/wiki).
+
+Releases are tagged and published to [PyPI](https://pypi.org/search/?q=pinax).
+```
+
+#### Contribute README.md Blurb
+
+```
+## Contribute
+
+[Contributing](https://github.com/pinax/.github/blob/master/CONTRIBUTING.md) information can be found in the [Pinax community health file repo](https://github.com/pinax/.github).
+```
+
+#### Code of Conduct README.md Blurb
+
+Update Code of Conduct link to point to community health file repo
+
+```
+## Code of Conduct
+
+In order to foster a kind, inclusive, and harassment-free community, the Pinax Project has a [Code of Conduct](https://github.com/pinax/.github/blob/master/CODE_OF_CONDUCT.md). We ask you to treat everyone as a smart human programmer that shares an interest in Python, Django, and Pinax with you.
+```
 
 ### README.md Checklist
 
