@@ -181,6 +181,12 @@ In the apps included in the most recent release, references to docs, documentati
 
 For apps that were included in the 18.01 release, the existing `.circleci/config.yml` will need to be updated. For those that weren't, any existing `.travis.yml` will need to be deleted and a `.circleci/config.yml` will need to be created.
 
+Move all dependencies to the same section
+
+```yml
+command: pip install --user tox codecov "coverage<5"
+```
+
 Note `- v2-deps-` is used if checksum fails, therefore is not a typo.
 
 ```yml
@@ -196,7 +202,7 @@ common: &common
           - v2-deps-
     - run:
         name: install dependencies
-        command: pip install --user tox
+        command: pip install --user tox codecov "coverage<5"
     - run:
         name: run tox
         command: ~/.local/bin/tox
@@ -205,7 +211,6 @@ common: &common
         command: |
            if [[ "$UPLOAD_COVERAGE" != 0 ]]; then
                PATH=$HOME/.local/bin:$PATH
-               pip install --user codecov
                coverage xml
                ~/.local/bin/codecov --required -X search gcov pycov -f coverage.xml --flags $CIRCLE_JOB
            fi
