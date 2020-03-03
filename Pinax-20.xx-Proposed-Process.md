@@ -24,6 +24,7 @@
   * [Update README.md](#update-readmemd)
   * [README.md Checklist](#readmemd-checklist)  
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
+  * [Fix Linting](#fix-linting)
   * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
 * [App Updates- Nice to Have](#app-updates--nice-to-have)
   * [Update Templates](#update-templates)
@@ -654,6 +655,44 @@ The workflow can also be setup to publish first to the test instance of PyPI, [T
 (After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
 
 `.github/workflows/publish.yml` Example
+
+### Fix Linting
+
+#### https://github.com/pinax/pinax-<app>/pinax/__init__.py
+
+Before
+
+```
+from pkgutil import extend_path
+__path__ = extend_path(__path__, __name__)  # noqa
+```
+
+After
+
+```
+from pkgutil import extend_path
+
+__path__ = extend_path(__path__, __name__)  # noqa
+```
+
+#### https://github.com/pinax/pinax-<app>/pinax/<app>/__init__.py
+
+Before
+
+```
+import pkg_resources
+
+
+__version__ = pkg_resources.get_distribution("pinax-announcements").version
+```
+
+After
+
+```
+import pkg_resources
+
+__version__ = pkg_resources.get_distribution("pinax-announcements").version
+```
 
 ## App Updates- Nice to Have
 
