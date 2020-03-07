@@ -79,10 +79,10 @@ Updates completed in the 18.01 release:
 
 High level-updates proposed for the 20.xx release:
 * Drop support for Django 2.0, 2.1, and Python 3.4 (Official support ended in 2019)
+* Drop support for Django 1.11 (Official support ends in April 2020)
 * Drop support for Python 2.7 (Official support ended in January 2020)
-* Continue support for Django 1.11 (Official support ends in spring 2020)
+* Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6 (Official support also ends in 2020)
 * Continue/add support for Django 2.2, 3.0, and Python 3.6, 3.7, and 3.8
-* Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6; official support also ends in 2020.
 <!--
 * Convert CircleCI to GitHub Actions Continuous Integration
 -->
@@ -231,12 +231,6 @@ jobs:
         environment:
           - TOXENV=checkqa
           - UPLOAD_COVERAGE=0
-  py36dj111:
-    <<: *common
-    docker:
-      - image: circleci/python:3.6
-        environment:
-          TOXENV=py36-dj111
   py36dj22:
     <<: *common
     docker:
@@ -249,12 +243,6 @@ jobs:
       - image: circleci/python:3.6
         environment:
           TOXENV=py36-dj30
-  py37dj111:
-    <<: *common
-    docker:
-      - image: circleci/python:3.7
-        environment:
-          TOXENV=py37-dj111
   py37dj22:
     <<: *common
     docker:
@@ -285,10 +273,8 @@ workflows:
   test:
     jobs:
       - lint
-      - py36dj111
       - py36dj22
       - py36dj30
-      - py37dj111
       - py37dj22
       - py37dj30
       - py38dj22
@@ -304,7 +290,7 @@ Any reference to CircleCI needs to be removed, when CircleCI is converted to Git
 
 Update `tox.ini` files with current supported versions matrix info. 
  
-This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 1.11, 2.2 and 3.0. 
+This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2 and 3.0. 
 
 In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most recent versions.
 
@@ -345,15 +331,13 @@ show_missing = True
 [tox]
 envlist =
     checkqa,
-    py{36,37}-dj{111,22,30}
-    py38-dj{22,30}
+    py{36,37,38}-dj{22,30}
    
 [testenv]
 passenv = CI CIRCLECI CIRCLE_*
 deps =
     coverage<5
     codecov
-    dj111: Django>=1.11,<1.12
     dj22: Django>=2.2,<3.0
     dj30: Django>=3.0,<3.1
     master: https://github.com/django/django/tarball/master
@@ -514,8 +498,6 @@ Supported Django and Python Versions
 +-----------------+-----+-----+-----+
 | Django / Python | 3.6 | 3.7 | 3.8 |
 +=================+=====+=====+=====+
-|  1.11           |  *  |  *  |     |
-+-----------------+-----+-----+-----+
 |  2.2            |  *  |  *  |  *  |
 +-----------------+-----+-----+-----+
 |  3.0            |  *  |  *  |  *  |
@@ -528,7 +510,7 @@ Supported Django and Python Versions
 
 ```
     install_requires=[
-        "django>=1.11",
+        "django>=2.2",
     ],
 ```
 
@@ -542,7 +524,6 @@ Supported Django and Python Versions
         "Development Status :: 5 - Production/Stable",
         "Environment :: Web Environment",
         "Framework :: Django",
-        "Framework :: Django :: 1.11",
         "Framework :: Django :: 2.2",
         "Framework :: Django :: 3.0",
         "Intended Audience :: Developers",
@@ -587,13 +568,13 @@ The Contribute, Code of Conduct, and Connect with Pinax sections currently at th
 ```
 ## Important Links
 
-[Contributing](https://github.com/pinax/.github/blob/master/CONTRIBUTING.md) and [support](https://github.com/pinax/.github/blob/master/SUPPORT.md) information can be found in the [Pinax community health file repo](https://github.com/pinax/.github).
-
-Global Pinax documentation can be found at the [Pinax documentation website](https://pinaxproject.com/pinax/). App specific documentation lives in individual repos.
-
-Current and historical release docs can be found in the [Pinax Wiki](https://github.com/pinax/pinax/wiki).
-
-Releases are tagged and published to [PyPI](https://pypi.org/search/?q=pinax).
+Where you can find what you need:
+* Releases: published to [PyPI](https://pypi.org/search/?q=pinax) or tagged in app repos in the [Pinax GitHub organization](https://github.com/pinax/)
+* Global documentation: [Pinax documentation website](https://pinaxproject.com/pinax/)
+* App specific documentation: app repos in the [Pinax GitHub organization](https://github.com/pinax/)
+* Support information: [SUPPORT.md](https://github.com/pinax/.github/blob/master/SUPPORT.md) file in the [Pinax default community health file repo](https://github.com/pinax/.github/)
+* Contributing information: [CONTRIBUTING.md](https://github.com/pinax/.github/blob/master/CONTRIBUTING.md) file in the [Pinax default community health file repo](https://github.com/pinax/.github/)
+* Current and historical release docs: [Pinax Wiki](https://github.com/pinax/pinax/wiki/)
 ```
 
 #### Contribute README.md Blurb
@@ -788,7 +769,6 @@ Table of Contents
 
 Django / Python | 3.6 | 3.7 | 3.8
 --------------- | --- | --- | ---
-1.11 |  *  |  *  |
 2.2  |  *  |  *  |  *
 3.0  |  *  |  *  |  *
 
