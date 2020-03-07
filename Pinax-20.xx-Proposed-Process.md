@@ -10,6 +10,7 @@
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
 * [App Updates- Must Have](#app-updates--must-have)
   * [Drop Support for Python 2](#drop-support-for-python-2)
+  * [Fix Linting](#fix-linting)
   * [Update Makefile](#update-makefile)
   * [Create or Update CircleCI config.yml](#create-or-update-circleci-configyml) 
   * [Update tox.ini](#update-toxini) 
@@ -167,6 +168,44 @@ tox.ini
 For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
 
 An example provided by @mfonism about dropping Python 2 support in Django User Accounts https://gist.github.com/mfonism/e12890d34dedc3e4de30efe2d7795184
+
+### Fix Linting
+
+#### https://github.com/pinax/pinax-<app>/pinax/__init__.py
+
+Before
+
+```
+from pkgutil import extend_path
+__path__ = extend_path(__path__, __name__)  # noqa
+```
+
+After
+
+```
+from pkgutil import extend_path
+
+__path__ = extend_path(__path__, __name__)  # noqa
+```
+
+#### https://github.com/pinax/pinax-<app>/pinax/<app>/__init__.py
+
+Before
+
+```
+import pkg_resources
+
+
+__version__ = pkg_resources.get_distribution("pinax-announcements").version
+```
+
+After
+
+```
+import pkg_resources
+
+__version__ = pkg_resources.get_distribution("pinax-announcements").version
+```
   
 ### Update Makefile
 
@@ -595,6 +634,17 @@ Update Code of Conduct link to point to community health file repo
 In order to foster a kind, inclusive, and harassment-free community, the Pinax Project has a [Code of Conduct](https://github.com/pinax/.github/blob/master/CODE_OF_CONDUCT.md). We ask you to treat everyone as a smart human programmer that shares an interest in Python, Django, and Pinax with you.
 ```
 
+#### Contribute README.md Change Log Blurb
+
+```
+## Change Log Blurb
+
+* Drop Django 1.11, 2.0, and 2.1, and Python 2,7, 3.4, and 3.5 support
+* Add Django 2.2 and 3.0, and Python 3.6, 3.7, and 3.8 support
+* Update packaging configs
+* Direct users to global community health file repo
+```
+
 ### README.md Checklist
 
 - [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
@@ -636,44 +686,6 @@ The workflow can also be setup to publish first to the test instance of PyPI, [T
 (After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
 
 `.github/workflows/publish.yml` Example
-
-### Fix Linting
-
-#### https://github.com/pinax/pinax-<app>/pinax/__init__.py
-
-Before
-
-```
-from pkgutil import extend_path
-__path__ = extend_path(__path__, __name__)  # noqa
-```
-
-After
-
-```
-from pkgutil import extend_path
-
-__path__ = extend_path(__path__, __name__)  # noqa
-```
-
-#### https://github.com/pinax/pinax-<app>/pinax/<app>/__init__.py
-
-Before
-
-```
-import pkg_resources
-
-
-__version__ = pkg_resources.get_distribution("pinax-announcements").version
-```
-
-After
-
-```
-import pkg_resources
-
-__version__ = pkg_resources.get_distribution("pinax-announcements").version
-```
 
 ## App Updates- Nice to Have
 
