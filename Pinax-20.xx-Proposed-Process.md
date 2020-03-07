@@ -209,13 +209,22 @@ __version__ = pkg_resources.get_distribution("pinax-announcements").version
   
 ### Update Makefile
 
-<!--
-example Makefile
--->
-
-In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel`. 
+In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel--safe-build`. 
 
 In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
+
+```
+all: init test
+
+init:
+	python setup.py develop
+	pip install tox "coverage<5"
+
+test:
+	coverage erase
+	tox --parallel--safe-build
+	coverage html
+```
 
 ### Create or Update CircleCI config.yml
 
@@ -335,7 +344,9 @@ In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most
 
 `isort` is required for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
-Note: coverage is pinned as `coverage<5` due to a Python 3.6.0 bug (See: https://github.com/nedbat/coveragepy/issues/703).
+Note: coverage is pinned as `coverage<5` (also in `Makefile` and CircleCI `config.yml`) due to a Python 3.6.0 bug (See: https://github.com/nedbat/coveragepy/issues/703).
+
+Also, look for instances of `six` in `known_third_party`. `six` is deprecated now.
 
 ```ini
 # tox.ini
