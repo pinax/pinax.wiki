@@ -167,7 +167,9 @@ tox.ini
 
 For information about dropping support for Python 2 see "[Porting Python 2 Code to Python 3](https://docs.python.org/3/howto/pyporting.html)." 
 
-An example provided by @mfonism about dropping Python 2 support in Django User Accounts https://gist.github.com/mfonism/e12890d34dedc3e4de30efe2d7795184
+Examples provided by @mfonism for dropping Python 2 support
+* django-user-accounts: https://gist.github.com/mfonism/e12890d34dedc3e4de30efe2d7795184
+* pinax-ratings: https://gist.github.com/mfonism/3b68ab55bb637b603c350bf8027b140c
 
 ### Fix Linting
 
@@ -196,7 +198,7 @@ Before
 import pkg_resources
 
 
-__version__ = pkg_resources.get_distribution("pinax-announcements").version
+__version__ = pkg_resources.get_distribution("pinax-<app>").version
 ```
 
 After
@@ -204,7 +206,7 @@ After
 ```
 import pkg_resources
 
-__version__ = pkg_resources.get_distribution("pinax-announcements").version
+__version__ = pkg_resources.get_distribution("pinax-<app>").version
 ```
   
 ### Update Makefile
