@@ -617,6 +617,13 @@ The Contribute, Code of Conduct, and Connect with Pinax sections currently at th
 
 #### Important Links README.md Blurb
 
+Table of Contents
+
+```
+* [About Pinax](#about-pinax)
+* [Important Links](#important-links)
+```
+
 ```
 ## Important Links
 
@@ -775,6 +782,7 @@ urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 Table of Contents
 * About Pinax
+* Important Links
 * Overview
   * Features
   * Dependencies (if applicable)
