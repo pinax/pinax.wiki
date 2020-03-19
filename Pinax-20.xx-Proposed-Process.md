@@ -20,12 +20,10 @@
   * [Update MANIFEST.in](#update-manifestin) 
   * [Update .gitignore](#update-gitignore)
   * [Update setup.py](#update-setuppy)
-  * [setup.py Checklist](#setuppy-checklist)
   * [Update Version in setup.py and Change Log](#update-version-in-setuppy-and-change-log)
-  * [Update README.md](#update-readmemd)
-  * [README.md Checklist](#readmemd-checklist)  
+  * [Update README.md](#update-readmemd) 
+  * [Update Standard License](#update-standard-license)
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
-  * [Fix Linting](#fix-linting)
   * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
 * [App Updates- Nice to Have](#app-updates--nice-to-have)
   * [Update Templates](#update-templates)
@@ -35,11 +33,12 @@
   * [Increase Test Coverage](#increase-test-coverage)
 * [Pinax Starter App Updates](#pinax-starter-app-updates) 
 * [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
+* [Packaging Reference](#packaging-reference) 
+  * [setup.py Checklist](#setuppy-checklist)
 * [README.md Reference](#readmemd-reference) 
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
-  * [README.md Supported Django and Python Versions](#readmemd-supported-django-and-python-versions)
+  * [README.md Checklist](#readmemd-checklist) 
   * [Code-Fencing Examples](#code-fencing-examples) 
-  * [Standard License](#standard-license)
 * [Default Community Health File Repo](#default-community-health-file-repo)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
   * [Revised CONTRIBUTING.md](#revised-contributingmd) 
@@ -589,16 +588,6 @@ Supported Django and Python Versions
     ],
 ```
 
-### setup.py Checklist
-
-- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
-- [ ] Correct `setup.py` variables
-- [ ] Updated supported versions matrix (Also in `README.md`)
-- [ ] Improved features descriptions, if possible (Also in `README.md`)
-- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
-- [ ] If needed, updated classifiers `install_requires` and `tests_require`
-- [ ] Updated classifiers
-
 ### Update Version Number, Supported Versions Matrix, and Change Log
 
 The version number should be updated in `setup.py`, if not already. This version number should be noted in the `README.md` Change Log, including updates made (these will go in the release notes when tagging to publish) and PR/issue links, if applicable. The supported versions matrices should also be updated in the `setup.py` and `README.md`.
@@ -636,6 +625,13 @@ Where you can find what you need:
 * Current and historical release docs: [Pinax Wiki](https://github.com/pinax/pinax/wiki/)
 ```
 
+### Supported Django and Python Versions README.md Matrix
+
+Django / Python | 3.6 | 3.7 | 3.8
+--------------- | --- | --- | ---
+2.2  |  *  |  *  |  *
+3.0  |  *  |  *  |  *
+
 #### Contribute README.md Blurb
 
 ```
@@ -654,7 +650,7 @@ Update Code of Conduct link to point to community health file repo
 In order to foster a kind, inclusive, and harassment-free community, the Pinax Project has a [Code of Conduct](https://github.com/pinax/.github/blob/master/CODE_OF_CONDUCT.md). We ask you to treat everyone as a smart human programmer that shares an interest in Python, Django, and Pinax with you.
 ```
 
-#### Contribute README.md Change Log Blurb
+#### Change Log README.md Blurb
 
 ```
 ## Change Log Blurb
@@ -665,27 +661,39 @@ In order to foster a kind, inclusive, and harassment-free community, the Pinax P
 * Direct users to community resources
 ```
 
-### README.md Checklist
+## Update Standard License
 
-- [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
-- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
-- [ ] Table of contents, in correct order, with no deadlinks
-- [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
-- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
-- [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
-- [ ] Improved features descriptions, if possible (Also in `setup.py`)
-- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
-- [ ] Updated dependencies information
-- [ ] Accurate installation instructions
-- [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
-- [ ] Improved usage docs
-- [ ] If templates have been added or moved to pinax-templates, a standard pinax-templates blurb should have been added to `README.md` of the app the templates belong to
-- [ ] Accurate `Change Log`
-- [ ] If applicable, `History` section that provides special project/app history
-- [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
-- [ ] Lack of typos
+```
+The MIT License (MIT)
 
-Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
+Copyright (c) 2012-present James Tauber and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+Update README.md entry as well.
+
+```
+## License
+
+Copyright (c) 2012-present James Tauber and contributors under the [MIT license](https://opensource.org/licenses/MIT).
+```
 
 ### Remove CONTRIBUTING.md
 
@@ -776,6 +784,18 @@ urlpatterns = [{% if django_version >= "2" %}
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
 
+## Packaging Reference
+
+### setup.py Checklist
+
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Correct `setup.py` variables
+- [ ] Updated supported versions matrix (Also in `README.md`)
+- [ ] Improved features descriptions, if possible (Also in `README.md`)
+- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+- [ ] If needed, updated classifiers `install_requires` and `tests_require`
+- [ ] Updated classifiers
+
 ## README.md Reference
 
 ### Standard README.md Table of Contents
@@ -798,12 +818,27 @@ Table of Contents
 * Connect with Pinax
 * License
 
-### README.md Supported Django and Python Versions
+### README.md Checklist
 
-Django / Python | 3.6 | 3.7 | 3.8
---------------- | --- | --- | ---
-2.2  |  *  |  *  |  *
-3.0  |  *  |  *  |  *
+- [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
+- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
+- [ ] Table of contents, in correct order, with no deadlinks
+- [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
+- [ ] Improved features descriptions, if possible (Also in `setup.py`)
+- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
+- [ ] Updated dependencies information
+- [ ] Accurate installation instructions
+- [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
+- [ ] Improved usage docs
+- [ ] If templates have been added or moved to pinax-templates, a standard pinax-templates blurb should have been added to `README.md` of the app the templates belong to
+- [ ] Accurate `Change Log`
+- [ ] If applicable, `History` section that provides special project/app history
+- [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
+- [ ] Lack of typos
+
+Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
 
 ### Code-Fencing Examples
 
@@ -882,40 +917,6 @@ produces
     {{quote.author}}
 </p>
 {% endfor %}
-```
-
-### Standard License
-
-```
-The MIT License (MIT)
-
-Copyright (c) 2012-present James Tauber and contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-Update README.md entry as well.
-
-```
-## License
-
-Copyright (c) 2012-present James Tauber and contributors under the [MIT license](https://opensource.org/licenses/MIT).
 ```
 
 ## Default Community Health File Repo 
