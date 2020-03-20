@@ -433,8 +433,8 @@ include README.md
 The `MANIFEST.in` could include any of the following lines, depending upon if that folder is included in the app:
 
 ```python
-recursive-include pinax/<app>/static *
 recursive-include pinax/<app>/locale *
+recursive-include pinax/<app>/static *
 recursive-include pinax/<app>/templates *
 ```
 
