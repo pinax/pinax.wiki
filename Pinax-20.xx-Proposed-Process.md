@@ -399,6 +399,10 @@ We would need to ensure that the `tox.ini` includes any relevant info that is on
 
 `app` refers to the name of the app
 
+<!--
+Add a better example from `tox.ini`
+-->
+
 ```
 [run]
 source = pinax
@@ -439,10 +443,6 @@ recursive-include pinax/<app>/templates *
 ```
 
 ### Update .gitignore
-
-<!--
-Add `.coveragerc` to `.gitignore`?
--->
 
 Apps included in the last release should already have an up-to-date `.gitignore`. Before updating a `.gitignore`, take a moment to check that you are not removing anything important in the process. 
 
@@ -489,6 +489,7 @@ pip-delete-this-directory.txt
 htmlcov/
 .tox/
 .coverage
+.coveragerc
 .cache
 nosetests.xml
 coverage.xml
