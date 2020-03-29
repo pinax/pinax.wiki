@@ -3,7 +3,7 @@
 * [High Level Release Process](#high-level-release-process)
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
-  * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
+  * [Pinax 20.XX Release Overview](#pinax-20xx-release-overview)
 * [Pinax Starter App Updates](#pinax-starter-app-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
   * [Old Pinax App Repo File Tree](#old-pinax-app-repo-file-tree) 
@@ -58,9 +58,9 @@ Updates completed in the 18.01 release:
 * Updated `setup.py` format
 * Updated `.gitignore`
 
-### Pinax 20.xx Release Overview
+### Pinax 20.XX Release Overview
 
-High level-updates proposed for the 20.xx release:
+High level-updates proposed for the 20.XX release:
 * Drop support for Django 2.0, 2.1, and Python 3.4 (Official support ended in 2019)
 * Drop support for Django 1.11 (Official support ends in April 2020)
 * Drop support for Python 2.7 (Official support ended in January 2020)
@@ -75,7 +75,7 @@ New features and tools available as of Python 3.6 and up:
 * Python support for static type checking
 * Python support for f-strings
 
-The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
+The 20.XX release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.XX release that were not included in the 18.01 release.
 
 ## Pinax Starter App Updates
 
