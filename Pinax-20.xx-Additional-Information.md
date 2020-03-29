@@ -7,6 +7,7 @@
   * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
   * [README.md Checklist](#readmemd-checklist) 
   * [Code-Fencing Examples](#code-fencing-examples) 
+* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Default Community Health File Repo](#default-community-health-file-repo)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
   * [Revised CONTRIBUTING.md](#revised-contributingmd) 
@@ -175,6 +176,36 @@ produces
 {% endfor %}
 ```
 
+## Dropping Django 2.0 Support in Pinax Starter Projects
+
+<!--
+double check example
+-->
+
+By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
+
+```django
+from django.conf import settings
+from django.contrib import admin
+{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
+from django.conf.urls.static import static
+{% if django_version >= "2" %}from django.urls import include, path{% endif %}
+from django.views.generic import TemplateView
+
+
+urlpatterns = [{% if django_version >= "2" %}
+    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("account/", include("account.urls")),
+{% else %}
+    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    url(r"^admin/", admin.site.urls),
+    url(r"^account/", include("account.urls")),
+{% endif %}]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
 ## Default Community Health File Repo 
  
 ### Organization-Level Default Community Health File Repo Tree
@@ -235,11 +266,13 @@ A `.github/workflows/test.yml` file will need to be added to the repo.
 
 ### Replace tox with GitHub Actions
 
-We are replacing CircleCI with GitHub Actions CI.
+We will consider replacing CircleCI with GitHub Actions CI.
 
 While it's tempting to go one step further and use GitHub Actions in place of tox as well, Pinax already has a well-established local testing process handled by tox and a `Makefile`. 
 
 Perhaps it's best to leave tox in place and re-evaluate in the future as GitHub Actions tools and examples mature.
+
+If CircleCI is replaced with GitHub Actions CI, any reference to CircleCI needs to be removed.
 
 ### SemVer Bots
 
