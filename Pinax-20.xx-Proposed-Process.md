@@ -4,6 +4,7 @@
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.xx Release Overview](#pinax-20xx-release-overview)
+* [Pinax Starter App Updates](#pinax-starter-app-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
   * [Old Pinax App Repo File Tree](#old-pinax-app-repo-file-tree) 
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
@@ -31,8 +32,6 @@
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
   * [Increase Test Coverage](#increase-test-coverage)
-* [Pinax Starter App Updates](#pinax-starter-app-updates) 
-* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
     
 ## High Level Release Process
 
@@ -61,9 +60,6 @@ High level-updates proposed for the 20.xx release:
 * Drop support for Python 2.7 (Official support ended in January 2020)
 * Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6 (Official support also ends in 2020)
 * Continue/add support for Django 2.2, 3.0, and Python 3.6, 3.7, and 3.8
-<!--
-* Convert CircleCI to GitHub Actions Continuous Integration
--->
 * Add PyPI GitHub Action to automate package publishing
 * Create organization-level, default, community health file repo and add existing and new community health files
 * Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
@@ -74,6 +70,10 @@ New features and tools available as of Python 3.6 and up:
 * Python support for f-strings
 
 The 20.xx release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.xx release that were not included in the 18.01 release.
+
+## Pinax Starter App Updates
+
+[Pinax Starter App](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. Pinax Starter App should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
 
 ## App Repo File Tree
 
@@ -327,7 +327,6 @@ workflows:
 
 <!--
 double check `deps` versions and special command in pinax-ratings
-Any reference to CircleCI needs to be removed, when CircleCI is converted to GitHub Actions.
 -->
 
 Update `tox.ini` files with current supported versions matrix info. 
@@ -586,6 +585,15 @@ Supported Django and Python Versions
 
 The version number should be updated in `setup.py`, if not already. This version number should be noted in the `README.md` Change Log, including updates made (these will go in the release notes when tagging to publish) and PR/issue links, if applicable. The supported versions matrices should also be updated in the `setup.py` and `README.md`.
 
+### Small Typo Fix
+
+"Versions" should be capitalized in this Table of Contents entry and heading
+
+```
+* [Supported Django and Python Versions](#supported-django-and-python-versions)
+#### Supported Django and Python Versions
+```
+
 ### Update README.md
 
 A organization-level, default, community health file repo has been created that includes global `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SUPPORT.md` files, among others.
@@ -747,37 +755,3 @@ A few apps are still missing test coverage.
 ### Increase Test Coverage
 
 Increase test coverage to > 80, where needed.
-
-## Pinax Starter App Updates
-
-[Pinax Starter App](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. Pinax Starter App should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
-
-## Dropping Django 2.0 Support in Pinax Starter Projects
-
-<!--
-double check example
--->
-
-By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
-
-```django
-from django.conf import settings
-from django.contrib import admin
-{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
-from django.conf.urls.static import static
-{% if django_version >= "2" %}from django.urls import include, path{% endif %}
-from django.views.generic import TemplateView
-
-
-urlpatterns = [{% if django_version >= "2" %}
-    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
-    path("admin/", admin.site.urls),
-    path("account/", include("account.urls")),
-{% else %}
-    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
-    url(r"^admin/", admin.site.urls),
-    url(r"^account/", include("account.urls")),
-{% endif %}]
-
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-```
