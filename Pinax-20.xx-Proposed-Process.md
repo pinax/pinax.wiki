@@ -32,7 +32,13 @@
   * [Update Unit Tests](#update-unit-tests)
   * [Add Unit Tests](#add-unit-tests)
   * [Increase Test Coverage](#increase-test-coverage)
-    
+* [Reference](#reference) 
+  * [setup.py Checklist](#setuppy-checklist)
+  * [Standard README.md Table of Contents](#standard-readmemd-table-of-contents) 
+  * [README.md Checklist](#readmemd-checklist) 
+  * [Code-Fencing Examples](#code-fencing-examples) 
+* [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
+
 ## High Level Release Process
 
 For info about our high level release process, read the [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process) page in the [Pinax Wiki](https://github.com/pinax/pinax/wiki/).
@@ -755,3 +761,166 @@ A few apps are still missing test coverage.
 ### Increase Test Coverage
 
 Increase test coverage to > 80, where needed.
+
+## Reference
+
+### setup.py Checklist
+
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Correct `setup.py` variables
+- [ ] Updated supported versions matrix (Also in `README.md`)
+- [ ] Improved features descriptions, if possible (Also in `README.md`)
+- [ ] Updated Pinax team email in `setup.py` (team@pinaxproject.com not team@pinaxprojects.com) (See: https://github.com/pinax/pinax/issues/139)
+- [ ] If needed, updated classifiers `install_requires` and `tests_require`
+- [ ] Updated classifiers
+
+### Standard README.md Table of Contents
+
+Table of Contents
+* About Pinax
+* Important Links
+* Overview
+  * Features
+  * Dependencies (if applicable)
+  * Supported Django and Python Versions
+* Documentation
+  * Installation
+  * Usage
+  * Templates (if applicable)
+* Change Log
+* History (if applicable)
+* Contribute
+* Code of Conduct
+* Connect with Pinax
+* License
+
+### README.md Checklist
+
+- [ ] `README.md` organized into standard Pinax `README.md` layout (See: [pinax-announcements README](https://github.com/pinax/pinax-announcements/blob/master/README.md))
+- [ ] Verify app name is correct throughout `README.md` (usually pinax-<app>)
+- [ ] Table of contents, in correct order, with no deadlinks
+- [ ] Patch, if it exists; if not, make one (Patrick has created these in the past)
+- [ ] Badges in correct order (including any new/missing one(s)), and rendering properly
+- [ ] Standard `About Pinax`, `Contribute`, `Code of Conduct`, `Connect with Pinax`, and `License` sections
+- [ ] Improved features descriptions, if possible (Also in `setup.py`)
+- [ ] Updated supported versions matrix (Also in `setup.py`; See: supported versions matrix example)
+- [ ] Updated dependencies information
+- [ ] Accurate installation instructions
+- [ ] Docs moved to `README.md` (For apps included in the latest release, `README.rst` files should have already been converted into `README.md` files, with the `MANIFEST.in` reflecting the new file name ending.)
+- [ ] Improved usage docs
+- [ ] If templates have been added or moved to pinax-templates, a standard pinax-templates blurb should have been added to `README.md` of the app the templates belong to
+- [ ] Accurate `Change Log`
+- [ ] If applicable, `History` section that provides special project/app history
+- [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
+- [ ] Lack of typos
+
+Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
+
+### Code-Fencing Examples
+
+Code-fence all code examples with these common language names: `shell`, `python`, and `django` in order to get syntax highlighting. Use `django` for templates, Github will syntax highlight correctly.
+
+#### `shell`
+
+> \`\`\`shell  
+> $ pip install pinax-eventlog  
+> \`\`\`  
+
+produces
+
+```shell
+$ pip install pinax-eventlog
+```
+
+#### `python`
+
+> \`\`\`python  
+> 
+>     # myapp/apps.py  
+>   
+>     from django.apps import AppConfig  
+>     from django.db.models.signals import post_migrate  
+>   
+>     from myapp.signals import handlers  
+>   
+>     class MyAppConfig(AppConfig):  
+>         name = 'myapp'  
+>         verbose_name = 'My App'  
+>   
+>         def ready(self):  
+>             post_migrate.connect(handlers.create_notice_types, sender=self)  
+> \`\`\`  
+
+produces
+
+```python
+# myapp/apps.py
+
+from django.apps import AppConfig
+from django.db.models.signals import post_migrate
+
+from myapp.signals import handlers
+
+class MyAppConfig(AppConfig):
+    name = 'myapp'
+    verbose_name = 'My App'
+
+    def ready(self):
+        post_migrate.connect(handlers.create_notice_types, sender=self)
+```
+
+#### `django`
+
+> \`\`\`django  
+> 
+>     {% testimonials as quotes %}  
+>     {% for quote in quotes %}  
+>     <p class="lead">  
+>         {{quote.text}}  
+>         {{quote.author}}  
+>     </p>  
+>     {% endfor %}  
+> 
+> \`\`\`
+
+produces
+  
+```django
+{% testimonials as quotes %}
+{% for quote in quotes %}
+<p class="lead">
+    {{quote.text}}
+    {{quote.author}}
+</p>
+{% endfor %}
+```
+
+## Dropping Django 2.0 Support in Pinax Starter Projects
+
+<!--
+double check example
+-->
+
+By dropping Django 2.0, we will be able to remove from the Pinax Starter Projects if/else statements that complicate the code.
+
+```django
+from django.conf import settings
+from django.contrib import admin
+{% if django_version < "2" %}from django.conf.urls import include, url{% endif %}
+from django.conf.urls.static import static
+{% if django_version >= "2" %}from django.urls import include, path{% endif %}
+from django.views.generic import TemplateView
+
+
+urlpatterns = [{% if django_version >= "2" %}
+    path("", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    path("admin/", admin.site.urls),
+    path("account/", include("account.urls")),
+{% else %}
+    url(r"^$", TemplateView.as_view(template_name="homepage.html"), name="home"),
+    url(r"^admin/", admin.site.urls),
+    url(r"^account/", include("account.urls")),
+{% endif %}]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
