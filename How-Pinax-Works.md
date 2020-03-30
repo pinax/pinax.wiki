@@ -7,6 +7,8 @@
   * [Run Unit Tests](#run-unit-tests)
   * [Run Supported Versions Matrix](#run-supported-versions-matrix)
 * [Pinax Testing Tools Overview](#pinax-testing-tools-overview)
+* [Continuous Integration](#continuous-integration)
+* [Code Coverage](#code-coverage)
 
 ## Overview of How Pinax Works
 
@@ -74,3 +76,7 @@ Explainer
 [Flake8 Quotes](https://github.com/zheller/flake8-quotes), a Flake8 extension for quote linting, is used to enforce double quotes. This is a Pinax design choice.
 
 [isort](http://isort.readthedocs.io) is used to programmatically sort imports.
+
+## Continuous Integration
+
+## Code Coverage
