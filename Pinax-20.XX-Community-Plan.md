@@ -1,5 +1,6 @@
 ## Table of Contents
 
+* [Strategy](#strategy)
 * [Default Community Health File Repo](#default-community-health-file-repo)
   * [Organization-Level Default Community Health File Repo Tree](#organization-level-default-community-health-file-repo-tree) 
   * [Revised CONTRIBUTING.md](#revised-contributingmd) 
@@ -8,6 +9,18 @@
   * [New ISSUE_TEMPLATE/feature_request.md](#new-issue_templatefeature_requestmd) 
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
+
+## Strategy
+
+A organization-level, default, community health file repo has been created that includes global `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SUPPORT.md` files, among others.
+
+Inspired by a [Project Information example](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job?slide=9) by Hynek Schlawak, the most important Pinax links will be placed at the top of each Pinax `README.md`. Included will be links to the new files in the community health file repo.
+
+There are two major benefits of doing this:
+1. To improve the discoverability of the most important Pinax links
+2. To direct contributors to the new, global `CONTRIBUTING.md` (the individual `CONTRIBUTING.md` files in each repo are going to be removed)
+
+The Contribute, Code of Conduct, and Connect with Pinax sections currently at the bottom of Pinax `README.md`s will be moved to the top and/or revised, with some of the info moved to the community health file repo.
 
 ## Default Community Health File Repo 
  
