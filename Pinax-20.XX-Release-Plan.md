@@ -331,10 +331,6 @@ workflows:
 
 ### Update tox.ini
 
-<!--
-double check `deps` versions and special command in pinax-ratings
--->
-
 Update `tox.ini` files with current supported versions matrix info. 
  
 This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2 and 3.0. 
@@ -602,19 +598,9 @@ The version number should be updated in `setup.py`, if not already. This version
 
 ### Update README.md
 
-A organization-level, default, community health file repo has been created that includes global `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SUPPORT.md` files, among others.
-
-Inspired by a [Project Information example](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job?slide=9) by Hynek Schlawak, the most important Pinax links will be placed at the top of each Pinax `README.md`. Included will be links to the new files in the community health file repo.
-
-There are two major benefits of doing this:
-1. To improve the discoverability of the most important Pinax links
-2. To direct contributors to the new, global `CONTRIBUTING.md` (the individual `CONTRIBUTING.md` files in each repo are going to be removed)
-
-The Contribute, Code of Conduct, and Connect with Pinax sections currently at the bottom of Pinax `README.md`s will be moved to the top and/or revised, with some of the info moved to the community health file repo.
-
 #### Important Links README.md Blurb
 
-Table of Contents
+Add `Important Links` section to Table of Contents and README.md body. 
 
 ```
 * [About Pinax](#about-pinax)
@@ -633,6 +619,12 @@ Where you can find what you need:
 * Current and historical release docs: [Pinax Wiki](https://github.com/pinax/pinax/wiki/)
 ```
 
+### Demo
+
+Optionally, if a pinax-app is included in an exemplary demo, a link to that demo can be added to the app's README.md `Overview` section (Example: https://github.com/pinax/pinax-calendars/blob/master/README.md#overview)
+
+I have considered adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
+
 ### Supported Django and Python Versions README.md Matrix
 
 Django / Python | 3.6 | 3.7 | 3.8
@@ -641,6 +633,8 @@ Django / Python | 3.6 | 3.7 | 3.8
 3.0  |  *  |  *  |  *
 
 #### Contribute README.md Blurb
+
+Update `Contribute` section to point to community health file repo
 
 ```
 ## Contribute
@@ -669,7 +663,7 @@ In order to foster a kind, inclusive, and harassment-free community, the Pinax P
 * Direct users to community resources
 ```
 
-## Update Standard License
+### Update Standard License
 
 ```
 The MIT License (MIT)
@@ -813,8 +807,6 @@ Table of Contents
 - [ ] If applicable, `History` section that provides special project/app history
 - [ ] Accurate code-fencing across `README.md`s (See: code-fencing example; spacing varies among `README.md`s)
 - [ ] Lack of typos
-
-Note: I am considering adding a dedicated `App Demo` section. A link in the `README.md` would lead to the exemplary demo the app is included in.
 
 ### Code-Fencing Examples
 
