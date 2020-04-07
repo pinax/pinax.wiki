@@ -3,11 +3,13 @@
 Table of Contents
 
 * [High Level Release Process](#high-level-release-process)
-  * [Clarity, Standardization, and Discoverability](#clarity-standardization-and-discoverability)  
-  * [Release Version](#release-version)  
-  * [Dropping and Adding Support for Python and Django Versions](#dropping-and-adding-support-for-python-and-django-versions) 
-  * [Nice to Have](#nice-to-have)  
+  * [What is a Pinax Release?](#what-is-a-pinax-release?) 
+  * [Dropping and Adding Support for Python and Django Versions](#dropping-and-adding-support-for-python-and-django-versions)
+  * [Nice to Have Improvements](#nice-to-have-improvements)   
+* [Release Management](#release-management)  
   * [Oversight](#oversight)  
+  * [Release Versioning](#release-versioning)
+  * [App Versioning](#app-versioning)
   * [Existing Pull Requests and Issues](#existing-pull-requests-and-issues)  
 * [General Checklists](#general-checklists)
   * [Release Planning Checklist](#release-planning-checklist)  
@@ -18,14 +20,7 @@ Table of Contents
 
 ## High Level Release Process
 
-### Clarity, Standardization, and Discoverability
-
-We strive for clarity, standardization, and discoverability anytime possible. This makes it easier to maintain Pinax, and easier to onboard newcomers. Ideally, Pinax maintainers should become involved as late in the process as possible.
-
-### Release Version
-
-* Version follows the convention `yy.mm` for limited timeframe
-* Otherwise `yy.xx`
+### What is a Pinax Release?
 
 ### Dropping and Adding Support for Python and Django Versions
 
@@ -38,17 +33,30 @@ For more information, see the following Django docs:
 * "[What Python version should I use with Django?](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)" 
 * Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)")
 
-### Nice to Have
+### Nice to Have Improvements
 
 * Automation improvements
+* Increased [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)-ness.
 * CI improvements
 * Packaging improvements
+
+## Release Management
 
 ### Oversight
 
 * Update wiki with current and historical release info (See: https://github.com/pinax/pinax/wiki)
 * Use a spreadsheet to track updates to individual apps
 * Use GitHub milestones within repos, as needed
+
+### Release Versioning
+
+* Pinax releases follow the [CalVer (Calendar Versioning)](https://calver.org/) specification.
+* Use `yy.mm` for a limited timeframe
+* Otherwise, use `yy.xx`
+
+### App Versioning
+
+* Pinax individual app releases follow the [SemVer (Semantic Versioning)](https://semver.org/) specification.
 
 ### Existing Pull Requests and Issues
 
