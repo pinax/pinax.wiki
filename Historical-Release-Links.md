@@ -19,7 +19,7 @@ Distribution Scripts
 Pinax 20.xx
 * [Pinax 20.xx Candidate App Readiness Spreadsheet](https://docs.google.com/spreadsheets/d/1NObVcMzwB5TaGXuSMMQE0vpgEq63WyLApsVk3kR5wiE/edit?usp=sharing)
 * [drop support for python 2.7.x and django 1.11.x](https://github.com/pinax/pinax/issues/146)
-* [Pinax 20.xx Proposed Process](https://github.com/pinax/pinax/wiki/Pinax-20.xx-Proposed-Process)
+* [Pinax 20.XX Release Plan](https://github.com/pinax/pinax/wiki/Pinax-20.XX-Release-Plan)
 
 ## Pinax 18.01
 
