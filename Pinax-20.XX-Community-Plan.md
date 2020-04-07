@@ -1,6 +1,10 @@
 ## Table of Contents
 
-* [Strategy](#strategy)
+* [High Level Community Strategy](#high-level-community-strategy)
+  * [Inspiration](#inspiration) 
+  * [Clarity, Standardization, and Discoverability](#clarity-standardization-and-discoverability) 
+  * [Goals of the Pinax Community Strategy](#goals-of-the-pinax-community-strategy) 
+  * [Things to Avoid](#things-to-avoid) 
 * [Communication](#communication)
   * [Default Community Health File Repo](#default-community-health-file-repo)
   * [Wiki](#wiki)
@@ -17,14 +21,25 @@
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
 
-## Strategy
+## High-Level Community Strategy
 
-Inspired by a [Project Information example](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job?slide=9) by Hynek Schlawak...
+### Inspiration
 
-Goals:
+The Pinax Community Strategy was inspired by a talk by Hynek Schlawak entitled [Maintaining a Project When It's Not Your JOb](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job). According to Hynek, ideally, using and contributing to a project should be as straightforward as  possible, so that the maintainer becomes involved as late in the process as possible. Otherwise, a failure as happened in the process.
+
+### Clarity, Standardization, and Discoverability
+
+We strive for clarity, standardization, and discoverability anytime possible. This makes it easier to maintain Pinax, and easier to onboard newcomers.
+
+### Goals of the Pinax Community Strategy
+
 1. Help users find what they need
 2. Make contributing as easy as possible
 3. Increase engagement
+
+### Things to Avoid
+
+* [Tribal knowledge](https://en.wikipedia.org/wiki/Tribal_knowledge): unwritten knowledge that may be known among members of the "tribe", but unknown to outsiders
 
 ## Communication
 
@@ -38,7 +53,9 @@ The `CONTRIBUTING.md`, `SUPPORT.md` files in particular are a work in progress.
 
 ### README.md
 
-The most important Pinax links will be placed at the top of each Pinax `README.md`, including links to new files in the community health file repo. 
+The most important Pinax links will be placed at the top of each Pinax `README.md` in an "Important Links" section, including links to new files in the community health file repo. 
+
+The new "Important Links" section was inspired by an [example](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job?slide=9) from one of Hyenk's projects.
 
 There are two major benefits of doing this:
 1. To improve the discoverability of the most important Pinax links
