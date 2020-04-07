@@ -4,23 +4,41 @@ Table of Contents
 
 * [High Level Release Process](#high-level-release-process)
   * [What is a Pinax Release?](#what-is-a-pinax-release?) 
-  * [Dropping and Adding Support for Python and Django Versions](#dropping-and-adding-support-for-python-and-django-versions)
-  * [Nice to Have Improvements](#nice-to-have-improvements)   
+  * [Must Have Improvements](#must-have-improvements) 
+  * [Nice to Have Improvements](#nice-to-have-improvements) 
+* [How to Know What Changes to Make](#how-to-know-what-changes-to-make)   
+  * [Dropping and Adding Support for Python and Django Versions](#dropping-and-adding-support-for-python-and-django-versions) 
+  * [Additional Sources of Info](#additional-sources-of-info) 
 * [Release Management](#release-management)  
   * [Oversight](#oversight)  
   * [Release Versioning](#release-versioning)
   * [App Versioning](#app-versioning)
+* [Process](#process)  
   * [Existing Pull Requests and Issues](#existing-pull-requests-and-issues)  
-* [General Checklists](#general-checklists)
   * [Release Planning Checklist](#release-planning-checklist)  
   * [Testing and Release Checklist](#testing-and-release-checklist)  
   * [Release Pull Request Checklist](#release-pull-request-checklist)  
   * [Documentation, Tutorials, Demos](#documentation-tutorials-demos) 
   * [Community](#community) 
+* [Spread the Word](#spread-the-word) 
+  * [Stats](#stats) 
+  * [Credit](#credit) 
+  * [Blog Posts](#blog-posts) 
 
 ## High Level Release Process
 
 ### What is a Pinax Release?
+
+### Must Have Improvements
+
+### Nice to Have Improvements
+
+* Automation improvements
+* Increased [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)-ness.
+* CI improvements
+* Packaging improvements
+
+## How to Know What Changes to Make
 
 ### Dropping and Adding Support for Python and Django Versions
 
@@ -33,12 +51,12 @@ For more information, see the following Django docs:
 * "[What Python version should I use with Django?](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-should-i-use-with-django)" 
 * Django release notes "Python Compatibility" section (Example: Release 3.0 "[Python Compatibility](https://docs.djangoproject.com/en/dev/releases/3.0/#python-compatibility)")
 
-### Nice to Have Improvements
+### Additional Sources of Info
 
-* Automation improvements
-* Increased [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)-ness.
-* CI improvements
-* Packaging improvements
+The Latest GitHub Features
+* [GitHub Blog](https://github.blog)  
+* [GitHub Changelog](https://github.blog/changelog/) and [GitHub Changelog Twitter](https://twitter.com/GHchangelog)
+* [GitHub YouTube](https://www.youtube.com/user/github/videos)
 
 ## Release Management
 
@@ -58,14 +76,26 @@ For more information, see the following Django docs:
 
 * Pinax individual app releases follow the [SemVer (Semantic Versioning)](https://semver.org/) specification.
 
+## Process
+
+<!--
+### Possibly Deprecated Checklist
+
+Script https://github.com/pinax/pinax/blob/master/check.py can help identify which apps need releases. Be sure to install requirements as specified.
+
+* do a release on GitHub with tag of form `v1.2.3` and release name of `1.2.3`, using the changelog entry for the release notes
+* do `git clean -fdx`
+* publish to pypi with `python setup.py sdist bdist_wheel upload`
+
+see also https://github.com/pinax/pinax/issues/113
+-->
+
 ### Existing Pull Requests and Issues
 
 Anytime possible:
 
 * Triage, merge, and close PRs
 * Triage and close issues
-
-## General Checklists
 
 ### Release Planning Checklist
 
@@ -100,18 +130,6 @@ Publishing
 After publishing
 - [ ] App PyPI page renders properly (Note: if you need to re-publish, PyPI will not let you use the existing version number; consider publishing to the test instance of PyPI first)
 
-<!--
-### Possibly Deprecated Checklist
-
-Script https://github.com/pinax/pinax/blob/master/check.py can help identify which apps need releases. Be sure to install requirements as specified.
-
-* do a release on GitHub with tag of form `v1.2.3` and release name of `1.2.3`, using the changelog entry for the release notes
-* do `git clean -fdx`
-* publish to pypi with `python setup.py sdist bdist_wheel upload`
-
-see also https://github.com/pinax/pinax/issues/113
--->
-
 ### Documentation, Tutorials, Demos
 
 Must Have
@@ -128,3 +146,11 @@ Nice to Have
 - [ ] Ensure repo has a correct, up-to-date `LICENSE`, if needed (Most Pinax repos include an MIT License; some dates could be incorrect at this time, especially for deprecated or non-app repos)
 - [ ] Mark deprecated repos as deprecated, especially in the repo description line
 - [ ] Add repo tags (Possible tags: django-project-template, python, django, pinax)
+
+## Spread the Word
+
+### Stats
+
+### Credit
+
+### Blog Posts
