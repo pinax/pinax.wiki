@@ -331,6 +331,12 @@ workflows:
 
 ### Update tox.ini
 
+<!--
+https://github.com/pinax/pinax-project-zero/issues/4
+https://www.flake8rules.com/rules/E265.html
+https://www.flake8rules.com/rules/E266.html
+-->
+
 Update `tox.ini` files with current supported versions matrix info. 
  
 This configuration performs testing on Python 3.6, 3.7, and 3.8 alongside Django 2.2 and 3.0. 
