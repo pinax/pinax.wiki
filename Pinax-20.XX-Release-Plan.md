@@ -4,7 +4,8 @@
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.XX Release Overview](#pinax-20xx-release-overview)
-* [Pinax Starter App Updates](#pinax-starter-app-updates) 
+* [pinax-starter-app Updates](#pinax-starter-app-updates) 
+* [pinax-cli Updates](#pinax-cli-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
   * [Old Pinax App Repo File Tree](#old-pinax-app-repo-file-tree) 
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
@@ -77,9 +78,11 @@ New features and tools available as of Python 3.6 and up:
 
 The 20.XX release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.XX release that were not included in the 18.01 release.
 
-## Pinax Starter App Updates
+## pinax-starter-app Updates
 
-[Pinax Starter App](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. Pinax Starter App should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
+[pinax-starter-app](https://github.com/pinax/pinax-starter-app) is a Pinax project that can be used to generate a new Pinax app. pinax-starter-app should be updated with each release to reflect the latest changes and best practices that were incorporated into the release. 
+
+## pinax-cli Updates
 
 ## App Repo File Tree
 
