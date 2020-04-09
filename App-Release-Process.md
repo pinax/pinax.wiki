@@ -39,6 +39,9 @@ Table of Contents
 
 ### Must Have Improvements
 
+* Drop support for Python and Django versions that are no longer officially supported
+* Add support for Python and Django versions that are officially supported
+
 ### Nice to Have Improvements
 
 * Automation improvements
@@ -127,7 +130,7 @@ Anytime possible:
 
 Before publishing
 - [ ] Accurate pull request; unit test(s) included, if needed
-- [ ] Updated app version number in `setup.py` (Pinax uses [SemVer](https://semver.org/))
+- [ ] Updated app version number in `setup.py` (Pinax apps use [SemVer](https://semver.org/))
 - [ ] Updated `Change Log`, using new app version number
 
 Publishing
@@ -157,8 +160,6 @@ Nice to Have
 
 ## Spread the Word
 
-### Stats
-
-### Credit
-
-### Blog Posts
+Release blog post
+* Release stats
+* Credit to contributors, including new features
