@@ -3,7 +3,7 @@
 * [High Level Community Plan](#high-level-community-plan)
   * [Inspiration](#inspiration) 
   * [Clarity, Standardization, and Discoverability](#clarity-standardization-and-discoverability) 
-  * [Goals of the Pinax Community Strategy](#goals-of-the-pinax-community-strategy) 
+  * [Goals of the Pinax Community Plan](#goals-of-the-pinax-community-plan) 
   * [Things to Avoid](#things-to-avoid) 
 * [Communication](#communication)
   * [Default Community Health File Repo](#default-community-health-file-repo)
@@ -25,13 +25,13 @@
 
 ### Inspiration
 
-The Pinax Community Strategy was inspired by a talk by Hynek Schlawak entitled [Maintaining a Project When It's Not Your Job](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job). According to Hynek, ideally, using and contributing to a project should be as straightforward as  possible, so that the maintainer becomes involved as late in the process as possible. Otherwise, a failure has happened in the process.
+The Pinax Community Plan was inspired by a talk by Hynek Schlawak entitled [Maintaining a Project When It's Not Your Job](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job). According to Hynek, ideally, using and contributing to a project should be as straightforward as  possible, so that the maintainer becomes involved as late in the process as possible. Otherwise, a failure has happened in the process.
 
 ### Clarity, Standardization, and Discoverability
 
 We strive for clarity, standardization, and discoverability anytime possible. This makes it easier to maintain Pinax, and easier to onboard newcomers.
 
-### Goals of the Pinax Community Strategy
+### Goals of the Pinax Community Plan
 
 1. Help users find what they need
 2. Make contributing as easy as possible
