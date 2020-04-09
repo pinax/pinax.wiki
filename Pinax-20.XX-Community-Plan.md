@@ -1,6 +1,6 @@
 ## Table of Contents
 
-* [High Level Community Strategy](#high-level-community-strategy)
+* [High Level Community Plan](#high-level-community-plan)
   * [Inspiration](#inspiration) 
   * [Clarity, Standardization, and Discoverability](#clarity-standardization-and-discoverability) 
   * [Goals of the Pinax Community Strategy](#goals-of-the-pinax-community-strategy) 
@@ -21,11 +21,11 @@
   * [New ISSUE_TEMPLATE/question.md](#new-issue_templatequestionmd) 
   * [New PULL_REQUEST_TEMPLATE.md](#new-pull_request_templatemd) 
 
-## High-Level Community Strategy
+## High-Level Community Plan
 
 ### Inspiration
 
-The Pinax Community Strategy was inspired by a talk by Hynek Schlawak entitled [Maintaining a Project When It's Not Your JOb](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job). According to Hynek, ideally, using and contributing to a project should be as straightforward as  possible, so that the maintainer becomes involved as late in the process as possible. Otherwise, a failure as happened in the process.
+The Pinax Community Strategy was inspired by a talk by Hynek Schlawak entitled [Maintaining a Project When It's Not Your Job](https://speakerdeck.com/hynek/maintaining-a-python-project-when-its-not-your-job). According to Hynek, ideally, using and contributing to a project should be as straightforward as  possible, so that the maintainer becomes involved as late in the process as possible. Otherwise, a failure has happened in the process.
 
 ### Clarity, Standardization, and Discoverability
 
