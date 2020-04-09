@@ -37,6 +37,12 @@ Table of Contents
 * pinax-cli
 * pinax-templates
 
+<!--
+https://github.com/pinax/pinax-cli/blob/master/pinaxcli/cli.py
+https://github.com/pinax/pinax/blob/master/distributions.json
+https://github.com/pinax/pinax/blob/master/projects.json
+-->
+
 ### Must Have Improvements
 
 * Drop support for Python and Django versions that are no longer officially supported
