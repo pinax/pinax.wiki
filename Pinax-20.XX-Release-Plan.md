@@ -84,6 +84,12 @@ The 20.XX release will focus on apps that were included in the 18.01 release. If
 
 ## pinax-cli Updates
 
+<!--
+https://github.com/pinax/pinax-cli/blob/master/pinaxcli/cli.py
+https://github.com/pinax/pinax/blob/master/distributions.json
+https://github.com/pinax/pinax/blob/master/projects.json
+-->
+
 ## App Repo File Tree
 
 ### Old Pinax App Repo File Tree
