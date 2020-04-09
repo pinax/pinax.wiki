@@ -4,6 +4,7 @@ Table of Contents
 
 * [High Level Release Process](#high-level-release-process)
   * [What is a Pinax Release?](#what-is-a-pinax-release?) 
+  * [Apps Typically Involved](#apps-typically-involved) 
   * [Must Have Improvements](#must-have-improvements) 
   * [Nice to Have Improvements](#nice-to-have-improvements) 
 * [How to Know What Changes to Make](#how-to-know-what-changes-to-make)   
@@ -28,6 +29,13 @@ Table of Contents
 ## High Level Release Process
 
 ### What is a Pinax Release?
+
+### Apps Typically Involved
+
+* Apps included in last release
+* pinax-starter-app
+* pinax-cli
+* pinax-templates
 
 ### Must Have Improvements
 
