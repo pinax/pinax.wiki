@@ -341,6 +341,12 @@ workflows:
 ### Update tox.ini
 
 <!--
+Command to run
+
+```
+isort --recursive pinax -sp tox.ini
+```
+
 https://github.com/pinax/pinax-project-zero/issues/4
 https://www.flake8rules.com/rules/E265.html
 https://www.flake8rules.com/rules/E266.html
@@ -354,7 +360,8 @@ In the example, `flake8`, `flake8-quotes`, and `isort` have been updated to most
 
 `isort` is required for automated import sorting and `flake8-quotes` for enforcing double quote standard.
 
-Note: coverage is pinned as `coverage<5` (also in `Makefile` and CircleCI `config.yml`) due to a Python 3.6.0 bug (See: https://github.com/nedbat/coveragepy/issues/703).
+Note: coverage is pinned as `coverage<5` (also in `Makefile` and CircleCI `config.yml`) due to a Python 3.6.0 
+bug (See: https://github.com/nedbat/coveragepy/issues/703).
 
 Also, look for instances of `six` in `known_third_party`. `six` is deprecated now.
 
