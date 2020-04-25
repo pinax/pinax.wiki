@@ -2,8 +2,10 @@
 
 Table of Contents
 
+* [Pinax Starter Project and App Release](#pinax-starter-project-and-app-release) 
+  * [Pinax Starter Projects](#pinax-starter-projects) 
+  * [Pinax Apps](#pinax-apps) 
 * [High Level Release Process](#high-level-release-process)
-  * [What is a Pinax Release?](#what-is-a-pinax-release?) 
   * [Apps Typically Involved](#apps-typically-involved) 
   * [Must Have Improvements](#must-have-improvements) 
   * [Nice to Have Improvements](#nice-to-have-improvements) 
@@ -14,6 +16,7 @@ Table of Contents
   * [Oversight](#oversight)  
   * [Release Versioning](#release-versioning)
   * [App Versioning](#app-versioning)
+* [Development and Community Files](#development-and-community-files)  
 * [Process](#process)  
   * [Existing Pull Requests and Issues](#existing-pull-requests-and-issues)  
   * [Release Planning Checklist](#release-planning-checklist)  
@@ -26,9 +29,29 @@ Table of Contents
   * [Credit](#credit) 
   * [Blog Posts](#blog-posts) 
 
-## High Level Release Process
+## Pinax Starter Project and App Release
 
-### What is a Pinax Release?
+Pinax code is open-source and can be found in the [Pinax GitHub organization](https://github.com/pinax) account, where Pinax Development takes place. 
+
+Both Pinax starter projects and apps are packaged as tagged releases via GitHub. Tagged releases enable a version of a codebase from a specific point in time to be used.
+
+### Pinax Starter Projects
+
+The contents of each individual starter project branch of the [Pinax starter projects repo](https://github.com/pinax/pinax-starter-projects) becomes a tagged release available on the [Pinax starter projects repo releases page](https://github.com/pinax/pinax-starter-projects/releases).
+
+### Pinax Apps
+
+The contents of each Pinax app repo becomes a tagged release available on the repo releases page and published to the [Python Package Index (PyPi)](https://pypi.org), where developers store packages for reuse by themselves and other developers.
+
+You can search PyPi for all of the [Pinax published packages](https://pypi.org/search/?q=pinax)!
+
+<!--
+https://github.com/pinax/pinax-cli/blob/master/pinaxcli/cli.py
+https://github.com/pinax/pinax/blob/master/distributions.json
+https://github.com/pinax/pinax/blob/master/projects.json
+-->
+
+## High Level Release Process
 
 ### Apps Typically Involved
 
@@ -36,12 +59,6 @@ Table of Contents
 * pinax-starter-app
 * pinax-cli
 * pinax-templates
-
-<!--
-https://github.com/pinax/pinax-cli/blob/master/pinaxcli/cli.py
-https://github.com/pinax/pinax/blob/master/distributions.json
-https://github.com/pinax/pinax/blob/master/projects.json
--->
 
 ### Must Have Improvements
 
@@ -92,6 +109,46 @@ The Latest GitHub Features
 ### App Versioning
 
 * Pinax individual app releases follow the [SemVer (Semantic Versioning)](https://semver.org/) specification.
+
+## Development and Community Files
+
+Many of the files outside of the Pinax project and app folders are configuration and community files used in the development process. 
+
+<!--
+For information about JavaScript files, see the JavaScript section.
+-->
+
+### Pinax Starter Project Development Files
+
+| Folder/File                | Description                                                           |
+| -------------------------- | --------------------------------------------------------------------- |
+| .gitignore                 | Instructs git of files to exclude when pushing files to git repo      |
+| Pipfile                    |                                                                       |
+| setup.cfg                  |                                                                       |
+| update.sh                  | Shell script used to automate commands                                |
+
+### Pinax App Development Files
+
+| Folder/File                | Description                                                           |
+| -------------------------- | --------------------------------------------------------------------- |
+| .circleci/config.yml       |                                                                       |
+| .coveragerc                |                                                                       |
+| .gitignore                 | Instructs git of files to exclude when pushing files to git repo      |
+| MANIFEST.in                |                                                                       |
+| Makefile                   |                                                                       |
+| makemigrations.py          |                                                                       |
+| runtests.py                |                                                                       |
+| setup.py                   |                                                                       |
+| tox.ini                    | A Tox config file                                                     |
+
+### Typical Pinax Community Files
+
+| Folder/File         | Description                                                           |
+| ------------------- | --------------------------------------------------------------------- |
+| README.md           | Project info and instructions                                         |
+| LICENSE             |                                                                       |
+| CONTRIBUTING.md     |                                                                       |
+| AUTHORS             |                                                                       |
 
 ## Process
 
