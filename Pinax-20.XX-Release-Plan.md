@@ -4,6 +4,7 @@
 * [Release Overviews](#release-overviews)
   * [Pinax 18.01 Release Overview](#pinax-1801-release-overview)
   * [Pinax 20.XX Release Overview](#pinax-20xx-release-overview)
+* [Community Plan](#community-plan)
 * [pinax-starter-app Updates](#pinax-starter-app-updates) 
 * [pinax-cli Updates](#pinax-cli-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
@@ -77,6 +78,10 @@ New features and tools available as of Python 3.6 and up:
 * Python support for f-strings
 
 The 20.XX release will focus on apps that were included in the 18.01 release. If possible, we will included apps in the 20.XX release that were not included in the 18.01 release.
+
+## Community Plan
+
+As part of the 20.XX release, a new community plan was created. See the `MAINTAINERS.md` in the global community health file repo for more info: https://github.com/pinax/.github/blob/master/MAINTAINERS.md.
 
 ## pinax-starter-app Updates
 
