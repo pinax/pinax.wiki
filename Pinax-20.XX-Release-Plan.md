@@ -145,6 +145,7 @@ tox.ini
 
 ### Drop and Add Support for Python and Django Versions
 
+See the [Drop and Add Support for Python and Django Versions](https://github.com/pinax/pinax/wiki/Pinax-20.XX-Drop-and-Add-Support-for-Python-and-Django-Versions) file for more information.
   
 ### Update Makefile
 
