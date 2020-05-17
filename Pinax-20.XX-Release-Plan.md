@@ -12,6 +12,7 @@
   * [New Pinax App Repo File Tree](#new-pinax-app-repo-file-tree) 
 * [App Updates- Must Have](#app-updates--must-have)
   * [Drop and Add Support for Python and Django Versions](#drop-and-add-support-for-python-and-django-versions)
+  * [A Note About Tool and Dependency Versions](#a-note-about-tool-and-dependency-versions)
   * [Fix Linting](#fix-linting)
   * [Update Makefile](#update-makefile)
   * [Create or Update CircleCI config.yml](#create-or-update-circleci-configyml) 
@@ -123,7 +124,7 @@ tox.ini
 
 The following is a new, simpler Pinax app root file tree.
 
-`.github/workflows/publish.yml` will be added to auto-publish packages. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
+`.github/workflows/publish.yml` will be added to auto-publish packages. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed due to dropping Python 2.7 support. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
 
 ```
 .circleci/config.yml
@@ -147,6 +148,10 @@ tox.ini
 
 See the [Drop and Add Support for Python and Django Versions](https://github.com/pinax/pinax/wiki/Pinax-20.XX-Drop-and-Add-Support-for-Python-and-Django-Versions) file for more information.
   
+### A Note About Tool and Dependency Versions
+
+Typically, developer tools used to test the code for production quality, such as `flake8`, `flake8-quotes`, and `isort` are updated to their most recent versions. The dependencies that are required to run the code do not need to be updated, unless there is a problem with an included version. For example, pinax-blog has had a problem with `Markdown 3.0.1` in the past (See [PR 123](https://github.com/pinax/pinax-blog/pull/123).
+
 ### Update Makefile
 
 In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel--safe-build`. 
@@ -272,12 +277,6 @@ workflows:
 ### Update tox.ini
 
 <!--
-Command to run
-
-```
-isort --recursive pinax -sp tox.ini
-```
-
 https://github.com/pinax/pinax-project-zero/issues/4
 https://www.flake8rules.com/rules/E265.html
 https://www.flake8rules.com/rules/E266.html
@@ -295,6 +294,12 @@ Note: coverage is pinned as `coverage<5` (also in `Makefile` and CircleCI `confi
 bug (See: https://github.com/nedbat/coveragepy/issues/703).
 
 Also, look for instances of `six` in `known_third_party`. `six` is deprecated now.
+
+Sometimes, after the `tox` config has been changed, or the app has been updated, the imports might need to be resorted. You will know because `tox` will give you a `qa` error telling you this. The command to sort the imports is below. After re-sorting, commit the changes and push them to your branch.
+
+```
+isort --recursive pinax -sp tox.ini
+```
 
 ```ini
 # tox.ini
@@ -384,6 +389,10 @@ give a list of likely dependencies
 The `coverage.py` configs can be consolidated into the `tox.ini` file. The `.coveragerc` file can then be removed, because `coverage.py` can read from the `tox.ini` file (See: https://coverage.readthedocs.io/en/coverage-4.4.2/config.html). Otherwise, we have some duplicate info within `.coveragerc` and `tox.ini` files.
 
 We would need to ensure that the `tox.ini` includes any relevant info that is only in the `.coveragerc` files, specifically, all of the omitted paths. This will primarily involve the `admin.py` path (See `.coveragerc` example below). Note: `branch = true` and `branch = 1` are both Boolean values (See: https://coverage.readthedocs.io/en/v4.5.x/config.html#syntax)
+
+For simplicity sake, every `tox` file contains `admin.py`, even those in apps that do not contain `admin.py`.
+
+Note: the `omit` syntax is slightly different depending on whether it's in the `.coveragerc` or `tox.ini`.
 
 `app` refers to the name of the app
 
@@ -526,7 +535,7 @@ A previous app release had a typo in the email address; fix the typo
     ],
 ```
 
-Not all apps are in ```"Development Status :: 5 - Production/Stable"```; Avoid accidentally changing development status when copying and pasting.
+Not all apps are in `"Development Status :: 5 - Production/Stable"`; Avoid accidentally changing development status when copying and pasting.
 
 ```
     classifiers=[
@@ -544,6 +553,15 @@ Not all apps are in ```"Development Status :: 5 - Production/Stable"```; Avoid a
         "Programming Language :: Python :: 3.8",
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
+```
+
+A few apps contain a "Publish Helper" in the setup.py; this should be removed in favor of a standard approach across all app repos, perhaps the GitHub Action to auto-publish to PyPI.
+
+```bash
+# Publish Helper.
+if sys.argv[-1] == 'publish':
+    os.system('python setup.py sdist bdist_wheel upload')
+    sys.exit()
 ```
 
 ### Update Version Number, Supported Versions Matrix, and Change Log
@@ -710,7 +728,7 @@ https://docs.djangoproject.com/en/3.0/topics/testing/tools/#testcase
 
 #### Test URLs
 
-Apps that do not include URLs need not have a test directory ```urls.py``` file or a ```ROOT_URLCONF="pinax.<app>.tests.urls",``` setting in the ```runtests.py``` file.
+Apps that do not include URLs need not have a test directory `urls.py` file or a `ROOT_URLCONF="pinax.<app>.tests.urls",` setting in the `runtests.py` file.
 
 ### Add Unit Tests
 
