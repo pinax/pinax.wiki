@@ -357,11 +357,7 @@ deps =
   
 ### Update Third-Party Dependencies
 
-<!--
-double check dependency versions and perhaps give list of likely dependencies
--->
-
-Update dependencies to their most recent version, unless otherwise noted.
+Dependencies do not need to be updated, unless there is a problem with an included version.
 
 Note the `[isort]` - `known_third_party` section should contain appropriate app names for every application listed in `setup.py` `install_requires` section. This snippet from `setup.py` is appropriate for the `tox.ini` above:
 
@@ -376,6 +372,12 @@ setup(
     ],
 )
 ```
+
+#### Commonly Included Dependencies
+
+<!--
+give a list of likely dependencies
+-->
 
 ### Remove .coveragerc
 
@@ -486,9 +488,13 @@ coverage.xml
 
 ### Update setup.py
  
+Update version based on SemVer
+
 ```
 VERSION = "0.0"
 ```
+
+Update supported versions matrix
 
 ```
 Supported Django and Python Versions
@@ -502,6 +508,8 @@ Supported Django and Python Versions
 |  3.0            |  *  |  *  |  *  |
 +-----------------+-----+-----+-----+
 ```
+
+A previous app release had a typo in the email address; fix the typo
 
 ```
     author_email="team@pinaxproject.com",
@@ -517,6 +525,8 @@ Supported Django and Python Versions
     tests_require=[
     ],
 ```
+
+Not all apps are in ```"Development Status :: 5 - Production/Stable"```; Avoid accidentally changing development status when copying and pasting.
 
 ```
     classifiers=[
@@ -546,6 +556,7 @@ The version number should be updated in `setup.py`, if not already. This version
 
 ```
 * [Supported Django and Python Versions](#supported-django-and-python-versions)
+
 #### Supported Django and Python Versions
 ```
 
