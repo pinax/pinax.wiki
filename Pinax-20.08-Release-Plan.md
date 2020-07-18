@@ -3,9 +3,12 @@
 * [Looking Ahead](#looking-ahead)
   * [Remove 'python setup.py test'](#remove-python-setuppy-test)
   * [Convert CircleCI to GitHub Actions Continuous Integration](#convert-circleci-to-github-actions-continuous-integration)
-  * [Replace tox with GitHub Actions](#replace-tox-with-github-actions) 
+  * [Replace tox with a GitHub Action](#replace-tox-with-a-github-action) 
+  * [Improve Authors File Automation](#improve-authors-file-automation) 
+  * [Auto-Publish to PyPI with a GitHub Action](#auto-publish-to-pypi-with-github-action) 
   * [SemVer Bots](#semver-bots) 
   * [Documentation Automation](#documentation-automation) 
+  * [Miscellaneous](#miscellaneous) 
   * [Security Policy](#security-policy) 
 
 ## Looking Ahead
@@ -24,7 +27,7 @@ A `.github/workflows/test.yml` file will need to be added to the repo.
 
 `.github/workflows/test.yml` Example
 
-### Replace tox with GitHub Actions
+### Replace tox with a GitHub Action
 
 We will consider replacing CircleCI with GitHub Actions CI.
 
@@ -33,6 +36,24 @@ While it's tempting to go one step further and use GitHub Actions in place of to
 Perhaps it's best to leave tox in place and re-evaluate in the future as GitHub Actions tools and examples mature.
 
 If CircleCI is replaced with GitHub Actions CI, any reference to CircleCI needs to be removed.
+
+### Improve Authors File Automation
+
+In June 2019, I created an issue about automating adding authors to AUTHORS files in each repo (See: https://github.com/pinax/pinax/issues/148).
+
+Mfon created [a script](https://gist.github.com/mfonism/29c03f780175612eb8efde899e15a246) to manually generate a list of authors to add.
+
+Thea Flowers, who spoke at PyCon 2019 about the topic of AUTHORS file automation, recently reminded me of the [AUTHORS file automation script](https://github.com/pypa/pip/blob/2f9b50c097fa5e655cd2978b682fc79ed2e6295f/tools/automation/release/__init__.py#L49-L80) used by pip and I passed the example on to Mfon. 
+
+Mfon used it to improve upon his original AUTHORS file script. This can be used for next release.
+
+The script is currently run manually. Preferably, the script will eventually run automatically.
+
+### Auto-Publish to PyPI with a GitHub Action
+
+PyPI has a GitHub Action that can be used to auto-publish a package to PyPI or PyPI test instance.
+
+This is something that James is on board with.
 
 ### SemVer Bots
 
@@ -46,6 +67,18 @@ Several Probot apps of interest:
 ### Documentation Automation
 
 (See also issue: "[Automatic site building and deployments with mkdocs](https://github.com/pinax/pinax/issues/137)")
+
+### Miscellaneous
+
+It was suggested by a contributors that the following PyPI [classifer](https://pypi.org/classifiers/) be added to the setup.py:
+
+```ONLY 3```
+
+Is this ```tox``` command in Makefile the best choice?
+
+```bash
+tox --parallel--safe-build```
+```
 
 ### Security Policy
 
