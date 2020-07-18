@@ -5,7 +5,7 @@
   * [Convert CircleCI to GitHub Actions Continuous Integration](#convert-circleci-to-github-actions-continuous-integration)
   * [Replace tox with a GitHub Action](#replace-tox-with-a-github-action) 
   * [Improve Authors File Automation](#improve-authors-file-automation) 
-  * [Auto-Publish to PyPI with a GitHub Action](#auto-publish-to-pypi-with-github-action) 
+  * [Auto-Publish to PyPI with a GitHub Action](#auto-publish-to-pypi-with-a-github-action) 
   * [SemVer Bots](#semver-bots) 
   * [Documentation Automation](#documentation-automation) 
   * [Miscellaneous](#miscellaneous) 
