@@ -70,15 +70,17 @@ Several Probot apps of interest:
 
 ### Miscellaneous
 
-It was suggested by a contributors that the following PyPI [classifer](https://pypi.org/classifiers/) be added to the setup.py:
+It was suggested by a contributors that the following PyPI [classifer](https://pypi.org/classifiers/) be added to each setup.py (See example: https://github.com/pinax/pinax-notifications/blob/master/setup.py#L90)
 
-```ONLY 3```
+```'Programming Language :: Python :: 3 :: Only',```
 
 Is this ```tox``` command in Makefile the best choice?
 
 ```bash
 tox --parallel--safe-build```
 ```
+
+Check for ```six``` in Django User Accounts ```tox``` file and other tox files of other projects.
 
 ### Security Policy
 
