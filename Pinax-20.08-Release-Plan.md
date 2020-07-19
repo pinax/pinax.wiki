@@ -1,40 +1,57 @@
 ## Table of Contents
 
 * [Looking Ahead](#looking-ahead)
-  * [Remove 'python setup.py test'](#remove-python-setuppy-test)
+* [Improve Authors File Automation](#improve-authors-file-automation) 
+* [Add Support for Black](#add-support-for-black) 
+* [GitHub Actions- Auto-Publish to PyPI](#github-actions-auto-publish-to-pypi)
+* [GitHub Actions- Test Matrix and CI](#github-actions-test-matrix-and-ci)
   * [Convert CircleCI to GitHub Actions Continuous Integration](#convert-circleci-to-github-actions-continuous-integration)
   * [Replace tox with a GitHub Action](#replace-tox-with-a-github-action) 
-  * [Improve Authors File Automation](#improve-authors-file-automation) 
-  * [Auto-Publish to PyPI with a GitHub Action](#auto-publish-to-pypi-with-a-github-action) 
-  * [SemVer Bots](#semver-bots) 
-  * [Documentation Automation](#documentation-automation) 
-  * [Miscellaneous](#miscellaneous) 
-  * [Security Policy](#security-policy) 
+* [Remove 'python setup.py test'](#remove-python-setuppy-test)
+* [Documentation Automation](#documentation-automation) 
+* [SemVer Bots](#semver-bots) 
+* [Miscellaneous](#miscellaneous) 
+* [Security Policy](#security-policy) 
 
 ## Looking Ahead
 
-### Changes That Didn't Make It Into Pinax Release 20.XX
+Many of the following are changes that didn't make it into Pinax Release 20.XX. I plan to do a small, follow up release in August 2020 to implement some of the stragglers. 
 
-* Add PyPI GitHub Action to automate package publishing
-* Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
+## Improve Authors File Automation
 
-### Add PyPI GitHub Action to Automate Package Publishing
+In June 2019, I created an issue about automating adding authors to AUTHORS files in each repo (See: https://github.com/pinax/pinax/issues/148).
+
+Mfon created [a script](https://gist.github.com/mfonism/29c03f780175612eb8efde899e15a246) to manually generate a list of authors to add.
+
+Thea Flowers, who spoke at PyCon 2019 about the topic of AUTHORS file automation, recently reminded me of the [AUTHORS file automation script](https://github.com/pypa/pip/blob/2f9b50c097fa5e655cd2978b682fc79ed2e6295f/tools/automation/release/__init__.py#L49-L80) used by pip and I passed the example on to Mfon. 
+
+Mfon used it to improve upon his original AUTHORS file script. This can be used for next release.
+
+The script is currently run manually. Preferably, the script will eventually run automatically.
+
+## Add Support for Black
+
+Pending stable release ([Django Technical Board has adopted [Black](https://github.com/python/black) as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
+
+## GitHub Actions- Auto-Publish to PyPI
 
 <!--
-give example, including pushing to PyPI test instance
+Give example of publishing to regular PyPI and PyPI test instance
+
+`.github/workflows/publish.yml` Example
 -->
 
-Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
+PyPI has a GitHub Action that can be used to auto-publish a package to PyPI or PyPI test instance.
 
-The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
+James is on board with adding the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app included in the release. 
+
+The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo, or possibly as an organization-wide secret. 
 
 The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
 
 (After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
 
-`.github/workflows/publish.yml` Example
-
-#### New Pinax App Repo File Tree
+### New Pinax App Repo File Tree
 
 `.github/workflows/publish.yml` will be added to auto-publish packages. 
 
@@ -54,7 +71,7 @@ setup.py
 tox.ini
 ```
 
-#### Publish Helper
+### Publish Helper
 
 A few apps contain a "Publish Helper" in the setup.py; this should be removed in favor of a standard approach across all app repos, perhaps the GitHub Action to auto-publish to PyPI.
 
@@ -65,9 +82,7 @@ if sys.argv[-1] == 'publish':
     sys.exit()
 ```
 
-### Remove 'python setup.py test'
-
-'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
+## GitHub Actions- Test Matrix and CI
 
 ### Convert CircleCI to GitHub Actions Continuous Integration
 
@@ -89,25 +104,15 @@ Perhaps it's best to leave tox in place and re-evaluate in the future as GitHub 
 
 If CircleCI is replaced with GitHub Actions CI, any reference to CircleCI needs to be removed.
 
-### Improve Authors File Automation
+## Remove 'python setup.py test'
 
-In June 2019, I created an issue about automating adding authors to AUTHORS files in each repo (See: https://github.com/pinax/pinax/issues/148).
+'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
 
-Mfon created [a script](https://gist.github.com/mfonism/29c03f780175612eb8efde899e15a246) to manually generate a list of authors to add.
+## Documentation Automation
 
-Thea Flowers, who spoke at PyCon 2019 about the topic of AUTHORS file automation, recently reminded me of the [AUTHORS file automation script](https://github.com/pypa/pip/blob/2f9b50c097fa5e655cd2978b682fc79ed2e6295f/tools/automation/release/__init__.py#L49-L80) used by pip and I passed the example on to Mfon. 
+(See also issue: "[Automatic site building and deployments with mkdocs](https://github.com/pinax/pinax/issues/137)")
 
-Mfon used it to improve upon his original AUTHORS file script. This can be used for next release.
-
-The script is currently run manually. Preferably, the script will eventually run automatically.
-
-### Auto-Publish to PyPI with a GitHub Action
-
-PyPI has a GitHub Action that can be used to auto-publish a package to PyPI or PyPI test instance.
-
-This is something that James is on board with.
-
-### SemVer Bots
+## SemVer Bots
 
 Several [Probot](https://probot.github.io/) apps based on the Semantic Versioning specification can be used together to automate the release process. Unfortunately, this suite of apps was written specifically for node.js, but the possibility of creating a Python version has been brought up in a [Probot issue](https://github.com/semantic-release/git/issues/172#issuecomment-557203217).
 
@@ -116,11 +121,7 @@ Several Probot apps of interest:
 * [Semantic Release](https://github.com/semantic-release/semantic-release)
 * [Release Drafter](https://probot.github.io/apps/release-drafter/)
 
-### Documentation Automation
-
-(See also issue: "[Automatic site building and deployments with mkdocs](https://github.com/pinax/pinax/issues/137)")
-
-### Miscellaneous
+## Miscellaneous
 
 It was suggested by a contributors that the following PyPI [classifer](https://pypi.org/classifiers/) be added to each setup.py (See example: https://github.com/pinax/pinax-notifications/blob/master/setup.py#L90)
 
@@ -134,7 +135,7 @@ tox --parallel--safe-build```
 
 Check for ```six``` in Django User Accounts ```tox``` file and other tox files of other projects.
 
-### Security Policy
+## Security Policy
 
 Pinax does not have a dedicated security plan.
 
