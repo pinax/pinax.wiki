@@ -27,7 +27,6 @@
   * [Update README.md](#update-readmemd) 
   * [Update Standard License](#update-standard-license)
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
-  * [Add PyPI GitHub Action to Automate Package Publishing](#add-pypi-github-action-to-automate-package-publishing)
   * [Automate Adding Authors to AUTHORS File](#automate-adding-authors-to-authors-file) 
 * [App Updates- Nice to Have](#app-updates--nice-to-have)
   * [Update Templates](#update-templates)
@@ -44,13 +43,13 @@
 
 ## High Level Release Process
 
-For info about our high level release process, read the [App Release Process](https://github.com/pinax/pinax/wiki/App-Release-Process) page in the [Pinax Wiki](https://github.com/pinax/pinax/wiki/).
+For info about our high level release process, read the [RELEASE.md](https://github.com/pinax/.github/blob/master/RELEASE.md) file in the [Pinax Default Community Health File Repo](https://github.com/pinax/.github/).
 
 ## Release Overviews
 
 ### Pinax 18.01 Release Overview
 
-The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included. Most updates are explained in [Converting to CircleCi and Codecov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
+The Pinax 18.01 release was completed in the spring of 2018. Around 28 Pinax apps were included. Most updates are explained in [Converting to CircleCI and Codecov](https://github.com/pinax/pinax/wiki/Pinax-18.01--Converting-to-CircleCi-and-Codecov) and [Upgrading app for Django v2.0](https://github.com/pinax/pinax/wiki/Pinax-18.01--Upgrading-app-for-Django-v2.0)
 
 Updates completed in the 18.01 release:
 * Dropped support for Django 1.8, 1.9, 1.10 and Python 3.3
@@ -69,9 +68,7 @@ High level-updates proposed for the 20.XX release:
 * Drop support for Python 2.7 (Official support ended in January 2020)
 * Drop support for Python 3.5, in order to take advantage of new features/tools available for Python 3.6 (Official support also ends in 2020)
 * Continue/add support for Django 2.2, 3.0, and Python 3.6, 3.7, and 3.8
-* Add PyPI GitHub Action to automate package publishing
 * Create organization-level, default, community health file repo and add existing and new community health files
-* Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
 New features and tools available as of Python 3.6 and up:
 * Option to use Black
@@ -124,11 +121,10 @@ tox.ini
 
 The following is a new, simpler Pinax app root file tree.
 
-`.github/workflows/publish.yml` will be added to auto-publish packages. `.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed due to dropping Python 2.7 support. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
+`.coveragerc` can be removed because the content can be read from the `tox` file. `setup.cfg` will no longer be needed due to dropping Python 2.7 support. `CONTRIBUTING.md` will be moved to an organization-level, default community health file repo.
 
 ```
 .circleci/config.yml
-.github/workflows/publish.yml
 pinax/
 .gitignore
 AUTHORS
@@ -756,22 +752,6 @@ Copyright (c) 2012-present James Tauber and contributors under the [MIT license]
 ### Remove CONTRIBUTING.md
 
 `CONTRIBUTING.md` will be deleted from individual repos. 
-
-### Add PyPI GitHub Action to Automate Package Publishing
-
-<!--
-give example, including pushing to PyPI test instance
--->
-
-Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
-
-The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
-
-The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
-
-(After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
-
-`.github/workflows/publish.yml` Example
 
 ### Automate Adding Authors to AUTHORS File
 
