@@ -13,6 +13,58 @@
 
 ## Looking Ahead
 
+### Changes That Didn't Make It Into Pinax Release 20.XX
+
+* Add PyPI GitHub Action to automate package publishing
+* Add support for [Black](https://github.com/python/black), pending stable release ([Django Technical Board has adopted Black as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
+
+### Add PyPI GitHub Action to Automate Package Publishing
+
+<!--
+give example, including pushing to PyPI test instance
+-->
+
+Add the official [PyPI Publish GitHub Action](https://github.com/marketplace/actions/pypi-publish) to every Pinax app repo. 
+
+The PyPI username and password or an API token for each app can be stored as encrypted variables in the secrets section of the repo. 
+
+The workflow can also be setup to publish first to the test instance of PyPI, [TestPyPI](https://packaging.python.org/guides/using-testpypi/).
+
+(After implementation, this issue can be closed: "[Auto-publish packages using CircleCI](https://github.com/pinax/pinax/issues/147)")
+
+`.github/workflows/publish.yml` Example
+
+#### New Pinax App Repo File Tree
+
+`.github/workflows/publish.yml` will be added to auto-publish packages. 
+
+```
+.circleci/config.yml
+.github/workflows/publish.yml
+pinax/
+.gitignore
+AUTHORS
+LICENSE
+Makefile
+MANIFEST.in
+README.md
+makemigrations.py
+runtests.py
+setup.py
+tox.ini
+```
+
+#### Publish Helper
+
+A few apps contain a "Publish Helper" in the setup.py; this should be removed in favor of a standard approach across all app repos, perhaps the GitHub Action to auto-publish to PyPI.
+
+```bash
+# Publish Helper.
+if sys.argv[-1] == 'publish':
+    os.system('python setup.py sdist bdist_wheel upload')
+    sys.exit()
+```
+
 ### Remove 'python setup.py test'
 
 'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
