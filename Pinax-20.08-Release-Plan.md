@@ -155,6 +155,10 @@ Check for ```six``` in Django User Accounts ```tox``` file and other tox files o
 
 * In Change Log, link to PR
 
+### History
+
+Move any history information into dedication History section.
+
 ## Security Policy
 
 Pinax does not have a dedicated security plan.
