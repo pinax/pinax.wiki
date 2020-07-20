@@ -757,6 +757,18 @@ Copyright (c) 2012-present James Tauber and contributors under the [MIT license]
 
 (See script and follow up post by @mfonism in issue "[Standardize AUTHORS Files and Automate Adding Authors](https://github.com/pinax/pinax/issues/148#issuecomment-552082355)")
 
+Windows OS ```repo_path``` example:
+
+```bash
+repo_path = r"C:/Users/Mfonism/Codeville/OSSDjango/Pinax/pinax-likes"
+```
+
+Mac OS ```repo_path``` example:
+
+```bash
+repo_path = r"/Users/katherinemichel/pinax-forums"
+```
+
 ## App Updates- Nice to Have
 
 ### Update Templates
