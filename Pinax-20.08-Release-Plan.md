@@ -33,6 +33,8 @@ The script is currently run manually. Preferably, the script will eventually run
 
 Pending stable release ([Django Technical Board has adopted [Black](https://github.com/python/black) as Django's official formatter](https://twitter.com/andrewgodwin/status/1127027840296177666))
 
+(See: https://github.com/pinax/pinax/issues/146)
+
 ## GitHub Actions- Auto-Publish to PyPI
 
 <!--
@@ -123,9 +125,13 @@ Several Probot apps of interest:
 
 ## Miscellaneous
 
+### PyPI Classifer
+
 It was suggested by a contributors that the following PyPI [classifer](https://pypi.org/classifiers/) be added to each setup.py (See example: https://github.com/pinax/pinax-notifications/blob/master/setup.py#L90)
 
 ```'Programming Language :: Python :: 3 :: Only',```
+
+### tox Command
 
 Is this ```tox``` command in Makefile the best choice?
 
@@ -133,7 +139,13 @@ Is this ```tox``` command in Makefile the best choice?
 tox --parallel--safe-build```
 ```
 
+### Remove References to six
+
 Check for ```six``` in Django User Accounts ```tox``` file and other tox files of other projects.
+
+### Possible New Best Practices
+
+* In Change Log, link to PR
 
 ## Security Policy
 
