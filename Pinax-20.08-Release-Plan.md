@@ -143,7 +143,11 @@ Is this ```tox``` command in Makefile the best choice?
 tox --parallel--safe-build```
 ```
 
-### Remove References to six
+### Third Party Import Sorting
+
+Double check that ```tox``` third-party import sorting is correct and does not include unnecessary info.
+
+#### Remove References to six
 
 Check for ```six``` in Django User Accounts ```tox``` file and other tox files of other projects.
 
