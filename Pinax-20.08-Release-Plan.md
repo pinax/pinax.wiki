@@ -127,7 +127,7 @@ Several Probot apps of interest:
 
 ### Double Check Dependencies
 
-Double check dependency versions in ```tox``` file and setup.py. I'm not sure that these were all consistent in the 20.XX release.
+Double check dependency versions in ```tox``` file and setup.py. I'm not sure that these were all consistent in the 20.XX release. Also, check dependency wording and versions in README.mds. Should these entries have dependency versions or not?
 
 ### PyPI Classifer
 
