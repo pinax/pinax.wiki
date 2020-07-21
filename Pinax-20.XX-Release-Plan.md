@@ -220,7 +220,7 @@ __version__ = pkg_resources.get_distribution("pinax-<app>").version
 
 ### A Note About Tool and Dependency Versions
 
-Typically, developer tools used to test the code for production quality, such as `flake8`, `flake8-quotes`, and `isort` are updated to their most recent versions. The dependencies that are required to run the code do not need to be updated, unless there is a problem with an included version. For example, pinax-blog has had a problem with `Markdown 3.0.1` in the past (See [PR 123](https://github.com/pinax/pinax-blog/pull/123).
+Typically, developer tools used to test the code for production quality, such as `flake8`, `flake8-quotes`, and `isort` are updated to their most recent versions. The dependencies that are required to run the code do not need to be updated, unless there is a problem with an included version. For example, pinax-blog has had a problem with `Markdown 3.0.1` in the past (See [PR 123](https://github.com/pinax/pinax-blog/pull/123)).
 
 ### Update Makefile
 
