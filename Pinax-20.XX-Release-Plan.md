@@ -224,7 +224,7 @@ Typically, developer tools used to test the code for production quality, such as
 
 ### Update Makefile
 
-In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel--safe-build`. 
+In `Makefile` and elsewhere, change references of `detox` to `tox` and `tox --parallel--safe-build`. `detox` was merged into `tox`. (See: https://github.com/pinax/pinax/issues/143)
 
 In the apps included in the most recent release, references to docs, documentation, and Sphinx should be gone, due to docs having been moved to `README.md`s. Docs no longer need to be generated via `Makefile`. This update might not have been made yet in deprecated apps.
 
