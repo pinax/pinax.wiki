@@ -16,7 +16,7 @@
 
 ## Looking Ahead
 
-Many of the following are changes that didn't make it into Pinax Release 20.XX. I plan to do a small, follow up release in August 2020 to implement some of the stragglers. 
+Many of the following are changes that didn't make it into Pinax Release 20.XX. I plan to do a small, follow up release in April 2021 to implement some of the stragglers. 
 
 ## Pinax Roadmap
 
