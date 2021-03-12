@@ -1,6 +1,7 @@
 ## Table of Contents
 
 * [Looking Ahead](#looking-ahead)
+* [Pinax Roadmap](#pinax-roadmap)
 * [Improve Authors File Automation](#improve-authors-file-automation) 
 * [Add Support for Black](#add-support-for-black) 
 * [GitHub Actions- Auto-Publish to PyPI](#github-actions-auto-publish-to-pypi)
@@ -16,6 +17,10 @@
 ## Looking Ahead
 
 Many of the following are changes that didn't make it into Pinax Release 20.XX. I plan to do a small, follow up release in August 2020 to implement some of the stragglers. 
+
+## Pinax Roadmap
+
+* [Pinax Roadmap](https://github.com/pinax/pinax/projects/1)
 
 ## Improve Authors File Automation
 
