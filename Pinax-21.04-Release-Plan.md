@@ -8,13 +8,14 @@
 * [pinax-cli Updates](#pinax-cli-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
 * [App Updates- Must Have](#app-updates--must-have)
+<!--
   * [Drop and Add Support for Python and Django Versions](#drop-and-add-support-for-python-and-django-versions)
   * [A Note About Tool and Dependency Versions](#a-note-about-tool-and-dependency-versions)
+-->
   * [Update Makefile](#update-makefile)
   * [Create or Update CircleCI config.yml](#create-or-update-circleci-configyml) 
   * [Update tox.ini](#update-toxini) 
   * [Update Third-Party Dependencies](#update-third-party-dependencies)
-  * [Update .gitignore](#update-gitignore)
   * [Update setup.py](#update-setuppy)
   * [Update Version in setup.py and Change Log](#update-version-in-setuppy-and-change-log)
   * [Update README.md](#update-readmemd) 
@@ -31,14 +32,21 @@
   * [Update Templates](#update-templates)
   * [SemVer Bots](#semver-bots) 
   * [Documentation Automation](#documentation-automation) 
-  * [Security Policy](#security-policy) 
 * [From Last Release](#from-last-release)
+  * [Update .gitignore](#update-gitignore)
   * [Remove .coveragerc](#remove-coveragerc)
   * [Remove setup.cfg](#remove-setupcfg)
   * [Update MANIFEST.in](#update-manifestin) 
   * [Update Standard License](#update-standard-license)
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
 * [Miscellaneous](#miscellaneous) 
+  * [Double Check Dependencies](#double-check-dependencies) 
+  * [PyPI Classifer](#pypi-classifer) 
+  * [tox Command](#tox-command) 
+  * [Third Party Import Sorting](#third-party-import-sorting 
+  * [Remove References to six](#remove-references-to-six) 
+  * [Possible New Best Practices](#possible-new-best-practices) 
+  * [History](#history) 
 * [Reference](#reference) 
 
 ## Looking Ahead
@@ -83,9 +91,11 @@ tox.ini
 
 ## App Updates- Must Have
 
+<!--
 ### Drop and Add Support for Python and Django Versions
 
 ### A Note About Tool and Dependency Versions
+-->
 
 ### Update Makefile
 
@@ -280,14 +290,12 @@ commands =
     flake8 pinax
     isort --recursive --check-only --diff pinax -sp tox.ini
 deps =
-    flake8 == 3.7.9
-    flake8-quotes == 2.1.1
-    isort == 4.3.21
+    flake8 == 3.9.0
+    flake8-quotes == 3.2.0
+    isort == 5.8.0
 ```
 
 ### Update Third-Party Dependencies
-
-### Update .gitignore
 
 ### Update setup.py
 
@@ -339,19 +347,6 @@ Give example of publishing to regular PyPI and PyPI test instance
 `.github/workflows/publish.yml` Example
 -->
 
-<!--
-### Publish Helper
-
-A few apps contain a "Publish Helper" in the setup.py; this should be removed in favor of a standard approach across all app repos, perhaps the GitHub Action to auto-publish to PyPI.
-
-```bash
-# Publish Helper.
-if sys.argv[-1] == 'publish':
-    os.system('python setup.py sdist bdist_wheel upload')
-    sys.exit()
-```
--->
-
 ### GitHub Actions- Test Matrix and CI
 
 #### Convert CircleCI to GitHub Actions Continuous Integration
@@ -391,19 +386,9 @@ Several Probot apps of interest:
 
 (See also issue: "[Automatic site building and deployments with mkdocs](https://github.com/pinax/pinax/issues/137)")
 
-### Security Policy
-
-Pinax does not have a dedicated security plan.
-
-Although it's rare to have a Pinax security issue brought up, it's an important aspect of maintenance. 
-
-A security policy can be added to an organizational-level, default, community health files repo as a file named `SECURITY.md`. 
-
-Although more detailed than what would be needed for Pinax, check out [Django's security policy](https://docs.djangoproject.com/en/dev/internals/security/) for an example of a thorough, large-scale policy.
-
-(For more info, see: "[Adding a security policy to your repo](https://help.github.com/en/github/managing-security-vulnerabilities/adding-a-security-policy-to-your-repository)")
-
 ## From Last Release
+
+### Update .gitignore
 
 ### Remove .coveragerc
 
@@ -439,16 +424,28 @@ tox --parallel--safe-build```
 
 Double check that ```tox``` third-party import sorting is correct and does not include unnecessary info.
 
-#### Remove References to six
+### Remove References to six
 
 Check for ```six``` in Django User Accounts ```tox``` file and other tox files of other projects.
 
-#### Possible New Best Practices
+### Possible New Best Practices
 
 * In Change Log, link to PR
 
-#### History
+### History
 
 Move any history information into dedication History section.
+
+### Security Policy
+
+Pinax does not have a dedicated security plan.
+
+Although it's rare to have a Pinax security issue brought up, it's an important aspect of maintenance. 
+
+A security policy can be added to an organizational-level, default, community health files repo as a file named `SECURITY.md`. 
+
+Although more detailed than what would be needed for Pinax, check out [Django's security policy](https://docs.djangoproject.com/en/dev/internals/security/) for an example of a thorough, large-scale policy.
+
+(For more info, see: "[Adding a security policy to your repo](https://help.github.com/en/github/managing-security-vulnerabilities/adding-a-security-policy-to-your-repository)")
 
 ## Reference
