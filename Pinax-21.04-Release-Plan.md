@@ -3,9 +3,6 @@
 * [Looking Ahead](#looking-ahead)
 * [Pinax Roadmap](#pinax-roadmap)
 * [Pinax 21.04 Release Overview](#pinax-2104-release-overview)
-* [Community Plan Updates](#community-plan-updates)
-* [pinax-starter-app Updates](#pinax-starter-app-updates) 
-* [pinax-cli Updates](#pinax-cli-updates) 
 * [App Repo File Tree](#app-repo-file-tree)
 * [App Updates- Must Have](#app-updates--must-have)
 <!--
@@ -20,6 +17,9 @@
   * [Update Version in setup.py and Change Log](#update-version-in-setuppy-and-change-log)
   * [Update README.md](#update-readmemd) 
   * [Remove 'python setup.py test'](#remove-python-setuppy-test)
+* [Pinax Starter App, Pinax CLI, and Pinax Starter Projects](#pinax-starter-app-pinax-cli-and-pinax-starter-projects)
+  * [pinax-starter-app Updates](#pinax-starter-app-updates) 
+  * [pinax-cli Updates](#pinax-cli-updates) 
   * [Drop Django 2.0 Support in Pinax Starter Projects](#dropping-django-20-support-in-pinax-starter-projects)
 * [Automation](#automation)
   * [Add Support for Black](#add-support-for-black) 
@@ -40,6 +40,7 @@
   * [Update Standard License](#update-standard-license)
   * [Remove CONTRIBUTING.md](#remove-contributingmd)
 * [Miscellaneous](#miscellaneous) 
+  * [Community Plan Updates](#community-plan-updates)
   * [Double Check Dependencies](#double-check-dependencies) 
   * [PyPI Classifer](#pypi-classifer) 
   * [tox Command](#tox-command) 
@@ -62,12 +63,6 @@ Many of the following are changes that didn't make it into Pinax Release 20.XX. 
 * Drop support for Django 3.0 (Official support ends in April 2021)
 * Continue support for Django 2.2, and Python 3.6, 3.7, and 3.8
 * Add support for Django 3.1 and 3.2, and Python 3.9
-
-## Community Plan Updates
-
-## pinax-starter-app Updates
-
-## pinax-cli Updates
 
 ## App Repo File Tree
 
@@ -307,6 +302,12 @@ deps =
 
 'python setup.py test' will become deprecated. See: https://github.com/pypa/setuptools/issues/1684
 
+## Pinax Starter App, Pinax CLI, and Pinax Starter Projects
+
+### pinax-starter-app Updates
+
+### pinax-cli Updates
+
 ### Drop Django 2.0 Support in Pinax Starter Projects
 
 ## Automation
@@ -401,6 +402,8 @@ Several Probot apps of interest:
 ### Remove CONTRIBUTING.md
 
 ## Miscellaneous 
+
+### Community Plan Updates
 
 ### Double Check Dependencies
 
