@@ -2,10 +2,7 @@
 
 * [Looking Ahead](#looking-ahead)
 * [Pinax Roadmap](#pinax-roadmap)
-* [High Level Release Process](#high-level-release-process)
-* [Release Overviews](#release-overviews)
-  * [Pinax 20.XX Release Overview](#pinax-20xx-release-overview)
-  * [Pinax 21.04 Release Overview](#pinax-2104-release-overview)
+* [Pinax 21.04 Release Overview](#pinax-2104-release-overview)
 * [Community Plan Updates](#community-plan-updates)
 * [pinax-starter-app Updates](#pinax-starter-app-updates) 
 * [pinax-cli Updates](#pinax-cli-updates) 
@@ -52,13 +49,11 @@ Many of the following are changes that didn't make it into Pinax Release 20.XX. 
 
 * [Pinax Roadmap](https://github.com/pinax/pinax/projects/1)
 
-## High Level Release Process
+## Pinax 21.04 Release Overview
 
-## Release Overviews
-
-### Pinax 20.XX Release Overview
-
-### Pinax 21.04 Release Overview
+* Drop support for Django 3.0 (Official support ends in April 2021)
+* Continue support for Django 2.2, and Python 3.6, 3.7, and 3.8
+* Add support for Django 3.1 and 3.2, and Python 3.9
 
 ## Community Plan Updates
 
@@ -96,7 +91,199 @@ tox.ini
 
 ### Create or Update CircleCI config.yml
 
+```yml
+version: 2.1
+
+common: &common
+  working_directory: ~/repo
+  steps:
+    - checkout
+    - restore_cache:
+        keys:
+          - v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+          - v2-deps-
+    - run:
+        name: install dependencies
+        command: pip install --user tox codecov "coverage<5"
+    - run:
+        name: run tox
+        command: ~/.local/bin/tox
+    - run:
+        name: upload coverage report
+        command: |
+           if [[ "$UPLOAD_COVERAGE" != 0 ]]; then
+               PATH=$HOME/.local/bin:$PATH
+               coverage xml
+               ~/.local/bin/codecov --required -X search gcov pycov -f coverage.xml --flags $CIRCLE_JOB
+           fi
+    - save_cache:
+        paths:
+          - .tox
+          - ~/.cache/pip
+          - ~/.local
+          - ./eggs
+        key: v2-deps-{{ .Environment.CIRCLE_JOB }}-{{ checksum "setup.py" }}-{{ checksum "tox.ini" }}
+
+jobs:
+  lint:
+    <<: *common
+    docker:
+      - image: circleci/python:3.9
+        environment:
+          - TOXENV=checkqa
+          - UPLOAD_COVERAGE=0
+  py36dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj22
+  py36dj31:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj31
+  py36dj32:
+    <<: *common
+    docker:
+      - image: circleci/python:3.6
+        environment:
+          TOXENV=py36-dj32
+  py37dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj22
+  py37dj31:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj31
+  py37dj32:
+    <<: *common
+    docker:
+      - image: circleci/python:3.7
+        environment:
+          TOXENV=py37-dj32
+  py38dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          TOXENV=py38-dj22
+  py38dj31:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          TOXENV=py38-dj31
+  py38dj32:
+    <<: *common
+    docker:
+      - image: circleci/python:3.8
+        environment:
+          TOXENV=py38-dj32
+  py39dj22:
+    <<: *common
+    docker:
+      - image: circleci/python:3.9
+        environment:
+          TOXENV=py39-dj22
+  py39dj31:
+    <<: *common
+    docker:
+      - image: circleci/python:3.9
+        environment:
+          TOXENV=py39-dj31
+  py39dj32:
+    <<: *common
+    docker:
+      - image: circleci/python:3.9
+        environment:
+          TOXENV=py39-dj32
+workflows:
+  version: 2
+  test:
+    jobs:
+      - lint
+      - py36dj22
+      - py36dj31
+      - py36dj32
+      - py37dj22
+      - py37dj31
+      - py37dj32
+      - py38dj22
+      - py38dj31
+      - py38dj32
+      - py39dj22
+      - py39dj31
+      - py39dj32
+```
+
 ### Update tox.ini
+
+```ini
+# tox.ini
+
+[flake8]
+ignore = E265,E501,W504
+max-line-length = 100
+max-complexity = 10
+exclude = **/*/migrations/*
+inline-quotes = double
+
+[isort]
+multi_line_output=3
+known_django=django
+known_third_party=account,appconf,pinax
+sections=FUTURE,STDLIB,DJANGO,THIRDPARTY,FIRSTPARTY,LOCALFOLDER
+include_trailing_comma=True
+skip_glob=**/*/migrations/*
+
+[coverage:run]
+source = pinax
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*,**/*/admin.py
+branch = true
+data_file = .coverage
+
+[coverage:report]
+omit = **/*/conf.py,**/*/tests/*,**/*/migrations/*,**/*/admin.py
+exclude_lines =
+    coverage: omit
+show_missing = True
+
+[tox]
+envlist =
+    checkqa,
+    py{36,37,38,39}-dj{22,31,32}
+   
+[testenv]
+passenv = CI CIRCLECI CIRCLE_*
+deps =
+    coverage<5
+    codecov
+    dj22: Django>=2.2,<3.0
+    dj31: Django>=3.1,<3.2
+    dj32: Django>=3.2,<3.3
+    master: https://github.com/django/django/tarball/master
+
+usedevelop = True
+commands =
+    coverage run setup.py test
+    coverage report -m --skip-covered
+
+[testenv:checkqa]
+commands =
+    flake8 pinax
+    isort --recursive --check-only --diff pinax -sp tox.ini
+deps =
+    flake8 == 3.7.9
+    flake8-quotes == 2.1.1
+    isort == 4.3.21
+```
 
 ### Update Third-Party Dependencies
 
