@@ -44,7 +44,7 @@
   * [Double Check Dependencies](#double-check-dependencies) 
   * [PyPI Classifer](#pypi-classifer) 
   * [tox Command](#tox-command) 
-  * [Third Party Import Sorting](#third-party-import-sorting 
+  * [Third Party Import Sorting](#third-party-import-sorting)
   * [Remove References to six](#remove-references-to-six) 
   * [Possible New Best Practices](#possible-new-best-practices) 
   * [History](#history) 
