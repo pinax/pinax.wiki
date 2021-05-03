@@ -2,7 +2,7 @@
 
 * [Looking Ahead](#looking-ahead)
 * [Pinax Roadmap](#pinax-roadmap)
-* [Pinax 21.04 Release Overview](#pinax-2104-release-overview)
+* [Pinax 21.05 Release Overview](#pinax-2105-release-overview)
 * [App Repo File Tree](#app-repo-file-tree)
 * [App Updates- Must Have](#app-updates--must-have)
 <!--
@@ -58,7 +58,7 @@ Many of the following are changes that didn't make it into Pinax Release 20.XX. 
 
 * [Pinax Roadmap](https://github.com/pinax/pinax/projects/1)
 
-## Pinax 21.04 Release Overview
+## Pinax 21.05 Release Overview
 
 * Drop support for Django 3.0 (Official support ends in April 2021)
 * Continue support for Django 2.2, and Python 3.6, 3.7, and 3.8
