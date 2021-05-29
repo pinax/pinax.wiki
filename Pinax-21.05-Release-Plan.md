@@ -309,6 +309,8 @@ Supported Django and Python Versions
 +-----------------+-----+-----+-----+-----+
 ```
 
+Note: ``Development Status` is not always ``Production/Stable``
+
 ```
     classifiers=[
         "Development Status :: 5 - Production/Stable",
