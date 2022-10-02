@@ -55,8 +55,9 @@ If Black were run afterward, it would add the space.
 
 isort 5.0.0 is the first major release of isort in 5 years and introduces some breaking changes. 
 
-[isort error codes reference](https://pycqa.github.io/isort/docs/warning_and_error_codes/W0500.html)
-[isort 5.0.0 upgrade guide](https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html)
+[isort W0500 Warning Codes Guide](https://pycqa.github.io/isort/docs/warning_and_error_codes/W0500.html)
+[isort 5.0.0 Upgrade Guide](https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html)
+[isort Options Guide](https://pycqa.github.io/isort/docs/configuration/options.html)
 
 The isort CLI `--recursive` flag can be removed, because isort now traverses directories by default.
 
@@ -456,6 +457,8 @@ Example error message after trying to run Python 3.7 and Django 4.0 together:
 ```
 ERROR:   py37-dj40: could not install deps [coverage, codecov, Django>=4.0,<4.1]; v = InvocationError('/Users/katherinemichel/pinax-messages/.tox/py37-dj40/bin/python -m pip install coverage codecov Django>=4.0,<4.1 (see /Users/katherinemichel/pinax-messages/.tox/py37-dj40/log/py37-dj40-1.log)', 1)
 ```
+
+See [Customizing type of auto-created primary keys](https://docs.djangoproject.com/en/3.2/releases/3.2/#customizing-type-of-auto-created-primary-keys) Django 3.2 release notes
 
 ```
 WARNINGS:
