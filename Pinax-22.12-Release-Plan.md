@@ -55,9 +55,9 @@ If Black were run afterward, it would add the space.
 
 isort 5.0.0 is the first major release of isort in 5 years and introduces some breaking changes. 
 
-[isort W0500 Warning Codes Guide](https://pycqa.github.io/isort/docs/warning_and_error_codes/W0500.html)
-[isort 5.0.0 Upgrade Guide](https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html)
-[isort Options Guide](https://pycqa.github.io/isort/docs/configuration/options.html)
+* [isort W0500 Warning Codes Guide](https://pycqa.github.io/isort/docs/warning_and_error_codes/W0500.html)
+* [isort 5.0.0 Upgrade Guide](https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html)
+* [isort Options Guide](https://pycqa.github.io/isort/docs/configuration/options.html)
 
 The isort CLI `--recursive` flag can be removed, because isort now traverses directories by default.
 
