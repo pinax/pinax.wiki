@@ -40,16 +40,51 @@ ERROR: InvocationError for command '/Users/katherinemichel/pinax-messages/.tox/c
 This
 
 ```
-    module, attr = path[:i], path[i + 1 :]
+module, attr = path[:i], path[i + 1 :]
 ```
 
 Versus this:
 
 ```
-    module, attr = path[:i], path[i + 1:]
+module, attr = path[:i], path[i + 1:]
 ```
 
 If Black were run afterward, it would add the space. 
+
+### isort Update
+
+isort 5.0.0 is the first major release of isort in 5 years and introduces some breaking changes. 
+
+[isort error codes reference](https://pycqa.github.io/isort/docs/warning_and_error_codes/W0500.html)
+[isort 5.0.0 upgrade guide](https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html)
+
+The isort CLI `--recursive` flag can be removed, because isort now traverses directories by default.
+
+```
+/Users/katherinemichel/pinax-messages/.tox/checkqa/lib/python3.8/site-packages/isort/main.py:1261: UserWarning: W0501: The following deprecated CLI flags were used and ignored: --recursive!
+  warn(
+```
+
+The isort CLI `-sp` flag can be changed to the long form `-settings-path`, because isort no longer accepts 1 dash.
+
+```
+/Users/katherinemichel/pinax-messages/.tox/checkqa/lib/python3.8/site-packages/isort/main.py:1256: UserWarning: W0502: The following deprecated single dash CLI flags were used and translated: -sp!
+  warn(
+/Users/katherinemichel/pinax-messages/.tox/checkqa/lib/python3.8/site-packages/isort/main.py:1265: UserWarning: W0500: Please see the 5.0.0 Upgrade guide: https://pycqa.github.io/isort/docs/upgrade_guides/5.0.0.html
+  warn(
+```
+
+This: 
+
+```
+isort --recursive --check-only --diff pinax -sp tox.ini
+```
+
+Becomes this: 
+
+```
+isort --check-only --diff pinax --settings-path tox.ini
+```
 
 ### Update Makefile
 
@@ -245,7 +280,7 @@ commands =
 [testenv:checkqa]
 commands =
     flake8 pinax
-    isort --recursive --check-only --diff pinax -sp tox.ini
+    isort --check-only --diff pinax --settings-path tox.ini
     black pinax
 deps =
     flake8 == 5.0.4
