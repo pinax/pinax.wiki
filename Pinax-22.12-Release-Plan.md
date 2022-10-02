@@ -107,7 +107,7 @@ jobs:
   lint:
     <<: *common
     docker:
-      - image: circleci/python:3.11
+      - image: circleci/python:3.10
         environment:
           - TOXENV=checkqa
           - UPLOAD_COVERAGE=0
@@ -290,7 +290,6 @@ Note: ``Development Status` is not always ``Production/Stable``
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
-        "Programming Language :: Python :: 3.11",
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
 ```
