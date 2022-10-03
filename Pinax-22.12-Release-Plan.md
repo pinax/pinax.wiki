@@ -13,11 +13,6 @@
 
 ### Config Changes
 
-#### Coverage Bug
-
-In the last release, Coverage was pinned as `coverage<5` in `Makefile`, CircleCI `config.yml`, and `tox-ini` due to a Python 3.6.0 
-bug. This is no longer needed.
-
 #### Black
 
 [Black](https://black.readthedocs.io/en/stable/getting_started.html) is a Python code formatter.
@@ -94,7 +89,7 @@ all: init test
 
 init:
 	python setup.py develop
-	pip install tox coverage
+	pip install tox "coverage==6.5.0"
 
 test:
 	coverage erase
@@ -119,7 +114,7 @@ common: &common
           - v2-deps-
     - run:
         name: install dependencies
-        command: pip install --user tox codecov coverage
+        command: pip install --user tox codecov "coverage==6.5.0"
     - run:
         name: run tox
         command: ~/.local/bin/tox
@@ -266,7 +261,7 @@ envlist =
 [testenv]
 passenv = CI CIRCLECI CIRCLE_*
 deps =
-    coverage
+    coverage==6.5.0
     codecov
     dj32: Django>=3.2,<4.0
     dj40: Django>=4.0,<4.1
