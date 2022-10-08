@@ -61,7 +61,7 @@ The isort CLI `--recursive` flag can be removed, because isort now traverses dir
   warn(
 ```
 
-The isort CLI `-sp` flag can be changed to the long form `-settings-path`, because isort no longer accepts 1 dash.
+The isort CLI `-sp` flag can be changed to the long form `--settings-path`, because isort no longer accepts 1 dash.
 
 ```
 /Users/katherinemichel/pinax-messages/.tox/checkqa/lib/python3.8/site-packages/isort/main.py:1256: UserWarning: W0502: The following deprecated single dash CLI flags were used and translated: -sp!
